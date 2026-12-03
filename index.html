@@ -14,44 +14,30 @@
 <title>แถบผสมสีมัทฉะ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: two modes. Researcher console on light neutral paper (two columns when wide).
-   Participant task on a fixed RGB 128 gray field with no hue anywhere, so nothing on
-   screen tints the color being judged. Single deliberate look: the field must be the
-   same on every device and theme, so there are no dark-mode overrides. */
+/* Two looks. Researcher pages on light neutral paper. Participant screens on a fixed
+   RGB 128 gray field with no hue anywhere, so nothing on screen tints the color being
+   judged. The field must match on every device, so there are no dark-mode overrides. */
 :root{
-  --paper:#F3F3F3;
-  --panel:#FFFFFF;
-  --ink:#161616;
-  --muted:#5C5C5C;
-  --line:#D2D2D2;
-  --field:#808080;          /* RGB 128,128,128 — experimental surround */
-  --field-ink:#121212;
-  --field-ink-dim:#2C2C2C;
-  --danger:#8C2A2A;
-  --ui:-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Thonburi","Noto Sans Thai","Hiragino Sans","Noto Sans JP","Segoe UI",Tahoma,sans-serif;
+  --paper:#F3F3F3; --panel:#FFFFFF; --ink:#161616; --muted:#5C5C5C; --line:#D2D2D2;
+  --field:#808080; --field-ink:#121212; --field-ink-dim:#2C2C2C; --danger:#8C2A2A; --ok:#1F4D2B;
+  --ui:-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Thonburi","Noto Sans Thai","Segoe UI",Tahoma,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   color-scheme:light;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--ui);
-  -webkit-text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--ui);-webkit-text-size-adjust:100%;touch-action:manipulation}
 body.field{background:var(--field);color:var(--field-ink);overflow:hidden}
 [hidden]{display:none!important}
-:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",var(--ui)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #000;outline-offset:2px}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
-/* ---------- researcher console ---------- */
-.console{max-width:1180px;margin:0 auto;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:20px 40px}
-.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;
-  border-bottom:2px solid var(--ink);padding-bottom:10px}
+/* ---------- researcher pages ---------- */
+.console,.admin{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .head h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em}
 .head p{margin:0;color:var(--muted);font-size:13px}
 .notice{margin:14px 0 0;padding:10px 12px;border:1px solid var(--ink);background:var(--panel);font-size:14px}
@@ -62,21 +48,21 @@ section h2{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;t
 .block{display:flex;flex-direction:column;gap:18px}
 .field-row{display:flex;flex-direction:column;gap:6px}
 .field-row>label,.lab{font-size:14px;font-weight:600}
-.seg{display:flex;gap:0;border:1px solid var(--ink);width:max-content;max-width:100%}
+.seg{display:flex;border:1px solid var(--ink);width:max-content;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:var(--panel);padding:10px 18px;min-height:44px}
 .seg button+button{border-left:1px solid var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .idbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.idbox input{width:9ch;padding:10px 12px;border:1px solid var(--ink);background:var(--panel);
-  font-family:var(--mono);font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.idbox input{width:9ch;padding:10px 12px;border:1px solid var(--ink);background:var(--panel);font-family:var(--mono);font-size:20px;letter-spacing:.06em;text-transform:uppercase}
 .hint{font-size:13px;color:var(--muted)}
 .hint.bad{color:var(--danger);font-weight:600}
+.hint.good{color:var(--ok);font-weight:600}
+.lockline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border:1px dashed var(--ink);background:var(--panel)}
+.lockline b{font-size:14px}
 .orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media (max-width:520px){.orders{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ord{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;min-height:44px;
-  border:1px solid var(--line);background:var(--panel)}
-.ord b{font-size:13px}
-.ord span{font-size:13px}
+.ord{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;min-height:44px;border:1px solid var(--line);background:var(--panel)}
+.ord b,.ord span{font-size:13px}
 .ord .use{font-size:12px;color:var(--muted)}
 .ord .bar{height:4px;background:var(--line)}
 .ord .bar i{display:block;height:100%;background:var(--ink)}
@@ -94,77 +80,158 @@ section h2{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;t
 .stats{display:flex;gap:24px;flex-wrap:wrap}
 .stat b{display:block;font-size:30px;line-height:1.1;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted)}
+.sync{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);background:var(--panel)}
+.sync .line{font-size:14px}
 .tablewrap{overflow-x:auto;border-top:1px solid var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{font-size:12px;color:var(--muted);font-weight:600}
 td.hex{font-family:var(--mono);font-variant-numeric:tabular-nums}
+td .sw{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px;border:1px solid #0003}
 .tag{font-size:12px;padding:1px 6px;border:1px solid var(--line)}
 .tag.todo{border-color:var(--danger);color:var(--danger)}
+.tag.okk{border-color:var(--ok);color:var(--ok)}
 .empty{padding:18px 0;color:var(--muted)}
 details{border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:600;min-height:32px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
 .grid3 label{display:flex;flex-direction:column;gap:4px;font-size:13px}
-.grid3 input[type=number]{padding:8px;border:1px solid var(--ink);background:var(--panel);font-family:var(--mono);width:100%;box-sizing:border-box}
+.grid3 input{padding:8px;border:1px solid var(--ink);background:var(--panel);font-family:var(--mono);width:100%;box-sizing:border-box}
 .check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}
 .check input{width:22px;height:22px}
 .words{margin-top:10px;font-size:13px;width:100%}
 .words td{white-space:normal}
 .clear{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .clear input{padding:8px;border:1px solid var(--danger);background:var(--panel);width:14ch}
+.urlin{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--ink);background:var(--panel);font-family:var(--mono);font-size:13px}
+/* admin */
+.anav{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--ink);width:max-content;max-width:100%;margin-top:16px}
+.anav button{border:0;background:var(--panel);padding:10px 14px;min-height:44px;font-size:14px}
+.anav button+button{border-left:1px solid var(--ink)}
+.anav button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.apanel{margin-top:20px;display:flex;flex-direction:column;gap:16px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.filters .seg button{padding:8px 12px;min-height:40px;font-size:14px}
+.viz{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media (min-width:980px){.viz{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vcard{border:1px solid var(--line);background:var(--panel);padding:12px;display:flex;flex-direction:column;gap:10px}
+.vcard h3{margin:0;font-size:15px}
+.vcard canvas{width:100%;aspect-ratio:1/1;touch-action:none;background:#FAFAFA;border:1px solid var(--line)}
+.legend{font-size:12px;color:var(--muted)}
+.plates-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.plates-prev figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px;background:#808080}
+.plates-prev canvas{width:100%;max-width:240px;aspect-ratio:1/1}
+.plates-prev figcaption{font-size:13px;color:#111;text-align:center}
 
 /* ---------- participant field ---------- */
 .stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:calc(env(safe-area-inset-top,0px) + 56px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(20px,env(safe-area-inset-left,0px));
   box-sizing:border-box;background:var(--field);color:var(--field-ink);overflow-y:auto}
-.exit{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 8px);
-  width:44px;height:44px;border:0;background:transparent;color:#4A4A4A;font-size:26px;line-height:1}
-.roundno{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);right:calc(env(safe-area-inset-right,0px) + 20px);
-  font-size:14px;color:var(--field-ink-dim)}
+.exit{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 8px);width:44px;height:44px;border:0;background:transparent;color:#4A4A4A;font-size:26px;line-height:1}
+.roundno{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);right:calc(env(safe-area-inset-right,0px) + 20px);font-size:14px;color:var(--field-ink-dim)}
+.plang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 14px);display:flex;border:2px solid #1E1E1E;border-radius:22px;overflow:hidden}
+.plang button{border:0;background:transparent;padding:8px 16px;min-height:40px;font-size:16px;font-weight:600;color:var(--field-ink)}
+.plang button[aria-pressed="true"]{background:#1E1E1E;color:#F2F2F2}
 .rest{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--field-ink-dim)}
 .rest b{font-size:40px;font-weight:600;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--field-ink-dim)}
 .task{width:min(100%,620px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,20px)}
 .word{margin:0;font-size:clamp(26px,4.6vw,40px);font-weight:800;text-align:center;line-height:1.25;text-wrap:balance}
+.wordnote{margin:-6px 0 0;font-size:clamp(15px,2.2vw,19px);font-weight:600;text-align:center;color:var(--field-ink-dim)}
 .inst{margin:0;font-size:clamp(15px,2.2vw,19px);text-align:center;color:var(--field-ink-dim);max-width:34em;white-space:pre-line;line-break:strict}
-/* neutral frame so a gray swatch never vanishes into the gray field */
 .swatch{width:min(100%,520px);height:clamp(150px,30vh,320px);border-radius:10px;box-shadow:0 0 0 2px #5E5E5E}
 .hexout{font-family:var(--mono);font-size:22px;letter-spacing:.08em;color:var(--field-ink)}
 .sl{width:100%;display:grid;grid-template-columns:auto 44px minmax(0,1fr) 44px;align-items:center;gap:8px}
 .sl label{font-size:16px;font-weight:600;min-width:6.5em}
 .step{width:44px;height:44px;border:1px solid #3A3A3A;background:transparent;color:var(--field-ink);font-size:24px;line-height:1;border-radius:22px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;border-radius:20px;
-  border:1px solid rgba(0,0,0,.35);background:#999}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;
-  background:#FFFFFF;border:3px solid #141414;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;border-radius:20px;border:1px solid rgba(0,0,0,.35);background:#999}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;background:#FFFFFF;border:3px solid #141414;box-shadow:0 1px 3px rgba(0,0,0,.45)}
 input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#FFFFFF;border:3px solid #141414}
 input[type=range]::-moz-range-track{background:transparent}
 @media (max-width:560px){.sl{grid-template-columns:44px minmax(0,1fr) 44px}.sl label{grid-column:1/-1;min-width:0}}
 .ok{min-width:220px;min-height:56px;border:0;border-radius:28px;background:#161616;color:#F2F2F2;font-size:22px;font-weight:700;margin-top:4px}
+.ok:disabled{opacity:.35}
 .ghost{min-height:52px;padding:10px 26px;border:2px solid #1E1E1E;border-radius:26px;background:transparent;color:var(--field-ink);font-size:18px;font-weight:600}
-.overlay{position:fixed;inset:0;z-index:20;background:var(--field);display:flex;align-items:center;justify-content:center;
-  padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px))}
-.overlay .box{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;max-width:520px}
+.intro,.passed{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;max-width:36em}
+.intro h2,.passed h2{margin:0;font-size:clamp(26px,4.4vw,38px);font-weight:800}
+.intro p,.passed p{margin:0;font-size:clamp(16px,2.4vw,20px);color:var(--field-ink-dim);white-space:pre-line;line-break:strict}
+.plate{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,40px);align-items:center;justify-content:center;width:100%}
+.plate canvas{width:min(78vw,56vh,520px);height:min(78vw,56vh,520px)}
+.answers{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:280px}
+.answers .q{margin:0;font-size:clamp(20px,3vw,26px);font-weight:800;text-align:center}
+.entry{display:flex;flex-direction:column;align-items:center;gap:12px}
+.typed{min-width:200px;height:64px;padding:0 16px;box-sizing:border-box;border:2px solid #1E1E1E;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;letter-spacing:.2em;color:var(--field-ink)}
+.typed:empty::before{content:attr(data-ph);font:600 16px/1.3 var(--ui);letter-spacing:0;color:var(--field-ink-dim)}
+.typein{width:min(100%,320px);height:64px;padding:0 14px;box-sizing:border-box;border:2px solid #1E1E1E;border-radius:14px;background:rgba(255,255,255,.14);font-size:24px;text-align:center;color:var(--field-ink)}
+.typein::placeholder{color:var(--field-ink-dim);font-size:17px}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:10px}
+.key{height:60px;border:2px solid #1E1E1E;border-radius:14px;background:transparent;color:var(--field-ink);font-size:26px;font-weight:700}
+.key.del{font-size:22px}
+.key[aria-pressed="true"]{background:#1E1E1E;color:#F2F2F2}
+.key.none{width:100%;height:52px;font-size:18px;border-radius:26px}
+.overlay{position:fixed;inset:0;z-index:20;background:var(--field);display:flex;align-items:center;justify-content:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px))}
+.overlay.paper{background:rgba(20,20,20,.55)}
+.overlay .box{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;max-width:560px}
+.overlay.paper .box{background:var(--panel);color:var(--ink);padding:24px;border:2px solid var(--ink);width:min(100%,520px);box-sizing:border-box}
 .overlay .chip{width:200px;height:140px;border-radius:10px;box-shadow:0 0 0 2px #5E5E5E}
 .overlay p{margin:0;font-size:22px;font-weight:700}
 .overlay .sub{font-size:15px;font-weight:400;color:var(--field-ink-dim)}
+.overlay.paper .sub{color:var(--muted)}
 .overlay .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.overlay.paper .btn{min-width:120px}
+.codein{width:10ch;padding:12px;border:2px solid var(--ink);font-family:var(--mono);font-size:26px;letter-spacing:.3em;text-align:center}
+.overlay .box.card{background:var(--paper);color:var(--ink);padding:28px;border-radius:14px;width:min(100%,600px);box-sizing:border-box}
+.result{display:flex;flex-direction:column;gap:12px;text-align:left;width:100%}
+.result .big{font-size:20px;font-weight:800}
+.result .detail{font-size:15px;font-weight:400}
+.result .note{font-size:13px;font-weight:400;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 .thanks{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
 .thanks h2{margin:0;font-size:clamp(26px,4.4vw,38px);font-weight:800}
 .staff{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:36px;padding-top:18px;border-top:1px solid #6A6A6A}
 .staff .note{font-size:13px;color:var(--field-ink-dim)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- tutor (tutorial dialogue) — grayscale only ---- */
+.tut-btn{min-height:52px;padding:10px 26px;border:2px solid #1E1E1E;border-radius:26px;background:#F2F2F2;color:#121212;font-size:18px;font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.tut-btn .q{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#161616;color:#F2F2F2;font-size:16px;font-weight:800}
+.tut{position:fixed;inset:0;z-index:60;background:rgba(18,18,18,.42);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  padding:0 calc(env(safe-area-inset-right,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 18px) calc(env(safe-area-inset-left,0px) + 16px);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-family:var(--ui,-apple-system,"Sukhumvit Set","Thonburi","Noto Sans Thai",sans-serif)}
+.tut[hidden]{display:none}
+body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
+.tut-skip{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);min-height:40px;padding:6px 18px;
+  border:2px solid #F2F2F2;border-radius:20px;background:rgba(18,18,18,.55);color:#F2F2F2;font-size:16px;font-weight:700}
+.tut-stage{position:relative;width:min(920px,100%);display:flex;flex-direction:column;align-items:center}
+.tut-sprite{display:block;height:min(40vh,380px);width:auto;margin-bottom:-14px;pointer-events:none;
+  filter:grayscale(1) drop-shadow(0 6px 10px rgba(0,0,0,.25));transform-origin:50% 100%}
+.tut-sprite.hop{animation:tutHop .42s cubic-bezier(.3,.7,.4,1)}
+@keyframes tutHop{0%{transform:translateY(0)}28%{transform:translateY(-16px)}52%{transform:translateY(0)}72%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+.tut-box{position:relative;width:100%;box-sizing:border-box;min-height:200px;padding:20px 26px 66px;border:2px solid #161616;border-radius:16px;
+  background:rgba(250,250,250,.97);color:#161616;box-shadow:0 10px 30px rgba(0,0,0,.28);cursor:pointer}
+.tut-name{display:flex;align-items:baseline;gap:12px;padding-bottom:8px;margin-bottom:12px;border-bottom:2px solid #D2D2D2}
+.tut-name b{font-size:24px;font-weight:800;letter-spacing:.02em}
+.tut-name span{font-size:15px;color:#5C5C5C;font-weight:600}
+.tut-text{margin:0;min-height:3.2em;font-size:clamp(19px,2.6vw,24px);line-height:1.6;white-space:pre-line;line-break:strict}
+.tut-text em{font-style:normal;font-weight:800;padding:0 .2em;border-bottom:2px solid #161616}
+.tut-foot{position:absolute;left:22px;right:22px;bottom:12px;display:flex;align-items:center;gap:14px}
+.tut-foot .tut-back{min-height:36px;padding:4px 14px;border:2px solid #1E1E1E;border-radius:18px;background:transparent;color:#161616;font-size:15px;font-weight:700}
+.tut-foot .tut-back:disabled{opacity:.3}
+.tut-page{font-family:var(--mono,ui-monospace,Menlo,monospace);font-size:14px;color:#5C5C5C}
+.tut-next{margin-left:auto;font-size:20px;line-height:1;color:#161616;opacity:0}
+.tut-next.on{opacity:1;animation:tutBlink 1s steps(2,start) infinite}
+@keyframes tutBlink{to{visibility:hidden}}
+.tut-go{margin-left:auto;min-height:40px;padding:6px 24px;border:0;border-radius:20px;background:#161616;color:#F2F2F2;font-size:17px;font-weight:700}
+.tut-go[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.tut-sprite.hop{animation:none}.tut-next.on{animation:none}}
+@media (max-height:620px){.tut-sprite{height:30vh}.tut-box{min-height:170px}}
 </style>
 </head>
 <body>
 <div class="console" id="console">
   <header class="head">
     <h1>แถบผสมสีมัทฉะ</h1>
-    <p id="appStatus">เวอร์ชัน 1.1</p>
+    <p id="appStatus">เวอร์ชัน 2.2</p>
   </header>
-  <div class="notice warn" id="storeWarn" hidden>เบราว์เซอร์นี้เก็บข้อมูลไว้ในเครื่องไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า ให้บันทึก Excel หลังผู้เข้าร่วมแต่ละคน</div>
+  <div class="notice warn" id="storeWarn" hidden>เบราว์เซอร์นี้เก็บข้อมูลไว้ในเครื่องไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า</div>
   <div class="notice warn" id="installNote" hidden></div>
-  <div class="notice" id="unsaved" hidden></div>
 
   <div class="cols">
     <section aria-labelledby="h-next">
@@ -174,7 +241,7 @@ input[type=range]::-moz-range-track{background:transparent}
           <span class="lab">กลุ่ม</span>
           <div class="seg" role="group" aria-label="กลุ่มผู้เข้าร่วม">
             <button type="button" id="gTH" aria-pressed="true">ไทย · TH</button>
-            <button type="button" id="gJP" aria-pressed="false">ญี่ปุ่น · JP <span lang="ja">日本語</span></button>
+            <button type="button" id="gJP" aria-pressed="false">ญี่ปุ่น · JP</button>
           </div>
         </div>
         <div class="field-row">
@@ -185,69 +252,206 @@ input[type=range]::-moz-range-track{background:transparent}
           </div>
         </div>
         <div class="field-row">
-          <span class="lab" id="ordLab">ลำดับรอบ</span>
-          <div class="orders" id="orders" role="radiogroup" aria-labelledby="ordLab"></div>
-          <div class="rowbtns">
-            <button type="button" class="btn small" id="pickOrder">สุ่มจากลำดับที่ใช้น้อยที่สุด</button>
-            <span class="hint">นับเฉพาะกลุ่มที่เลือก เป้าหมายลำดับละ 25 คน</span>
+          <span class="lab">ภาษาที่ผู้เข้าร่วมเห็น</span>
+          <div class="seg" role="group" aria-label="ภาษาที่ผู้เข้าร่วมเห็น">
+            <button type="button" id="lTH" aria-pressed="true">ไทย</button>
+            <button type="button" id="lEN" aria-pressed="false">English</button>
+          </div>
+          <span class="hint">ตั้งตามกลุ่มให้อัตโนมัติ (ไทย → ไทย, ญี่ปุ่น → English) ผู้เข้าร่วมเปลี่ยนเองได้ที่หน้าแรกก่อนเริ่ม</span>
+        </div>
+        <div class="field-row">
+          <span class="lab">ลำดับรอบ</span>
+          <div class="lockline">
+            <b id="orderMask">สุ่มไว้แล้ว · ซ่อนอยู่</b>
+            <button type="button" class="btn small" id="showOrder">ดูลำดับ (ใส่รหัส)</button>
+          </div>
+          <div id="orderPanel" hidden>
+            <div class="orders" id="orders" role="radiogroup" aria-label="ลำดับรอบ"></div>
+            <div class="rowbtns" style="margin-top:8px">
+              <button type="button" class="btn small" id="pickOrder">สุ่มใหม่จากลำดับที่ใช้น้อยที่สุด</button>
+              <button type="button" class="btn small" id="hideOrder">ซ่อนลำดับ</button>
+            </div>
           </div>
         </div>
         <div class="rowbtns">
           <button type="button" class="btn primary" id="start" disabled>เริ่มทดสอบ</button>
           <span class="hint" id="startHint"></span>
         </div>
-        <p class="hint">กรอกข้อมูลก่อนผู้เข้าร่วมนั่งที่ แล้วส่ง iPad ให้หลังกด "เริ่มทดสอบ" จอจะเป็นสีเทาก่อนรอบแรก</p>
+        <p class="hint">กดเริ่มทดสอบแล้วส่ง iPad ให้ผู้เข้าร่วม ขั้นแรกคือตรวจการมองเห็นสี ถ้าผ่านจึงพักจอเทาแล้วผสมสี 3 รอบ</p>
       </div>
     </section>
 
     <section aria-labelledby="h-data">
-      <h2 id="h-data">ข้อมูลที่บันทึกแล้ว</h2>
+      <h2 id="h-data">สถานะการเก็บข้อมูล</h2>
       <div class="block">
         <div class="stats">
-          <div class="stat"><b id="nPeople">0</b><span>ผู้เข้าร่วม</span></div>
+          <div class="stat"><b id="nPeople">0</b><span>ผสมสีครบ</span></div>
           <div class="stat"><b id="nTH">0</b><span>กลุ่มไทย</span></div>
           <div class="stat"><b id="nJP">0</b><span>กลุ่มญี่ปุ่น</span></div>
-          <div class="stat"><b id="nRows">0</b><span>สีที่ยืนยันแล้ว</span></div>
+          <div class="stat"><b id="nFail">0</b><span>ไม่ผ่านคัดกรอง</span></div>
+        </div>
+        <div class="sync" aria-live="polite">
+          <span class="line" id="syncLine">Google Sheets: ยังไม่ได้ตั้งค่า</span>
+          <div class="rowbtns">
+            <button type="button" class="btn small" id="syncNow">ส่งตอนนี้</button>
+          </div>
         </div>
         <div class="rowbtns">
-          <button type="button" class="btn" id="exportAll">ดาวน์โหลด Excel ทั้งหมด</button>
-          <span class="hint" id="exportMsg" role="status"></span>
+          <button type="button" class="btn" id="openAdmin">หน้าข้อมูลสีและตั้งค่า (ใส่รหัส)</button>
         </div>
         <div class="tablewrap">
           <table>
-            <thead><tr><th>รหัส</th><th>ลำดับ</th><th>ผง</th><th>ชงน้ำ</th><th>ใส่นม</th><th>สถานะ</th><th></th></tr></thead>
+            <thead><tr><th>รหัส</th><th>คัดกรองสายตา</th><th>สีที่ยืนยัน</th><th>Google Sheets</th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
-          <div class="empty" id="emptyRows">ยังไม่มีข้อมูล สีที่ผู้เข้าร่วมยืนยันจะขึ้นที่นี่ทันที</div>
+          <div class="empty" id="emptyRows">ยังไม่มีข้อมูล</div>
         </div>
-        <p class="hint">ตารางแสดงเฉพาะค่า HEX ไม่แสดงสี เพื่อไม่ให้ผู้เข้าร่วมคนถัดไปเห็นสีของคนก่อน</p>
-
-        <details>
-          <summary>ตั้งค่าการทดสอบ</summary>
-          <div class="grid3">
-            <label>พักจอเทา (วินาที)<input type="number" id="sGray" min="0" max="300" step="1"></label>
-            <label>H เริ่มต้น (0–359)<input type="number" id="sH" min="0" max="359" step="1"></label>
-            <label>S เริ่มต้น (0–100)<input type="number" id="sS" min="0" max="100" step="1"></label>
-            <label>L เริ่มต้น (0–100)<input type="number" id="sL" min="0" max="100" step="1"></label>
-          </div>
-          <label class="check"><input type="checkbox" id="sHex"> แสดงค่า HEX ให้ผู้เข้าร่วมเห็นระหว่างผสมสี</label>
-          <p class="hint">ค่าเหล่านี้ถูกบันทึกในทุกแถวของ Excel ใช้ค่าเดิมตลอดการเก็บข้อมูลจริง ตอนซ้อมใช้พักจอเทา 3 วินาทีได้</p>
-          <table class="words">
-            <thead><tr><th>รูปแบบ</th><th>คำสิ่งเร้า (ไทย)</th><th>คำสิ่งเร้า (ญี่ปุ่น · ร่าง รอเจ้าของภาษาตรวจ)</th></tr></thead>
-            <tbody id="wordRows"></tbody>
-          </table>
-        </details>
-
-        <details>
-          <summary>ลบข้อมูลทั้งหมด</summary>
-          <p class="hint">ดาวน์โหลด Excel ก่อนเสมอ พิมพ์คำว่า ลบทั้งหมด แล้วกดปุ่ม</p>
-          <div class="clear">
-            <input id="clearTxt" autocomplete="off" aria-label="พิมพ์ ลบทั้งหมด เพื่อยืนยัน">
-            <button type="button" class="btn danger" id="clearBtn" disabled>ลบข้อมูลทั้งหมด</button>
-          </div>
-        </details>
+        <p class="hint">หน้านี้ไม่แสดงสีและลำดับรอบ เพื่อไม่ให้ผู้เข้าร่วมคนถัดไปเห็น ดูข้อมูลทั้งหมดได้ในหน้าข้อมูลสี</p>
       </div>
     </section>
+  </div>
+</div>
+
+<!-- researcher admin (code-protected) -->
+<div class="admin" id="admin" hidden>
+  <header class="head">
+    <h1>ข้อมูลสีและตั้งค่า</h1>
+    <button type="button" class="btn" id="closeAdmin">ปิดและล็อก</button>
+  </header>
+  <nav class="anav" aria-label="ส่วนของหน้า">
+    <button type="button" data-tab="viz" aria-pressed="true">ภาพข้อมูลสี</button>
+    <button type="button" data-tab="table" aria-pressed="false">ตารางสี</button>
+    <button type="button" data-tab="screen" aria-pressed="false">ผลคัดกรอง</button>
+    <button type="button" data-tab="sheets" aria-pressed="false">Google Sheets</button>
+    <button type="button" data-tab="settings" aria-pressed="false">ตั้งค่า</button>
+    <button type="button" data-tab="plates" aria-pressed="false">ตรวจแผ่นทดสอบ</button>
+  </nav>
+
+  <div class="apanel" id="tab-viz">
+    <div class="filters">
+      <div class="seg" role="group" aria-label="กลุ่ม" id="fGroup">
+        <button type="button" data-v="all" aria-pressed="true">ทั้งสองกลุ่ม</button>
+        <button type="button" data-v="TH" aria-pressed="false">ไทย</button>
+        <button type="button" data-v="JP" aria-pressed="false">ญี่ปุ่น</button>
+      </div>
+      <div class="seg" role="group" aria-label="รูปแบบ" id="fForm">
+        <button type="button" data-v="all" aria-pressed="true">ทุกรูปแบบ</button>
+        <button type="button" data-v="powder" aria-pressed="false">ผง</button>
+        <button type="button" data-v="water" aria-pressed="false">ชงน้ำ</button>
+        <button type="button" data-v="milk" aria-pressed="false">ใส่นม</button>
+      </div>
+      <label class="check" style="margin:0"><input type="checkbox" id="fEll" checked> วงรีครอบข้อมูล 95% (เมื่อเลือกรูปแบบเดียว)</label>
+    </div>
+    <div class="viz">
+      <div class="vcard">
+        <h3>สามมิติ L*a*b*</h3>
+        <canvas id="cv3d" width="900" height="900" aria-label="กราฟสามมิติของสีที่ผู้เข้าร่วมผสม"></canvas>
+        <div class="rowbtns">
+          <button type="button" class="btn small" id="v3reset">มุมเริ่มต้น</button>
+          <button type="button" class="btn small" id="v3top">มองจากด้านบน (a*b*)</button>
+          <button type="button" class="btn small" id="v3side">มองจากด้านข้าง (a*L*)</button>
+        </div>
+        <span class="legend">ลากบนกราฟเพื่อหมุน · จุดกลม = ไทย · จุดสี่เหลี่ยม = ญี่ปุ่น · จุดใหญ่ขอบขาว = ค่าเฉลี่ย</span>
+      </div>
+      <div class="vcard">
+        <h3>สองมิติ</h3>
+        <div class="seg" role="group" aria-label="ระนาบ" id="fPlane">
+          <button type="button" data-v="ab" aria-pressed="true">a* – b*</button>
+          <button type="button" data-v="aL" aria-pressed="false">a* – L*</button>
+          <button type="button" data-v="bL" aria-pressed="false">b* – L*</button>
+        </div>
+        <canvas id="cv2d" width="900" height="900" aria-label="กราฟสองมิติของสีที่ผู้เข้าร่วมผสม"></canvas>
+        <span class="legend" id="v2legend"></span>
+      </div>
+    </div>
+    <p class="hint">ภาพนี้ใช้ดูข้อมูลเบื้องต้นระหว่างเก็บข้อมูล วงรีในภาพสองมิติคำนวณจากสองแกนที่แสดง การวิเคราะห์จริงให้ใช้ไฟล์ข้อมูลในโปรแกรมสถิติ</p>
+  </div>
+
+  <div class="apanel" id="tab-table" hidden>
+    <div class="rowbtns">
+      <button type="button" class="btn" id="exportAll">ดาวน์โหลด Excel สำรอง (ทุกคน)</button>
+      <span class="hint" id="exportMsg" role="status"></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>รหัส</th><th>ภาษา</th><th>ลำดับ</th><th>รอบ</th><th>รูปแบบ</th><th>สี</th><th>L*</th><th>a*</th><th>b*</th><th>จุดเริ่ม</th><th>Sheets</th><th></th></tr></thead>
+        <tbody id="recRows"></tbody>
+      </table>
+      <div class="empty" id="emptyRecs">ยังไม่มีสีที่ยืนยัน</div>
+    </div>
+  </div>
+
+  <div class="apanel" id="tab-screen" hidden>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>รหัส</th><th>ครั้งที่</th><th>ผล</th><th>ประเภท</th><th>ระดับ</th><th>ผิด</th><th>คำตอบที่ผิด (ที่ถูก → ที่ตอบ)</th><th>เวลา</th></tr></thead>
+        <tbody id="scrRows"></tbody>
+      </table>
+      <div class="empty" id="emptyScr">ยังไม่มีผลคัดกรอง</div>
+    </div>
+    <p class="hint">ผลมาจากแบบคัดกรองบนหน้าจอที่พัฒนาขึ้นสำหรับงานนี้ (แผ่นจุดสีตามหลักการของ Ishihara และ HRR) ไม่ใช่แผ่น Ishihara หรือ HRR ฉบับจริง และไม่ใช่การวินิจฉัย</p>
+  </div>
+
+  <div class="apanel" id="tab-sheets" hidden>
+    <div class="field-row">
+      <label for="sheetUrl">ลิงก์ Web app ของ Google Apps Script</label>
+      <input class="urlin" id="sheetUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="rowbtns">
+      <button type="button" class="btn" id="saveUrl">บันทึกลิงก์</button>
+      <button type="button" class="btn" id="testUrl">ทดสอบการเชื่อมต่อ</button>
+      <button type="button" class="btn" id="syncNow2">ส่งข้อมูลที่ค้าง</button>
+    </div>
+    <span class="hint" id="sheetMsg" role="status"></span>
+    <div class="sync"><span class="line" id="syncLine2"></span></div>
+    <p class="hint">ทุกสีที่ยืนยันและผลคัดกรองจะถูกส่งเข้า Google Sheet ทันทีเมื่อมีอินเทอร์เน็ต ถ้าออฟไลน์ ข้อมูลจะรออยู่ในเครื่องแล้วส่งเองเมื่อกลับมาออนไลน์ แถวที่ส่งซ้ำจะไม่ถูกเพิ่มซ้ำ ใน Google Sheets ดาวน์โหลดเป็น Excel ได้จากเมนู File › Download › Microsoft Excel</p>
+  </div>
+
+  <div class="apanel" id="tab-settings" hidden>
+    <div class="grid3">
+      <label>พักจอเทา (วินาที)<input type="number" id="sGray" min="0" max="300" step="1"></label>
+    </div>
+    <div>
+      <span class="lab">จุดเริ่มต้นของแถบเลื่อน 3 จุด (สุ่มคนละจุดในแต่ละรอบ)</span>
+      <div class="grid3" id="startGrid"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="sHex"> แสดงค่า HEX ให้ผู้เข้าร่วมเห็นระหว่างผสมสี</label>
+    <label class="check"><input type="checkbox" id="sSkip"> ข้ามการตรวจการมองเห็นสี (ใช้ตอนซ้อมเท่านั้น จะบันทึกว่า "ข้าม")</label>
+    <p class="hint">ค่าเหล่านี้ถูกบันทึกในทุกแถวของข้อมูล ใช้ค่าเดิมตลอดการเก็บข้อมูลจริง ตอนซ้อมใช้พักจอเทา 3 วินาทีได้</p>
+    <table class="words">
+      <thead><tr><th>รูปแบบ</th><th>คำสิ่งเร้า (ไทย)</th><th>คำสิ่งเร้า (English)</th></tr></thead>
+      <tbody id="wordRows"></tbody>
+    </table>
+    <details>
+      <summary>ลบข้อมูลทั้งหมดในเครื่อง</summary>
+      <p class="hint">ตรวจว่าส่งเข้า Google Sheets ครบ หรือดาวน์โหลด Excel สำรองก่อน แล้วพิมพ์คำว่า ลบทั้งหมด</p>
+      <div class="clear">
+        <input id="clearTxt" autocomplete="off" aria-label="พิมพ์ ลบทั้งหมด เพื่อยืนยัน">
+        <button type="button" class="btn danger" id="clearBtn" disabled>ลบข้อมูลทั้งหมด</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="apanel" id="tab-plates" hidden>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="แกนสี" id="pAxis">
+        <button type="button" data-v="L" aria-pressed="true">แดง (Protan)</button>
+        <button type="button" data-v="M" aria-pressed="false">เขียว (Deutan)</button>
+        <button type="button" data-v="S" aria-pressed="false">น้ำเงิน–เหลือง (Tritan)</button>
+      </div>
+      <div class="seg" role="group" aria-label="ระดับ" id="pLevel">
+        <button type="button" data-v="1" aria-pressed="false">จาง</button>
+        <button type="button" data-v="2" aria-pressed="true">กลาง</button>
+        <button type="button" data-v="3" aria-pressed="false">เข้ม</button>
+      </div>
+      <div class="seg" role="group" aria-label="แบบแผ่น" id="pStyle">
+        <button type="button" data-v="digit" aria-pressed="true">ตัวเลข</button>
+        <button type="button" data-v="shape" aria-pressed="false">รูปทรง</button>
+      </div>
+      <button type="button" class="btn small" id="pNew">สุ่มแผ่นใหม่</button>
+    </div>
+    <div class="plates-prev" id="platePrev"></div>
+    <p class="hint">ภาพซ้ายสุดคือสิ่งที่คนตาปกติเห็น อีกสามภาพจำลองการมองของคนตาบอดสีแต่ละแบบ (Viénot, Brettel &amp; Mollon, 1999) แผ่นของแกนใดควรมองไม่เห็นตัวเลขในภาพจำลองของแกนนั้น ภาพจำลองถือว่าจอแสดงสีตามมาตรฐาน sRGB</p>
   </div>
 </div>
 
@@ -255,6 +459,38 @@ input[type=range]::-moz-range-track{background:transparent}
 <div class="stage" id="stage" hidden>
   <button type="button" class="exit" id="exit" aria-label="ผู้วิจัย: หยุดการทดสอบ">×</button>
   <div class="roundno" id="roundNo"></div>
+  <div class="plang" id="plang" role="group" aria-label="Language">
+    <button type="button" id="plTH" aria-pressed="true">ไทย</button>
+    <button type="button" id="plEN" aria-pressed="false">English</button>
+  </div>
+
+  <div class="intro" id="intro" hidden>
+    <h2 id="introTitle"></h2>
+    <p id="introBody"></p>
+    <button type="button" class="tut-btn" id="introTut"><span class="q" aria-hidden="true">?</span><span class="tl"></span></button>
+    <button type="button" class="ok" id="introGo"></button>
+  </div>
+
+  <div class="plate" id="plate" hidden>
+    <canvas id="plateCv" width="1040" height="1040" aria-label="แผ่นจุดสี"></canvas>
+    <div class="answers">
+      <p class="q" id="plateQ"></p>
+      <div class="entry" id="digitEntry">
+        <output class="typed num" id="digitOut" aria-live="polite"></output>
+        <div class="pad" id="padDigits"></div>
+      </div>
+      <input class="typein" id="shapeIn" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next">
+      <button type="button" class="key none" id="padNone" aria-pressed="false"></button>
+      <button type="button" class="ok" id="plateNext" disabled></button>
+    </div>
+  </div>
+
+  <div class="passed" id="passed" hidden>
+    <h2 id="passTitle"></h2>
+    <p id="passBody"></p>
+    <button type="button" class="tut-btn" id="passTut"><span class="q" aria-hidden="true">?</span><span class="tl"></span></button>
+    <button type="button" class="ok" id="passGo"></button>
+  </div>
 
   <div class="rest" id="rest" hidden>
     <span id="restTxt"></span>
@@ -263,27 +499,28 @@ input[type=range]::-moz-range-track{background:transparent}
 
   <div class="task" id="task" hidden>
     <h2 class="word" id="word"></h2>
+    <p class="wordnote" id="wordNote" hidden></p>
     <p class="inst" id="inst1"></p>
     <p class="inst" id="inst2"></p>
     <div class="swatch" id="swatch"></div>
     <div class="hexout" id="hexOut" aria-live="polite"></div>
     <div class="sl">
       <label for="rH" id="lH"></label>
-      <button type="button" class="step" data-k="H" data-d="-1" aria-label="ลด">−</button>
+      <button type="button" class="step" data-k="H" data-d="-1" aria-label="−">−</button>
       <input type="range" id="rH" min="0" max="359" step="1">
-      <button type="button" class="step" data-k="H" data-d="1" aria-label="เพิ่ม">+</button>
+      <button type="button" class="step" data-k="H" data-d="1" aria-label="+">+</button>
     </div>
     <div class="sl">
       <label for="rS" id="lS"></label>
-      <button type="button" class="step" data-k="S" data-d="-1" aria-label="ลด">−</button>
+      <button type="button" class="step" data-k="S" data-d="-1" aria-label="−">−</button>
       <input type="range" id="rS" min="0" max="100" step="1">
-      <button type="button" class="step" data-k="S" data-d="1" aria-label="เพิ่ม">+</button>
+      <button type="button" class="step" data-k="S" data-d="1" aria-label="+">+</button>
     </div>
     <div class="sl">
       <label for="rL" id="lL"></label>
-      <button type="button" class="step" data-k="L" data-d="-1" aria-label="ลด">−</button>
+      <button type="button" class="step" data-k="L" data-d="-1" aria-label="−">−</button>
       <input type="range" id="rL" min="0" max="100" step="1">
-      <button type="button" class="step" data-k="L" data-d="1" aria-label="เพิ่ม">+</button>
+      <button type="button" class="step" data-k="L" data-d="1" aria-label="+">+</button>
     </div>
     <button type="button" class="ok" id="ok"></button>
   </div>
@@ -291,12 +528,8 @@ input[type=range]::-moz-range-track{background:transparent}
   <div class="thanks" id="thanks" hidden>
     <h2 id="thanksTxt"></h2>
     <div class="staff">
-      <span class="note" id="staffNote"></span>
-      <div class="overlay-btns rowbtns" style="justify-content:center">
-        <button type="button" class="ghost" id="saveOne"></button>
-        <button type="button" class="ghost" id="backHome">กลับหน้าผู้วิจัย</button>
-      </div>
-      <span class="note" id="saveOneMsg" role="status"></span>
+      <span class="note" id="staffNote">สำหรับผู้วิจัย</span>
+      <button type="button" class="ghost" id="backHome">กลับหน้าผู้วิจัย</button>
     </div>
   </div>
 </div>
@@ -323,19 +556,60 @@ input[type=range]::-moz-range-track{background:transparent}
   </div>
 </div>
 
+<div class="overlay" id="resultBox" hidden role="alertdialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="box card">
+    <div class="result">
+      <p class="big" id="rTitle"></p>
+      <p class="detail" id="rType"></p>
+      <p class="detail" id="rDetail"></p>
+      <p class="detail" id="rNote2"></p>
+      <p class="note" id="rNote"></p>
+    </div>
+    <div class="btns">
+      <button type="button" class="ghost" id="rRetry"></button>
+      <button type="button" class="ok" id="rEnd"></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay paper" id="codeBox" hidden role="dialog" aria-modal="true" aria-labelledby="codeQ" lang="th">
+  <div class="box">
+    <p id="codeQ">ใส่รหัสผู้วิจัย</p>
+    <input class="codein" id="codeIn" type="password" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="รหัสผู้วิจัย">
+    <span class="hint bad" id="codeMsg" role="alert"></span>
+    <div class="btns">
+      <button type="button" class="btn" id="codeCancel">ยกเลิก</button>
+      <button type="button" class="btn primary" id="codeOk">ตกลง</button>
+    </div>
+  </div>
+</div>
+
 <script>
 // CORE-START — pure functions (tested outside the page)
+const APP_VERSION = "2.2";
+const ADMIN_CODE = "160830";
 const FORMS = {
-  powder: { th: "ผงมัทฉะ", ja: "抹茶パウダー", short: "ผง" },
-  water:  { th: "มัทฉะชงน้ำ (ไม่ใส่นม)", ja: "お湯や水で溶いた抹茶（ミルクなし）", short: "ชงน้ำ" },
-  milk:   { th: "มัทฉะใส่นม", ja: "抹茶ラテ", short: "ใส่นม" }
+  powder: { th: "ผงมัทฉะ", en: "Matcha powder", short: "ผง" },
+  water:  { th: "มัทฉะชงน้ำ (ไม่ใส่นม)", en: "Matcha mixed with water (no milk)", short: "ชงน้ำ" },
+  milk:   { th: "มัทฉะใส่นม", en: "Matcha with milk", short: "ใส่นม",
+            note: { th: "(แบบคนให้เข้ากันแล้ว)", en: "(stirred and fully mixed)" } }
 };
 const ORDERS = {
   1: ["powder", "water", "milk"], 2: ["powder", "milk", "water"],
   3: ["water", "powder", "milk"], 4: ["water", "milk", "powder"],
   5: ["milk", "powder", "water"], 6: ["milk", "water", "powder"]
 };
+// Default slider start points: three hues around the green region at the same S and L.
+const DEFAULT_STARTS = [{ h: 60, s: 40, l: 45 }, { h: 100, s: 40, l: 45 }, { h: 140, s: 40, l: 45 }];
 
+// Small seeded RNG (mulberry32) so each plate set can be regenerated from its seed.
+function rng(seed) {
+  let a = seed >>> 0;
+  return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function shuffle(arr, rand) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// Random permutation of the 3 start points for the 3 rounds (each round gets a different one).
+function startPlan(rand) { return shuffle([0, 1, 2], rand); }
 function hslToRgb(h, s, l) {
   s /= 100; l /= 100;
   const a = s * Math.min(l, 1 - l);
@@ -451,78 +725,251 @@ function makeXlsx(sheets) {
   ]);
 }
 
-const DATA_COLS = ["participant_id", "group", "order_no", "sequence", "round", "form", "stimulus", "H", "S", "L", "HEX", "swatch",
-  "R", "G", "B", "L_star", "a_star", "b_star", "time_sec", "start_HSL", "gray_sec", "saved_at"];
-function workbookFor(records, exportedAt) {
+
+// ---- colour-vision screening plates ----
+// Plates follow the pseudo-isochromatic principle of Ishihara and HRR plates but are generated
+// here: figure and background dots differ along one cone axis only (L, M or S), so a person
+// missing that cone type sees no difference. Dot lightness is jittered so lightness gives no cue.
+// Linear sRGB -> LMS matrix of Viénot, Brettel & Mollon (1999).
+const LMS = [[17.8824, 43.5161, 4.11935], [3.45565, 27.1554, 3.86714], [0.0299566, 0.184309, 1.46709]];
+function inv3(m) {
+  const [a, b, c] = m[0], [d, e, f] = m[1], [g, h, i] = m[2];
+  const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g;
+  const det = a * A + b * B + c * C;
+  return [[A / det, -(b * i - c * h) / det, (b * f - c * e) / det],
+          [B / det, (a * i - c * g) / det, -(a * f - c * d) / det],
+          [C / det, -(a * h - b * g) / det, (a * e - b * d) / det]];
+}
+const LMS_INV = inv3(LMS);
+function mul3(m, v) { return [m[0][0] * v[0] + m[0][1] * v[1] + m[0][2] * v[2], m[1][0] * v[0] + m[1][1] * v[1] + m[1][2] * v[2], m[2][0] * v[0] + m[2][1] * v[1] + m[2][2] * v[2]]; }
+function lin2s(c) { c = Math.min(1, Math.max(0, c)); return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; }
+function s2lin(c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+const PLATE = {
+  base: [0.30, 0.27, 0.20],            // linear sRGB of the mid colour (a warm beige)
+  jitter: 0.12,                         // dot lightness varies ±12 %
+  // cone contrast between figure and background for levels 1 (faint), 2 (medium), 3 (strong)
+  levels: { L: [0, 0.075, 0.10, 0.13], M: [0, 0.075, 0.10, 0.13], S: [0, 0.32, 0.45, 0.60] },
+  demoFactor: 0.55                      // demonstration plate: figure darker only (everyone sees it)
+};
+function plateColors(axis, level, pol) {
+  const base = PLATE.base;
+  if (axis === "lum") return { fig: base.map(v => v * PLATE.demoFactor), bg: base.slice() };
+  if (pol === -1) { const c = plateColors(axis, level, 1); return { fig: c.bg, bg: c.fig }; }
+  const k = { L: 0, M: 1, S: 2 }[axis];
+  const lms0 = mul3(LMS, base); const c = PLATE.levels[axis][level];
+  const d = [0, 0, 0]; d[k] = lms0[k] * c / 2;
+  return { fig: mul3(LMS_INV, lms0.map((v, i) => v + d[i])), bg: mul3(LMS_INV, lms0.map((v, i) => v - d[i])) };
+}
+// Dichromat simulation (for the researcher's plate check only)
+function simulate(rgb8, type) {
+  const lin = rgb8.map(v => s2lin(v / 255)); const [L, M, S] = mul3(LMS, lin);
+  let q;
+  if (type === "protan") q = [2.02344 * M - 2.52581 * S, M, S];
+  else if (type === "deutan") q = [L, 0.494207 * L + 1.24827 * S, S];
+  else { const w = mul3(LMS, [1, 1, 1]); q = [L, M, w[2] / (w[0] + w[1]) * (L + M)]; } // tritan: S follows L+M, neutrals kept
+  return mul3(LMS_INV, q).map(v => Math.round(lin2s(v) * 255));
+}
+// The plate set: 1 demonstration plate, then 12 test plates that alternate number / shape.
+// Each axis (L = red, M = green, S = blue–yellow) gets 4 plates: faint ×2 (one number, one shape),
+// medium ×1 and strong ×1 (one number, one shape between them). Figure colour polarity alternates,
+// so the figure is sometimes redder and sometimes greener (or bluer / yellower) than its background.
+const SHAPES = ["circle", "triangle", "cross"];
+function makePlateSet(seed) {
+  const rand = rng(seed);
+  const used = new Set();
+  const number = () => { let n; do { const a = 2 + Math.floor(rand() * 8); let b; do { b = 2 + Math.floor(rand() * 8); } while (b === a); n = String(a * 10 + b); } while (used.has(n)); used.add(n); return n; };
+  const digits = [], shapes = [];
+  for (const axis of ["L", "M", "S"]) {
+    const pol = shuffle([1, -1, 1, -1], rand);
+    const s23 = rand() < 0.5 ? ["digit", "shape"] : ["shape", "digit"];
+    const plan = [[1, "digit"], [1, "shape"], [2, s23[0]], [3, s23[1]]];
+    plan.forEach(([level, style], i) => (style === "digit" ? digits : shapes).push({ style, axis, level, pol: pol[i] }));
+  }
+  const D = shuffle(digits, rand), S = shuffle(shapes, rand), set = [{ style: "digit", axis: "lum", level: 0, pol: 1 }];
+  for (let i = 0; i < 6; i++) set.push(S[i], D[i]);
+  return set.map((p, i) => ({ ...p, n: i + 1, target: p.style === "digit" ? number() : SHAPES[Math.floor(rand() * 3)],
+    id: p.axis === "lum" ? "demo" : `${{ L: "P", M: "D", S: "T" }[p.axis]}${p.level}-${p.style === "digit" ? "num" : "shape"}`,
+    seed: (seed + (i + 1) * 7919) >>> 0 }));
+}
+// Typed shape names -> circle / triangle / cross ("" if not recognised). Thai, English and Japanese words.
+function normShape(text) {
+  const s = String(text || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+  if (!s) return "";
+  const has = list => list.some(w => s.includes(w));
+  if (has(["สามเหลี่ยม", "3เหลี่ยม", "triangle", "三角", "さんかく", "サンカク", "△", "▲"])) return "triangle";
+  if (has(["กากบาท", "กากะบาท", "กากบาด", "ไขว้", "เอ็กซ์", "เอกซ์", "บวก", "cross", "plus", "ばつ", "バツ", "ぺけ", "ペケ", "×", "✕", "✖", "+"]) || s === "x") return "cross";
+  if (has(["วงกลม", "กลม", "วงแหวน", "circle", "round", "ring", "まる", "マル", "丸", "円", "○", "◯", "●"]) || ["o", "0", "วง"].includes(s)) return "circle";
+  return "";
+}
+// Score one attempt. answers: [{id, axis, level, target, answer}]
+function scoreScreen(answers) {
+  const wrong = answers.filter(a => a.answer !== a.target);
+  const demo = answers.find(a => a.axis === "lum");
+  const err = { L: [], M: [], S: [] };
+  for (const a of wrong) if (a.axis !== "lum") err[a.axis].push(a.level);
+  const base = { wrong: wrong.length, total: answers.length, errP: err.L.length, errD: err.M.length, errT: err.S.length };
+  if (demo && demo.answer !== demo.target) return { ...base, result: "invalid", type: "", severity: 0, consistent: true };
+  if (!wrong.length) return { ...base, result: "pass", type: "", severity: 0, consistent: true };
+  const score = lv => lv.reduce((s, x) => s + x, 0);
+  const rg = err.L.length + err.M.length;
+  let type, axis = null;
+  if (err.S.length && !rg) { type = "tritan"; axis = "S"; }
+  else if (rg && !err.S.length) {
+    if (score(err.L) > score(err.M)) { type = "protan"; axis = "L"; }
+    else if (score(err.M) > score(err.L)) { type = "deutan"; axis = "M"; }
+    else { type = "redgreen"; }
+  } else type = "mixed";
+  // severity = the strongest level failed on the relevant axis (or both red–green axes)
+  const lv = axis ? err[axis] : (type === "redgreen" ? err.L.concat(err.M) : []);
+  const severity = lv.length ? Math.max(...lv) : 0;
+  // consistent = every level weaker than the strongest failed level was also failed
+  const consistentAxis = a => { const f = err[a]; if (!f.length) return true; const mx = Math.max(...f); for (let k = 1; k < mx; k++) if (!f.includes(k) && answers.some(x => x.axis === a && x.level === k)) return false; return true; };
+  const consistent = consistentAxis("L") && consistentAxis("M") && consistentAxis("S");
+  return { ...base, result: "fail", type, severity, consistent };
+}
+
+const DATA_COLS = ["record_id", "participant_id", "group", "language", "order_no", "sequence", "round", "form", "stimulus",
+  "H", "S", "L", "HEX", "swatch", "R", "G", "B", "L_star", "a_star", "b_star", "time_sec", "start_point", "start_HSL",
+  "gray_sec", "screening", "saved_at", "app_version"];
+const SCREEN_COLS = ["screen_id", "participant_id", "group", "language", "attempt", "result", "type", "severity",
+  "wrong", "total", "err_protan", "err_deutan", "err_tritan", "consistent", "answers", "seed", "started_at", "finished_at", "app_version"];
+function colorRow(r) {
+  return { record_id: r.id, participant_id: r.pid, group: r.group, language: r.lang, order_no: r.order, sequence: ORDERS[r.order].join("-"),
+    round: r.round, form: r.form, stimulus: r.stimulus, H: r.h, S: r.s, L: r.l, HEX: r.hex, R: r.rgb[0], G: r.rgb[1], B: r.rgb[2],
+    L_star: r.lab[0], a_star: r.lab[1], b_star: r.lab[2], time_sec: r.timeSec, start_point: r.startPoint, start_HSL: r.startHSL,
+    gray_sec: r.graySec, screening: r.screening, saved_at: r.savedAt, app_version: r.version || APP_VERSION };
+}
+function screenRow(s) {
+  return { screen_id: s.id, participant_id: s.pid, group: s.group, language: s.lang, attempt: s.attempt, result: s.result,
+    type: s.type, severity: s.severity, wrong: s.wrong, total: s.total, err_protan: s.errP, err_deutan: s.errD, err_tritan: s.errT,
+    consistent: s.consistent ? "yes" : "no", answers: s.answers.map(a => `${a.id}:${a.target}>${a.answer}`).join(" "),
+    seed: s.seed, started_at: s.startedAt, finished_at: s.finishedAt, app_version: s.version || APP_VERSION };
+}
+function workbookFor(records, screens, exportedAt) {
   const rows = [DATA_COLS];
-  for (const r of records) rows.push([r.pid, r.group, r.order, ORDERS[r.order].join("-"), r.round, r.form, r.stimulus,
-    r.h, r.s, r.l, r.hex, { fill: r.hex.slice(1) }, r.rgb[0], r.rgb[1], r.rgb[2], r.lab[0], r.lab[1], r.lab[2],
-    r.timeSec, r.startHSL, r.graySec, r.savedAt]);
+  for (const r of records) { const o = colorRow(r); rows.push(DATA_COLS.map(c => c === "swatch" ? { fill: r.hex.slice(1) } : o[c])); }
+  const srows = [SCREEN_COLS];
+  for (const s of screens) { const o = screenRow(s); srows.push(SCREEN_COLS.map(c => o[c])); }
   const people = new Set(records.map(r => r.pid)).size;
   const notes = [
     ["รายการ", "รายละเอียด"],
-    ["เครื่องมือ", "แถบผสมสีมัทฉะ v1.1 (เว็บแอป ทำงานแบบออฟไลน์)"],
+    ["เครื่องมือ", `แถบผสมสีมัทฉะ v${APP_VERSION} (เว็บแอป ทำงานแบบออฟไลน์)`],
     ["ส่งออกเมื่อ", exportedAt],
-    ["จำนวนผู้เข้าร่วม", people],
-    ["จำนวนแถว (สี)", records.length],
+    ["จำนวนผู้เข้าร่วมที่มีข้อมูลสี", people],
+    ["จำนวนแถวสี / ผลคัดกรอง", `${records.length} / ${screens.length}`],
     ["การแปลงสี", "HSL → sRGB (ปัดเป็นจำนวนเต็ม 0–255) → CIE XYZ (D65, IEC 61966-2-1) → CIE L*a*b* (จุดขาว D65: Xn 95.047, Yn 100, Zn 108.883) ปัด 2 ตำแหน่ง"],
     ["หมายเหตุการแปลงสี", "L*a*b* คำนวณโดยสมมติว่าหน้าจอแสดงผลตามมาตรฐาน sRGB ไม่ได้วัดจากหน้าจอจริง"],
-    ["participant_id", "รหัสผู้เข้าร่วม TH### / JP###"],
-    ["group", "TH = ไทย, JP = ญี่ปุ่น"],
+    ["language", "th = ไทย, en = English (ภาษาของคำสิ่งเร้าและคำสั่งที่ผู้เข้าร่วมเห็น)"],
     ["order_no / sequence", "ลำดับรอบ 1–6 และลำดับรูปแบบที่ใช้จริง"],
-    ["round", "รอบที่ผู้เข้าร่วมทำ (1–3) ตามลำดับเวลา"],
     ["form", "powder = ผงมัทฉะ, water = มัทฉะชงน้ำ (ไม่ใส่นม), milk = มัทฉะใส่นม"],
-    ["stimulus", "คำสิ่งเร้าที่แสดงบนจอ"],
-    ["H / S / L", "ค่าแถบเลื่อน H 0–359, S 0–100, L 0–100"],
-    ["HEX / R / G / B", "สีที่แสดงบนจอจริง (หลังปัดเป็นจำนวนเต็ม)"],
-    ["swatch", "ช่องระบายสีตาม HEX เพื่อดูด้วยตา"],
-    ["L_star / a_star / b_star", "ค่า CIE L*a*b*"],
-    ["time_sec", "วินาทีตั้งแต่รอบเริ่มจนกดยืนยัน"],
-    ["start_HSL / gray_sec", "ค่าเริ่มต้นของแถบเลื่อน และเวลาพักจอเทาที่ใช้ในรอบนั้น"],
+    ["start_point / start_HSL", "จุดเริ่มต้นของแถบเลื่อนที่สุ่มได้ในรอบนั้น (1–3) และค่า H/S/L ของจุดนั้น"],
+    ["screening", "ผลตรวจการมองเห็นสีของผู้เข้าร่วมก่อนผสมสี (pass หรือ skipped ตอนซ้อม)"],
+    ["แผ่นตรวจการมองเห็นสี", "แผ่นจุดสีที่สร้างขึ้นในแอปตามหลักการ pseudo-isochromatic ของ Ishihara และ HRR ไม่ใช่แผ่นฉบับจริง: แผ่นตัวอย่าง 1 แผ่น แล้วแผ่นตัวเลขสองหลักกับแผ่นรูปทรงสลับกัน 12 แผ่น ครอบคลุมแกนแดง (P) เขียว (D) และน้ำเงิน–เหลือง (T) แกนละ 4 แผ่น (จาง 2 กลาง 1 เข้ม 1) สีของตัวเลข/รูปกับพื้นสลับกันในแต่ละแผ่น ผู้เข้าร่วมพิมพ์คำตอบเอง"],
+    ["answers (sheet screening)", "รหัสแผ่น:คำตอบที่ถูก>คำตอบของผู้เข้าร่วม เช่น D1-shape:circle>none, P2-num:47>74 ถ้าพิมพ์ชื่อรูปที่แอปไม่รู้จักจะบันทึกเป็น ?ข้อความที่พิมพ์"],
     ["saved_at", "วันเวลาที่ยืนยันสี (เวลาท้องถิ่นของเครื่อง พร้อมเขตเวลา)"]
   ];
   return makeXlsx([
-    { name: "data", rows, widths: [14, 7, 9, 18, 7, 9, 30, 6, 6, 6, 10, 9, 6, 6, 6, 9, 9, 9, 9, 12, 9, 26] },
-    { name: "notes", rows: notes, widths: [24, 110] }
+    { name: "colors", rows, widths: [26, 14, 7, 9, 9, 18, 7, 9, 30, 6, 6, 6, 10, 9, 6, 6, 6, 9, 9, 9, 9, 11, 14, 9, 10, 26, 10] },
+    { name: "screening", rows: srows, widths: [16, 14, 7, 9, 8, 9, 10, 9, 7, 7, 10, 10, 10, 11, 60, 12, 26, 26, 10] },
+    { name: "notes", rows: notes, widths: [28, 110] }
   ]);
 }
 // CORE-END
 
+
 /* ---------------- page logic ---------------- */
 const $ = id => document.getElementById(id);
-const KEY = "matcha-mixer-v1";
+const KEY = "matcha-mixer-v2";
 const UI = {
   th: { H: "เฉดสี", S: "ความสดของสี", L: "ความสว่าง", ok: "ตกลง", inst1: "ปรับแถบเลื่อนให้ได้สีตามที่คุณนึกถึง",
         inst2: "ไม่ต้องคิดว่าสีไหนสวยหรือดีที่สุด\nเลือกสีที่ตรงกับภาพในความจำของคุณมากที่สุด",
-        q: "ใช้สีนี้ใช่ไหม", back: "แก้ไขต่อ", yes: "ยืนยัน", rest: "พักสายตาสักครู่", round: (i) => `รอบที่ ${i} / 3`,
-        thanks: "ขอบคุณที่เข้าร่วมการวิจัย" },
-  ja: { H: "色相", S: "彩度", L: "明度", ok: "決定", inst1: "スライダーを動かして、思い浮かべる色にしてください。",
-        inst2: "きれいな色や良い色を選ぶ必要はありません。\n記憶に最も近い色を選んでください。",
-        q: "この色でよろしいですか？", back: "調整に戻る", yes: "確定", rest: "少し目を休めてください", round: (i) => `${i} / 3`,
-        thanks: "ご協力ありがとうございました" }
+        q: "ใช้สีนี้ใช่ไหม", back: "แก้ไขต่อ", yes: "ยืนยัน", rest: "พักสายตาสักครู่", round: i => `รอบที่ ${i} / 3`,
+        thanks: "ขอบคุณที่เข้าร่วมการวิจัย",
+        introTitle: "ตรวจการมองเห็นสี",
+        introBody: "จะมีวงกลมที่ทำจากจุดสีขึ้นมาทีละแผ่น สลับระหว่างตัวเลขกับรูปทรง\nให้พิมพ์ตัวเลขหรือชื่อรูปที่เห็นในวงกลม\nถ้ามองไม่เห็น ให้กด “มองไม่เห็น” ตอบตามที่เห็นจริง ไม่ต้องเดา",
+        start: "เริ่ม", qDigit: "พิมพ์ตัวเลขที่เห็น", qShape: "พิมพ์ชื่อรูปที่เห็น", none: "มองไม่เห็น", next: "ถัดไป",
+        digitPh: "แตะตัวเลขด้านล่าง", shapePh: "พิมพ์ชื่อรูปที่นี่", del: "ลบ",
+        plateNo: (i, n) => `แผ่นที่ ${i} / ${n}`, shape: { circle: "วงกลม", triangle: "สามเหลี่ยม", cross: "กากบาท" },
+        passTitle: "ตรวจการมองเห็นสีเสร็จแล้ว",
+        passBody: s => `ขั้นต่อไป พักสายตาที่จอสีเทา ${s} วินาที\nแล้วผสมสีตามภาพในความจำ 3 รอบ`, passGo: "ไปต่อ",
+        failTitle: "ผลคัดกรอง: ไม่ผ่าน", invalidTitle: "ผลคัดกรอง: ใช้ไม่ได้",
+        invalidBody: "ตอบแผ่นแรกซึ่งเป็นแผ่นตัวอย่างไม่ถูก ผู้เข้าร่วมอาจยังไม่เข้าใจวิธีตอบ ให้อธิบายวิธีตอบแล้วทดสอบซ้ำ",
+        type: { protan: "ตาบอดสีแดง (Protan)", deutan: "ตาบอดสีเขียว (Deutan)", tritan: "ตาบอดสีน้ำเงิน–เหลือง (Tritan)",
+                redgreen: "ตาบอดสีแดง–เขียว (แยกชนิด Protan / Deutan ไม่ได้)", mixed: "ผลไม่ชัดเจน (ตอบผิดทั้งแกนแดง–เขียวและน้ำเงิน–เหลือง)" },
+        sev: ["", "ระดับเล็กน้อย", "ระดับปานกลาง", "ระดับรุนแรง"],
+        sevNote: ["", "ยังแยกสีกลุ่มนี้ได้ แต่ได้น้อยกว่าคนทั่วไป (anomalous trichromacy ระดับอ่อน)",
+                  "แยกสีกลุ่มนี้ได้น้อยกว่าคนทั่วไปชัดเจน (anomalous trichromacy ระดับปานกลาง)",
+                  "แยกสีกลุ่มนี้แทบไม่ได้ (อาจเป็นแบบ -opia หรือ anomalous ระดับรุนแรง)"],
+        lead: (pid, t) => `ผู้เข้าร่วม ${pid} มีแนวโน้ม${t}`,
+        detail: s => `ตอบผิด ${s.wrong} จาก ${s.total} แผ่น · แกนแดง ${s.errP} · แกนเขียว ${s.errD} · แกนน้ำเงิน–เหลือง ${s.errT}`,
+        incons: "คำตอบไม่สอดคล้องกัน (ผิดแผ่นที่สีเข้มแต่ถูกแผ่นที่สีจาง) ควรทดสอบซ้ำ",
+        note: "ผลนี้มาจากแบบคัดกรองบนหน้าจอที่พัฒนาขึ้นสำหรับงานวิจัยนี้ ไม่ใช่การวินิจฉัยทางการแพทย์ หากต้องการผลยืนยันควรตรวจกับจักษุแพทย์",
+        retry: "ทดสอบซ้ำ", end: "จบ กลับหน้าผู้วิจัย", tutor: "วิธีทำแบบทดสอบ" },
+  en: { H: "Hue", S: "Saturation", L: "Lightness", ok: "OK", inst1: "Move the sliders until the color matches what you picture.",
+        inst2: "Don't look for the prettiest or the “best” color.\nChoose the color closest to the image in your memory.",
+        q: "Use this color?", back: "Keep adjusting", yes: "Confirm", rest: "Please rest your eyes", round: i => `Round ${i} of 3`,
+        thanks: "Thank you for taking part",
+        introTitle: "Color vision check",
+        introBody: "Circles made of colored dots will appear one at a time, switching between numbers and shapes.\nType the number or the name of the shape you see in each circle.\nIf you can't see one, tap “I can't see it”. Answer what you actually see; please don't guess.",
+        start: "Start", qDigit: "Type the number you see", qShape: "Type the name of the shape you see", none: "I can't see it", next: "Next",
+        digitPh: "Tap the numbers below", shapePh: "Type the shape name here", del: "Delete",
+        plateNo: (i, n) => `Plate ${i} of ${n}`, shape: { circle: "Circle", triangle: "Triangle", cross: "Cross" },
+        passTitle: "Color vision check complete",
+        passBody: s => `Next, rest your eyes on a gray screen for ${s} seconds,\nthen mix 3 colors from memory.`, passGo: "Continue",
+        failTitle: "Screening result: not passed", invalidTitle: "Screening result: invalid",
+        invalidBody: "The first plate is a practice plate and it was answered incorrectly. The participant may not have understood how to answer. Explain again and repeat the test.",
+        type: { protan: "a protan (red) color vision deficiency", deutan: "a deutan (green) color vision deficiency", tritan: "a tritan (blue–yellow) color vision deficiency",
+                redgreen: "a red–green color vision deficiency (protan / deutan not distinguished)", mixed: "an unclear result (errors on both red–green and blue–yellow plates)" },
+        sev: ["", "mild", "medium", "strong"],
+        sevNote: ["", "Can still tell these colors apart, but less well than most people (mild anomalous trichromacy).",
+                  "Clearly weaker than most people at telling these colors apart (medium anomalous trichromacy).",
+                  "Can hardly tell these colors apart (possibly dichromacy or strong anomalous trichromacy)."],
+        lead: (pid, t) => `Participant ${pid} shows signs of ${t}`,
+        detail: s => `Wrong on ${s.wrong} of ${s.total} plates · red axis ${s.errP} · green axis ${s.errD} · blue–yellow axis ${s.errT}`,
+        incons: "The answers are inconsistent (a strong plate was missed but a fainter one was answered correctly). Repeat the test.",
+        note: "This result comes from an on-screen screening test made for this study. It is not a medical diagnosis. For a confirmed result, see an eye doctor.",
+        retry: "Test again", end: "Finish (back to researcher)", tutor: "How it works" }
 };
+const MAX_ATTEMPTS = 2;
 
-let state = { settings: { graySec: 60, startH: 180, startS: 0, startL: 50, showHex: true }, records: [] };
+let state = { settings: { graySec: 60, starts: DEFAULT_STARTS.map(p => ({ ...p })), showHex: true, skipScreen: false, sheetUrl: "" },
+  records: [], screens: [], sync: { last: "", error: "" } };
 let storeOk = true;
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw); if (s && Array.isArray(s.records)) state = { settings: { ...state.settings, ...(s.settings || {}) }, records: s.records }; }
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && Array.isArray(s.records)) state = { settings: { ...state.settings, ...(s.settings || {}) }, records: s.records, screens: s.screens || [], sync: s.sync || { last: "", error: "" } };
+    } else {
+      // carry over data collected with version 1.1
+      const old = localStorage.getItem("matcha-mixer-v1");
+      if (old) {
+        const o = JSON.parse(old);
+        if (o && Array.isArray(o.records)) state.records = o.records.map((r, i) => ({ ...r, id: `${r.pid}-R${r.round}-v1-${i}`,
+          lang: r.group === "TH" ? "th" : "ja", startPoint: "", screening: "v1.1", version: "1.1", synced: false }));
+      }
+    }
     localStorage.setItem(KEY + "-probe", "1"); localStorage.removeItem(KEY + "-probe");
   } catch (e) { storeOk = false; }
 }
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); storeOk = true; } catch (e) { storeOk = false; } $("storeWarn").hidden = storeOk; }
 
-let group = "TH", order = null, session = null, restTimer = null, wakeLock = null;
+let group = "TH", plang = "th", pendingOrder = null, orderUnlocked = false, session = null, restTimer = null, wakeLock = null;
 
-/* ---- console ---- */
+/* ---- participants ---- */
 function participants() {
   const map = new Map();
-  for (const r of state.records) {
-    if (!map.has(r.pid)) map.set(r.pid, { pid: r.pid, group: r.group, order: r.order, recs: [], last: r.savedAt });
-    const p = map.get(r.pid); p.recs.push(r); p.last = r.savedAt;
-  }
+  const get = (pid, g) => { if (!map.has(pid)) map.set(pid, { pid, group: g, order: null, recs: [], screens: [], last: "" }); return map.get(pid); };
+  for (const s of state.screens) { const p = get(s.pid, s.group); p.screens.push(s); if (s.finishedAt > p.last) p.last = s.finishedAt; }
+  for (const r of state.records) { const p = get(r.pid, r.group); p.recs.push(r); p.order = r.order; if (r.savedAt > p.last) p.last = r.savedAt; }
   return [...map.values()];
+}
+function screenStatus(p) {
+  if (p.recs.length && !p.screens.length) return p.recs[0].screening === "skipped" ? "skipped" : "old";
+  if (!p.screens.length) return "none";
+  const last = p.screens[p.screens.length - 1];
+  return last.result;
 }
 function nextId(g) {
   let max = 0; for (const p of participants()) if (p.group === g) max = Math.max(max, parseInt(p.pid.slice(2), 10) || 0);
@@ -530,26 +977,39 @@ function nextId(g) {
 }
 function orderCounts(g) {
   const c = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
-  for (const p of participants()) if (p.group === g) c[p.order]++;
+  for (const p of participants()) if (p.group === g && p.order) c[p.order]++;
   return c;
 }
+function assignOrder() {
+  const c = orderCounts(group); const min = Math.min(...Object.values(c));
+  const pool = Object.keys(c).filter(k => c[k] === min).map(Number);
+  pendingOrder = pool[Math.floor(Math.random() * pool.length)];
+}
+
+/* ---- console ---- */
 function renderOrders() {
-  const c = orderCounts(group); const box = $("orders"); box.textContent = "";
+  $("orderPanel").hidden = !orderUnlocked;
+  $("showOrder").hidden = orderUnlocked;
+  $("orderMask").textContent = orderUnlocked ? `ลำดับ ${pendingOrder}: ${ORDERS[pendingOrder].map(f => FORMS[f].short).join(" → ")}` : "สุ่มไว้แล้ว · ซ่อนอยู่";
+  const box = $("orders"); box.textContent = "";
+  if (!orderUnlocked) return;
+  const c = orderCounts(group);
   for (let n = 1; n <= 6; n++) {
     const b = document.createElement("button"); b.type = "button"; b.className = "ord"; b.setAttribute("role", "radio");
-    b.setAttribute("aria-checked", String(order === n));
+    b.setAttribute("aria-checked", String(pendingOrder === n));
     const t = document.createElement("b"); t.textContent = "ลำดับ " + n;
     const s = document.createElement("span"); s.textContent = ORDERS[n].map(f => FORMS[f].short).join(" → ");
     const u = document.createElement("span"); u.className = "use num"; u.textContent = `ใช้แล้ว ${c[n]} / 25`;
     const bar = document.createElement("span"); bar.className = "bar"; const i = document.createElement("i"); i.style.width = Math.min(100, c[n] / 25 * 100) + "%"; bar.append(i);
     b.append(t, s, u, bar);
-    b.addEventListener("click", () => { order = n; renderOrders(); validate(); });
+    b.addEventListener("click", () => { pendingOrder = n; renderOrders(); });
     box.append(b);
   }
 }
+function setLang(l) { plang = l; $("lTH").setAttribute("aria-pressed", String(l === "th")); $("lEN").setAttribute("aria-pressed", String(l === "en")); validate(); }
 function setGroup(g) {
   group = g; $("gTH").setAttribute("aria-pressed", String(g === "TH")); $("gJP").setAttribute("aria-pressed", String(g === "JP"));
-  $("pid").value = nextId(g); order = null; renderOrders(); validate();
+  $("pid").value = nextId(g); orderUnlocked = false; assignOrder(); setLang(g === "TH" ? "th" : "en"); renderOrders(); validate();
 }
 function validate() {
   const id = $("pid").value.trim().toUpperCase();
@@ -557,89 +1017,85 @@ function validate() {
   const exists = participants().some(p => p.pid === id);
   const hint = $("pidHint");
   if (!okFmt) { hint.textContent = `ต้องขึ้นต้นด้วย ${group} ตามด้วยเลข 3 หลัก เช่น ${group}001`; hint.className = "hint bad"; }
-  else if (exists) { hint.textContent = "รหัสนี้มีข้อมูลแล้ว ใช้รหัสใหม่ หรือลบข้อมูลเดิมก่อน"; hint.className = "hint bad"; }
+  else if (exists) { hint.textContent = "รหัสนี้มีข้อมูลแล้ว ใช้รหัสใหม่ หรือลบข้อมูลเดิมในหน้าข้อมูลสีก่อน"; hint.className = "hint bad"; }
   else { hint.textContent = "รูปแบบ TH001–TH150 หรือ JP001–JP150"; hint.className = "hint"; }
-  const ready = okFmt && !exists && order !== null;
+  const ready = okFmt && !exists && pendingOrder !== null;
   $("start").disabled = !ready;
-  $("startHint").textContent = ready ? `${id} · ลำดับ ${order} · ${ORDERS[order].map(f => FORMS[f].short).join(" → ")} · ภาษา${group === "TH" ? "ไทย" : "ญี่ปุ่น"}` : (order === null ? "เลือกลำดับรอบก่อน" : "");
+  $("startHint").textContent = ready ? `${id} · ภาษา${plang === "th" ? "ไทย" : " English"}${state.settings.skipScreen ? " · ข้ามการตรวจสายตา (โหมดซ้อม)" : ""}` : "";
 }
+const SCR_LABEL = { pass: "ผ่าน", fail: "ไม่ผ่าน", invalid: "ใช้ไม่ได้ (ต้องทดสอบใหม่)", skipped: "ข้าม (ซ้อม)", old: "ไม่มีข้อมูลคัดกรอง (v1.1)", none: "—" };
 function renderData() {
   const ps = participants();
-  $("nPeople").textContent = ps.length;
-  $("nTH").textContent = ps.filter(p => p.group === "TH").length;
-  $("nJP").textContent = ps.filter(p => p.group === "JP").length;
-  $("nRows").textContent = state.records.length;
+  const complete = ps.filter(p => p.recs.length === 3);
+  $("nPeople").textContent = complete.length;
+  $("nTH").textContent = complete.filter(p => p.group === "TH").length;
+  $("nJP").textContent = complete.filter(p => p.group === "JP").length;
+  $("nFail").textContent = ps.filter(p => screenStatus(p) === "fail").length;
   const tb = $("rows"); tb.textContent = "";
   $("emptyRows").hidden = ps.length > 0;
   ps.sort((a, b) => (a.last < b.last ? 1 : -1));
   for (const p of ps) {
     const tr = document.createElement("tr");
     const td = (txt, cls) => { const c = document.createElement("td"); c.textContent = txt; if (cls) c.className = cls; tr.append(c); return c; };
-    td(p.pid, "num"); td(String(p.order), "num");
-    for (const f of ["powder", "water", "milk"]) { const r = p.recs.find(x => x.form === f); td(r ? r.hex : "—", "hex"); }
-    const st = td(""); const tag = document.createElement("span");
-    const done = p.recs.length === 3; const inXl = p.recs.every(r => r.xl);
-    tag.className = "tag" + (inXl ? "" : " todo");
-    tag.textContent = (done ? "ครบ 3 สี" : `ไม่ครบ ${p.recs.length}/3`) + (inXl ? " · อยู่ใน Excel แล้ว" : " · ยังไม่ได้บันทึก Excel");
-    st.append(tag);
-    const del = td(""); const b = document.createElement("button"); b.type = "button"; b.className = "btn small danger"; b.textContent = "ลบ";
-    let armed = null;
-    b.addEventListener("click", () => {
-      if (!armed) { b.classList.add("armed"); b.textContent = `แตะอีกครั้งเพื่อลบ ${p.pid}`; armed = setTimeout(() => { armed = null; b.classList.remove("armed"); b.textContent = "ลบ"; }, 4000); return; }
-      clearTimeout(armed); state.records = state.records.filter(r => r.pid !== p.pid); persist(); refreshConsole();
-    });
-    del.append(b); tb.append(tr);
+    td(p.pid, "num");
+    const st = screenStatus(p); td(SCR_LABEL[st] + (p.screens.length > 1 ? ` · ${p.screens.length} ครั้ง` : ""));
+    td(p.recs.length ? `${p.recs.length} / 3` : "—", "num");
+    const items = [...p.recs, ...p.screens]; const pend = items.filter(x => !x.synced).length;
+    const c = td(""); const tag = document.createElement("span");
+    tag.className = "tag " + (pend ? "todo" : "okk"); tag.textContent = !state.settings.sheetUrl ? "ยังไม่ได้ตั้งค่า" : pend ? `รอส่ง ${pend}` : "ส่งแล้ว";
+    c.append(tag); tb.append(tr);
   }
-  const pending = state.records.filter(r => !r.xl).length;
-  const un = $("unsaved");
-  un.hidden = pending === 0;
-  un.textContent = `มี ${pending} สีที่ยังไม่อยู่ในไฟล์ Excel ใด ดาวน์โหลด Excel ก่อนปิดหน้านี้ ข้อมูลในเบราว์เซอร์อาจถูกลบได้ถ้าไม่ได้เปิดหน้านี้นาน`;
-  $("exportAll").disabled = state.records.length === 0;
-}
-function renderSettings() {
-  const s = state.settings;
-  $("sGray").value = s.graySec; $("sH").value = s.startH; $("sS").value = s.startS; $("sL").value = s.startL; $("sHex").checked = s.showHex;
-  const wr = $("wordRows"); wr.textContent = "";
-  for (const f of ["powder", "water", "milk"]) {
-    const tr = document.createElement("tr");
-    for (const [t, lang] of [[FORMS[f].short, "th"], [FORMS[f].th, "th"], [FORMS[f].ja, "ja"]]) { const c = document.createElement("td"); c.textContent = t; c.lang = lang; tr.append(c); }
-    wr.append(tr);
-  }
-}
-function readSettings() {
-  const clamp = (v, lo, hi, d) => { v = parseInt(v, 10); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
-  const s = state.settings;
-  s.graySec = clamp($("sGray").value, 0, 300, 60); s.startH = clamp($("sH").value, 0, 359, 180);
-  s.startS = clamp($("sS").value, 0, 100, 0); s.startL = clamp($("sL").value, 0, 100, 50); s.showHex = $("sHex").checked;
-  persist(); renderSettings();
+  renderSync();
 }
 function refreshConsole() { renderOrders(); renderData(); validate(); }
 
-/* ---- participant flow ---- */
-function show(which) {
-  for (const id of ["rest", "task", "thanks"]) $(id).hidden = id !== which;
-  $("exit").hidden = which === "thanks";
-  $("roundNo").hidden = which !== "task";
+/* ---- code lock ---- */
+let codeCb = null;
+function askCode(cb, q) {
+  codeCb = cb; $("codeQ").textContent = q || "ใส่รหัสผู้วิจัย"; $("codeIn").value = ""; $("codeMsg").textContent = "";
+  $("codeBox").hidden = false; setTimeout(() => $("codeIn").focus(), 50);
 }
-function enterStage() {
-  document.body.classList.add("field"); $("console").hidden = true; $("stage").hidden = false;
-  $("stage").lang = session.lang; $("confirmBox").lang = session.lang;
+function submitCode() {
+  if ($("codeIn").value.trim() === ADMIN_CODE) { $("codeBox").hidden = true; const cb = codeCb; codeCb = null; if (cb) cb(); }
+  else { $("codeMsg").textContent = "รหัสไม่ถูกต้อง"; $("codeIn").value = ""; $("codeIn").focus(); }
+}
+
+/* ---- participant flow ---- */
+const SCREENS = ["intro", "plate", "passed", "rest", "task", "thanks"];
+function show(which) {
+  for (const id of SCREENS) $(id).hidden = id !== which;
+  $("exit").hidden = which === "thanks";
+  $("roundNo").hidden = !(which === "task" || which === "plate");
+  $("plang").hidden = !(which === "intro" || which === "passed");
+}
+function applyLang() {
   const t = UI[session.lang];
+  $("stage").lang = session.lang; $("confirmBox").lang = session.lang; $("resultBox").lang = session.lang;
+  $("plTH").setAttribute("aria-pressed", String(session.lang === "th")); $("plEN").setAttribute("aria-pressed", String(session.lang === "en"));
   $("lH").textContent = t.H; $("lS").textContent = t.S; $("lL").textContent = t.L;
   $("ok").textContent = t.ok; $("inst1").textContent = t.inst1; $("inst2").textContent = t.inst2;
   $("cQ").textContent = t.q; $("cBack").textContent = t.back; $("cYes").textContent = t.yes;
   $("restTxt").textContent = t.rest; $("thanksTxt").textContent = t.thanks;
-  requestWake();
+  $("introTitle").textContent = t.introTitle; $("introBody").textContent = t.introBody; $("introGo").textContent = t.start;
+  $("passTitle").textContent = t.passTitle; $("passBody").textContent = t.passBody(state.settings.graySec); $("passGo").textContent = t.passGo;
+  $("padNone").textContent = t.none; $("plateNext").textContent = t.next;
+  $("digitOut").dataset.ph = t.digitPh; $("shapeIn").placeholder = t.shapePh; $("keyDel").setAttribute("aria-label", t.del);
+  document.querySelectorAll(".tut-btn .tl").forEach(e => { e.textContent = t.tutor; });
+  if (!$("plate").hidden && session.plates) setPlateText();
+}
+function enterStage() {
+  document.body.classList.add("field"); $("console").hidden = true; $("stage").hidden = false;
+  applyLang(); requestWake();
   const el = document.documentElement;
   try { const fs = el.requestFullscreen || el.webkitRequestFullscreen; if (fs) { const p = fs.call(el); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
 }
 function leaveStage() {
   clearInterval(restTimer); restTimer = null; session = null;
-  $("confirmBox").hidden = true; $("abortBox").hidden = true;
+  for (const id of ["confirmBox", "abortBox", "resultBox"]) $(id).hidden = true;
   $("stage").hidden = true; $("console").hidden = false; document.body.classList.remove("field");
   releaseWake();
   try { const ex = document.exitFullscreen || document.webkitExitFullscreen; if ((document.fullscreenElement || document.webkitFullscreenElement) && ex) { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
-  $("pid").value = nextId(group); order = null; refreshConsole(); window.scrollTo(0, 0);
+  setGroup(group); refreshConsole(); window.scrollTo(0, 0);
 }
 function rest(next) {
   show("rest");
@@ -653,10 +1109,121 @@ function rest(next) {
   };
   clearInterval(restTimer); tick(); restTimer = setInterval(tick, 250);
 }
+
+/* ---- screening ---- */
+const PLATE_FONT = { one: 0.58, two: 0.46, dx: 0.17, weight: 700, stroke: 0.008 };
+const PLATE_DOTS = [0.0145, 0.0105, 0.0072];
+function drawPlate(cv, plate) {
+  const S = cv.width, ctx = cv.getContext("2d"); ctx.clearRect(0, 0, S, S);
+  const cx = S / 2, R = S * 0.485;
+  ctx.fillStyle = "#D9D5CB"; ctx.beginPath(); ctx.arc(cx, cx, R, 0, Math.PI * 2); ctx.fill();
+  // figure mask
+  const m = document.createElement("canvas"); m.width = m.height = S; const mc = m.getContext("2d");
+  mc.translate(cx, cx); mc.fillStyle = mc.strokeStyle = "#000"; mc.lineJoin = mc.lineCap = "round";
+  if (plate.style === "digit") {
+    // digits drawn one by one with a clear gap so two-digit numbers do not merge into one blob
+    const chars = plate.target.split(""), fs = S * (chars.length > 1 ? PLATE_FONT.two : PLATE_FONT.one);
+    mc.font = `${PLATE_FONT.weight} ${Math.round(fs)}px -apple-system,"Helvetica Neue",Arial,sans-serif`;
+    mc.textAlign = "center"; mc.textBaseline = "middle"; mc.lineWidth = S * PLATE_FONT.stroke;
+    chars.forEach((ch, i) => { const x = chars.length > 1 ? (i ? 1 : -1) * S * PLATE_FONT.dx : 0; mc.fillText(ch, x, S * 0.035); mc.strokeText(ch, x, S * 0.035); });
+  } else {
+    mc.lineWidth = S * 0.09; mc.beginPath();
+    if (plate.target === "circle") mc.arc(0, 0, S * 0.2, 0, Math.PI * 2);
+    else if (plate.target === "triangle") { const r = S * 0.27; for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 3; const x = r * Math.cos(a), y = r * Math.sin(a) + S * 0.04; k ? mc.lineTo(x, y) : mc.moveTo(x, y); } mc.closePath(); }
+    else { const d = S * 0.19; mc.moveTo(-d, -d); mc.lineTo(d, d); mc.moveTo(d, -d); mc.lineTo(-d, d); }
+    mc.stroke();
+  }
+  const mask = mc.getImageData(0, 0, S, S).data;
+  // dot packing (seeded)
+  const rand = rng(plate.seed); const gap = S * 0.003; const radii = PLATE_DOTS.map(r => r * S);
+  const cell = radii[0] * 2 + gap, cols = Math.ceil(S / cell), grid = new Map(), dots = [];
+  const tries = [6000, 11000, 28000];
+  radii.forEach((r, ri) => {
+    for (let t = 0; t < tries[ri]; t++) {
+      const ang = rand() * Math.PI * 2, rad = Math.sqrt(rand()) * (R - r - gap);
+      const x = cx + rad * Math.cos(ang), y = cx + rad * Math.sin(ang);
+      const gx = Math.floor(x / cell), gy = Math.floor(y / cell); let ok = true;
+      for (let i = gx - 1; i <= gx + 1 && ok; i++) for (let j = gy - 1; j <= gy + 1 && ok; j++) {
+        const lst = grid.get(i * cols + j); if (!lst) continue;
+        for (const d of lst) { const dx = d[0] - x, dy = d[1] - y; if (dx * dx + dy * dy < (d[2] + r + gap) ** 2) { ok = false; break; } }
+      }
+      if (!ok) continue;
+      const d = [x, y, r]; dots.push(d); const k = gx * cols + gy; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(d);
+    }
+  });
+  const col = plateColors(plate.axis, plate.level, plate.pol);
+  for (const [x, y, r] of dots) {
+    const inFig = mask[(Math.round(y) * S + Math.round(x)) * 4 + 3] > 127;
+    const k = 1 + (rand() * 2 - 1) * PLATE.jitter;
+    const c = (inFig ? col.fig : col.bg).map(v => Math.round(lin2s(v * k) * 255));
+    ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+}
+function setPlateText() {
+  const t = UI[session.lang], p = session.plates[session.pi];
+  $("plateQ").textContent = p.style === "digit" ? t.qDigit : t.qShape;
+  $("roundNo").textContent = t.plateNo(session.pi + 1, session.plates.length);
+}
+function showIntro() { show("intro"); }
+function beginPlates() {
+  session.attempt++; const seed = (Math.random() * 4294967296) >>> 0;
+  session.scr = { seed, plates: makePlateSet(seed), answers: [], startedAt: localStamp(new Date()) };
+  session.plates = session.scr.plates; session.pi = 0; showPlate();
+}
+let plateTyped = "", plateNone = false, plateT0 = 0;
+function plateStyle() { return session && session.plates ? session.plates[session.pi].style : null; }
+function updatePlateAnswer() {
+  $("digitOut").textContent = plateTyped;
+  $("padNone").setAttribute("aria-pressed", String(plateNone));
+  const has = plateStyle() === "digit" ? plateTyped.length > 0 : $("shapeIn").value.trim().length > 0;
+  $("plateNext").disabled = !(plateNone || has);
+}
+function showPlate() {
+  const p = session.plates[session.pi];
+  show("plate"); drawPlate($("plateCv"), p);
+  $("digitEntry").hidden = p.style !== "digit"; $("shapeIn").hidden = p.style !== "shape";
+  plateTyped = ""; plateNone = false; $("shapeIn").value = "";
+  updatePlateAnswer(); setPlateText(); plateT0 = performance.now();
+}
+function typeDigit(d) { if (plateStyle() !== "digit") return; plateNone = false; if (d === "del") plateTyped = plateTyped.slice(0, -1); else if (plateTyped.length < 2) plateTyped += d; updatePlateAnswer(); }
+function nextPlate() {
+  if ($("plateNext").disabled) return;
+  const p = session.plates[session.pi]; const raw = p.style === "digit" ? plateTyped : $("shapeIn").value.trim();
+  const answer = plateNone ? "none" : p.style === "digit" ? plateTyped : (normShape(raw) || "?" + raw);
+  $("shapeIn").blur();
+  session.scr.answers.push({ id: p.id, style: p.style, axis: p.axis, level: p.level, pol: p.pol, target: p.target, answer, raw: plateNone ? "" : raw, rt: Math.round(performance.now() - plateT0) });
+  session.pi++;
+  if (session.pi < session.plates.length) showPlate(); else finishScreen();
+}
+function finishScreen() {
+  const res = scoreScreen(session.scr.answers);
+  const rec = { id: `${session.pid}-S${session.attempt}`, pid: session.pid, group: session.group, lang: session.lang, attempt: session.attempt,
+    ...res, answers: session.scr.answers, seed: session.scr.seed, startedAt: session.scr.startedAt, finishedAt: localStamp(new Date()), version: APP_VERSION, synced: false };
+  state.screens.push(rec); persist(); trySync();
+  if (res.result === "pass") { session.screening = "pass"; show("passed"); return; }
+  const t = UI[session.lang];
+  $("rTitle").textContent = res.result === "invalid" ? t.invalidTitle : t.failTitle;
+  if (res.result === "invalid") { $("rType").textContent = t.invalidBody; $("rDetail").textContent = ""; $("rNote2").textContent = ""; }
+  else {
+    const tn = t.type[res.type] + (res.severity && res.type !== "mixed" ? (session.lang === "th" ? " " + t.sev[res.severity] : ` (${t.sev[res.severity]})`) : "");
+    $("rType").textContent = t.lead(session.pid, tn);
+    $("rDetail").textContent = t.detail(res);
+    $("rNote2").textContent = [res.severity && res.type !== "mixed" ? t.sevNote[res.severity] : "", res.consistent ? "" : t.incons].filter(Boolean).join(" ");
+  }
+  $("rNote").textContent = t.note;
+  $("rRetry").textContent = t.retry; $("rEnd").textContent = t.end;
+  $("rRetry").hidden = session.attempt >= MAX_ATTEMPTS;
+  $("resultBox").hidden = false;
+}
+
+/* ---- colour mixing ---- */
 function startRound() {
   const s = state.settings; const form = session.seq[session.round];
-  $("rH").value = s.startH; $("rS").value = s.startS; $("rL").value = s.startL;
+  const sp = s.starts[session.startOrder[session.round]];
+  $("rH").value = sp.h; $("rS").value = sp.s; $("rL").value = sp.l;
+  session.sp = { idx: session.startOrder[session.round] + 1, ...sp };
   $("word").textContent = FORMS[form][session.lang];
+  const note = FORMS[form].note; $("wordNote").hidden = !note; if (note) $("wordNote").textContent = note[session.lang];
   $("roundNo").textContent = UI[session.lang].round(session.round + 1);
   $("hexOut").hidden = !s.showHex;
   paint(); show("task"); session.t0 = performance.now(); $("rH").focus({ preventScroll: true });
@@ -675,21 +1242,21 @@ function paint() {
 }
 function localStamp(d) {
   const p = n => String(n).padStart(2, "0"); const off = -d.getTimezoneOffset();
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} ${off >= 0 ? "+" : "-"}${p(Math.floor(Math.abs(off) / 60))}:${p(Math.abs(off) % 60)}`;
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${off >= 0 ? "+" : "-"}${p(Math.floor(Math.abs(off) / 60))}:${p(Math.abs(off) % 60)}`;
 }
 function confirmColor() {
   const c = current(); const s = state.settings; const form = session.seq[session.round];
   state.records.push({
-    pid: session.pid, group: session.group, order: session.order, round: session.round + 1, form,
-    stimulus: FORMS[form][session.lang], h: c.h, s: c.s, l: c.l, hex: c.hex, rgb: c.rgb, lab: rgbToLab(c.rgb),
-    timeSec: Math.round((performance.now() - session.t0) / 100) / 10,
-    startHSL: `${s.startH}/${s.startS}/${s.startL}`, graySec: s.graySec, savedAt: localStamp(new Date()), xl: false
+    id: `${session.pid}-R${session.round + 1}-${Date.now()}`, pid: session.pid, group: session.group, lang: session.lang, order: session.order,
+    round: session.round + 1, form, stimulus: FORMS[form][session.lang], h: c.h, s: c.s, l: c.l, hex: c.hex, rgb: c.rgb, lab: rgbToLab(c.rgb),
+    timeSec: Math.round((performance.now() - session.t0) / 100) / 10, startPoint: session.sp.idx, startHSL: `H${session.sp.h} S${session.sp.s} L${session.sp.l}`,
+    graySec: s.graySec, screening: session.screening, savedAt: localStamp(new Date()), version: APP_VERSION, synced: false
   });
-  persist();
+  persist(); trySync();
   $("confirmBox").hidden = true;
   session.round++;
   if (session.round < 3) rest(startRound);
-  else { show("thanks"); $("saveOne").textContent = `บันทึก Excel ของ ${session.pid}`; $("staffNote").textContent = "สำหรับผู้วิจัย"; $("saveOneMsg").textContent = ""; releaseWake(); }
+  else { show("thanks"); releaseWake(); }
 }
 
 /* ---- wake lock ---- */
@@ -697,73 +1264,302 @@ async function requestWake() { try { if ("wakeLock" in navigator) wakeLock = awa
 function releaseWake() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && session) requestWake(); });
 
-/* ---- saving files ---- */
+/* ---- Google Sheets sync ---- */
+let syncing = false;
+function pending() { return { colors: state.records.filter(r => !r.synced), screens: state.screens.filter(s => !s.synced) }; }
+function renderSync() {
+  const url = state.settings.sheetUrl; const p = pending(); const nP = p.colors.length + p.screens.length;
+  const nAll = state.records.length + state.screens.length;
+  let txt;
+  if (!url) txt = `Google Sheets: ยังไม่ได้ตั้งค่า · ข้อมูลเก็บในเครื่องอย่างเดียว (${nAll} แถว)`;
+  else txt = `Google Sheets: ส่งแล้ว ${nAll - nP} แถว · รอส่ง ${nP}` + (syncing ? " · กำลังส่ง…" : "") +
+    (state.sync.last ? ` · ส่งล่าสุด ${state.sync.last.slice(0, 16).replace("T", " ")}` : "") + (state.sync.error ? ` · ${state.sync.error}` : "");
+  $("syncLine").textContent = txt; $("syncLine2").textContent = txt;
+  $("syncNow").disabled = !url || !nP || syncing; $("syncNow2").disabled = !url || !nP || syncing;
+}
+async function trySync() {
+  const url = state.settings.sheetUrl;
+  if (!url || syncing) { renderSync(); return; }
+  const p = pending();
+  if (!p.colors.length && !p.screens.length) { renderSync(); return; }
+  if (navigator.onLine === false) { state.sync.error = "ออฟไลน์อยู่ จะส่งเองเมื่อกลับมาออนไลน์"; renderSync(); return; }
+  syncing = true; renderSync();
+  let more = false;
+  try {
+    const body = { app: "matcha-mixer", version: APP_VERSION, colors: p.colors.slice(0, 150).map(colorRow), screening: p.screens.slice(0, 100).map(screenRow) };
+    more = p.colors.length > 150 || p.screens.length > 100;
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+    const j = await res.json();
+    if (!j || !j.ok) throw new Error((j && j.error) || "Google Sheets ไม่ได้ยืนยันการบันทึก");
+    const saved = new Set((j.saved || []).map(String));
+    for (const r of state.records) if (saved.has(r.id)) r.synced = true;
+    for (const s of state.screens) if (saved.has(s.id)) s.synced = true;
+    state.sync = { last: localStamp(new Date()), error: "" };
+  } catch (e) { state.sync.error = "ส่งไม่สำเร็จ (" + (e && e.message ? e.message : e) + ") จะลองใหม่เอง"; more = false; }
+  syncing = false; persist(); renderSync(); if (!$("console").hidden) renderData();
+  if (more) trySync();
+}
+window.addEventListener("online", () => trySync());
+setInterval(() => { const p = pending(); if (state.settings.sheetUrl && (p.colors.length || p.screens.length)) trySync(); }, 60000);
+
+/* ---- Excel backup ---- */
 const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 function fileStamp(d) { const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; }
-// Called straight from a tap, with no await before navigator.share: iPad Safari only opens
-// the share sheet while the tap is still "fresh".
-function saveRecords(recs, filename, msgEl) {
-  if (!recs.length) return;
-  const bytes = workbookFor(recs, localStamp(new Date()));
-  const done = how => {
-    const ids = new Set(recs); for (const r of state.records) if (ids.has(r)) r.xl = true;
-    persist(); renderData();
-    msgEl.textContent = `ส่งไฟล์ ${filename} แล้ว (${recs.length} สี) ${how}`;
-  };
-  let file = null;
-  try { file = new File([bytes], filename, { type: XLSX_TYPE }); } catch (e) { file = null; }
-  let canShare = false;
-  try { canShare = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShare = false; }
+// Called straight from a tap, with no await before navigator.share: iPad Safari only opens the share sheet while the tap is "fresh".
+function saveBackup(msgEl) {
+  const filename = `matcha_colors_${fileStamp(new Date())}.xlsx`;
+  const bytes = workbookFor(state.records, state.screens, localStamp(new Date()));
+  let file = null; try { file = new File([bytes], filename, { type: XLSX_TYPE }); } catch (e) { file = null; }
+  let canShare = false; try { canShare = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShare = false; }
   if (canShare) {
     msgEl.textContent = "เลือก \"บันทึกไปยังไฟล์\" ในเมนูที่ขึ้นมา";
-    navigator.share({ files: [file] })
-      .then(() => done("ตรวจในแอปไฟล์ตรงโฟลเดอร์ที่เลือก"))
-      .catch(e => { msgEl.textContent = e && e.name === "AbortError" ? "ยกเลิกแล้ว ข้อมูลยังอยู่ในตาราง กดบันทึกใหม่ได้" : "เปิดเมนูบันทึกไม่ได้ ลองกดอีกครั้ง"; });
+    navigator.share({ files: [file] }).then(() => { msgEl.textContent = `ส่งไฟล์ ${filename} แล้ว`; })
+      .catch(e => { msgEl.textContent = e && e.name === "AbortError" ? "ยกเลิกแล้ว" : "เปิดเมนูบันทึกไม่ได้ ลองกดอีกครั้ง"; });
     return;
   }
   try {
     const url = URL.createObjectURL(new Blob([bytes], { type: XLSX_TYPE })); const a = document.createElement("a");
-    a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    done("ตรวจในโฟลเดอร์ดาวน์โหลด");
+    a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    msgEl.textContent = `ดาวน์โหลด ${filename} แล้ว`;
   } catch (e) { msgEl.textContent = "บันทึกไฟล์ไม่สำเร็จ ลองกดอีกครั้ง"; }
 }
 
+/* ---- admin ---- */
+let tab = "viz", fGroup = "all", fForm = "all", fPlane = "ab", view = { yaw: -0.6, pitch: -0.35 };
+function openAdmin() { $("console").hidden = true; $("admin").hidden = false; setTab(tab); window.scrollTo(0, 0); }
+function closeAdmin() { $("admin").hidden = true; $("console").hidden = false; refreshConsole(); }
+function setTab(t) {
+  tab = t; document.querySelectorAll(".anav button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tab === t)));
+  for (const id of ["viz", "table", "screen", "sheets", "settings", "plates"]) $("tab-" + id).hidden = id !== t;
+  if (t === "viz") drawViz(); if (t === "table") renderRecTable(); if (t === "screen") renderScrTable();
+  if (t === "sheets") { $("sheetUrl").value = state.settings.sheetUrl; renderSync(); }
+  if (t === "settings") renderSettings(); if (t === "plates") renderPlatePreview();
+}
+function segPick(boxId, cb) {
+  $(boxId).querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    $(boxId).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); cb(b.dataset.v);
+  }));
+}
+function vizData() { return state.records.filter(r => (fGroup === "all" || r.group === fGroup) && (fForm === "all" || r.form === fForm)); }
+function meanOf(rs) { const n = rs.length; return [0, 1, 2].map(i => rs.reduce((s, r) => s + r.lab[i], 0) / n); }
+function drawMarker(ctx, x, y, r, fill, grp, mean) {
+  ctx.beginPath();
+  if (grp === "JP") ctx.rect(x - r, y - r, 2 * r, 2 * r); else ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = fill; ctx.fill();
+  if (mean) { ctx.lineWidth = 7; ctx.strokeStyle = "#FFFFFF"; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = "#111111"; ctx.stroke(); }
+  else { ctx.lineWidth = 2; ctx.strokeStyle = "rgba(0,0,0,.65)"; ctx.stroke(); }
+}
+function rgbToHexFromLab(lab) {
+  // CIE L*a*b* (D65) -> sRGB hex, for drawing the mean marker only
+  const fy = (lab[0] + 16) / 116, fx = fy + lab[1] / 500, fz = fy - lab[2] / 200;
+  const e = 216 / 24389, k = 24389 / 27; const finv = f => (f ** 3 > e ? f ** 3 : (116 * f - 16) / k);
+  const X = finv(fx) * 0.95047, Y = (lab[0] > k * e ? fy ** 3 : lab[0] / k), Z = finv(fz) * 1.08883;
+  const r = 3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z, g = -0.9692660 * X + 1.8760108 * Y + 0.0415560 * Z, b = 0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z;
+  return rgbToHex([r, g, b].map(v => Math.round(lin2s(v) * 255)));
+}
+function bounds(rs) {
+  let a0 = -60, a1 = 20, b0 = -10, b1 = 70;
+  for (const r of rs) { a0 = Math.min(a0, r.lab[1] - 5); a1 = Math.max(a1, r.lab[1] + 5); b0 = Math.min(b0, r.lab[2] - 5); b1 = Math.max(b1, r.lab[2] + 5); }
+  return { a0, a1, b0, b1 };
+}
+function draw3d() {
+  const cv = $("cv3d"), ctx = cv.getContext("2d"), W = cv.width; ctx.clearRect(0, 0, W, W);
+  const rs = vizData(), B = bounds(state.records);
+  const cxa = (B.a0 + B.a1) / 2, cxb = (B.b0 + B.b1) / 2, span = Math.max(B.a1 - B.a0, B.b1 - B.b0, 100);
+  const sc = W * 0.5 / span, cy = Math.cos(view.yaw), sy = Math.sin(view.yaw), cp = Math.cos(view.pitch), spt = Math.sin(view.pitch);
+  const P = (a, L, b) => { const x = a - cxa, y = L - 50, z = b - cxb; const x1 = x * cy - z * sy, z1 = x * sy + z * cy; const y2 = y * cp - z1 * spt, z2 = y * spt + z1 * cp; return [W / 2 + x1 * sc, W / 2 - y2 * sc, z2]; };
+  // box
+  const A = [B.a0, B.a1], Bb = [B.b0, B.b1], Lr = [0, 100];
+  ctx.strokeStyle = "#C9C9C9"; ctx.lineWidth = 2;
+  const edge = (p, q) => { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+  for (const a of A) for (const b of Bb) edge(P(a, 0, b), P(a, 100, b));
+  for (const a of A) for (const L of Lr) edge(P(a, L, B.b0), P(a, L, B.b1));
+  for (const b of Bb) for (const L of Lr) edge(P(B.a0, L, b), P(B.a1, L, b));
+  // zero axes on the floor and L* axis
+  ctx.strokeStyle = "#8A8A8A"; ctx.lineWidth = 2.5;
+  edge(P(B.a0, 0, 0), P(B.a1, 0, 0)); edge(P(0, 0, B.b0), P(0, 0, B.b1)); edge(P(0, 0, 0), P(0, 100, 0));
+  ctx.fillStyle = "#333"; ctx.font = "26px -apple-system,Arial,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const lab = (t, p) => ctx.fillText(t, p[0], p[1]);
+  lab("+a* แดง", P(B.a1 + 12, 0, 0)); lab("−a* เขียว", P(B.a0 - 12, 0, 0)); lab("+b* เหลือง", P(0, 0, B.b1 + 12)); lab("−b* น้ำเงิน", P(0, 0, B.b0 - 12));
+  lab("L* 100", P(0, 106, 0));
+  for (let L = 20; L < 100; L += 20) { const p = P(0, L, 0); ctx.fillStyle = "#777"; ctx.fillText(String(L), p[0] - 26, p[1]); }
+  // points (painter's order)
+  const pts = rs.map(r => ({ r, p: P(r.lab[1], r.lab[0], r.lab[2]) })).sort((u, v) => u.p[2] - v.p[2]);
+  for (const { r, p } of pts) drawMarker(ctx, p[0], p[1], 10, r.hex, r.group, false);
+  for (const g of ["TH", "JP"]) { const sub = rs.filter(r => r.group === g); if (sub.length) { const m = meanOf(sub); const p = P(m[1], m[0], m[2]); drawMarker(ctx, p[0], p[1], 17, rgbToHexFromLab(m), g, true); } }
+  if (!rs.length) { ctx.fillStyle = "#777"; ctx.fillText("ยังไม่มีข้อมูลในตัวกรองนี้", W / 2, W / 2); }
+}
+function draw2d() {
+  const cv = $("cv2d"), ctx = cv.getContext("2d"), W = cv.width; ctx.clearRect(0, 0, W, W);
+  const rs = vizData(), B = bounds(state.records);
+  const ax = fPlane === "bL" ? 2 : 1, ay = fPlane === "ab" ? 2 : 0;
+  const rng0 = i => i === 0 ? [0, 100] : i === 1 ? [B.a0, B.a1] : [B.b0, B.b1];
+  const [x0, x1] = rng0(ax), [y0, y1] = rng0(ay);
+  const span = Math.max(x1 - x0, y1 - y0), pad = 70, sc = (W - 2 * pad) / span;
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const X = v => W / 2 + (v - mx) * sc, Y = v => W / 2 - (v - my) * sc;
+  const name = ["L*", "a*", "b*"];
+  ctx.font = "24px -apple-system,Arial,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const gx0 = mx - span / 2, gx1 = mx + span / 2, gy0 = my - span / 2, gy1 = my + span / 2;
+  for (let v = Math.ceil(gx0 / 10) * 10; v <= gx1; v += 10) { ctx.strokeStyle = v === 0 ? "#7A7A7A" : "#E3E3E3"; ctx.lineWidth = v === 0 ? 2.5 : 1.5; ctx.beginPath(); ctx.moveTo(X(v), Y(gy0)); ctx.lineTo(X(v), Y(gy1)); ctx.stroke(); if (v % 20 === 0) { ctx.fillStyle = "#777"; ctx.fillText(String(v), X(v), W - pad / 2); } }
+  for (let v = Math.ceil(gy0 / 10) * 10; v <= gy1; v += 10) { ctx.strokeStyle = v === 0 ? "#7A7A7A" : "#E3E3E3"; ctx.lineWidth = v === 0 ? 2.5 : 1.5; ctx.beginPath(); ctx.moveTo(X(gx0), Y(v)); ctx.lineTo(X(gx1), Y(v)); ctx.stroke(); if (v % 20 === 0) { ctx.fillStyle = "#777"; ctx.fillText(String(v), pad / 2, Y(v)); } }
+  ctx.fillStyle = "#222"; ctx.font = "bold 28px -apple-system,Arial,sans-serif";
+  ctx.fillText(name[ax] + " →", W - pad - 30, W - pad / 2 - 26); ctx.save(); ctx.translate(pad / 2 + 22, pad + 20); ctx.fillText(name[ay] + " ↑", 0, 0); ctx.restore();
+  for (const r of rs) drawMarker(ctx, X(r.lab[ax]), Y(r.lab[ay]), 10, r.hex, r.group, false);
+  const leg = [];
+  for (const g of ["TH", "JP"]) {
+    const sub = rs.filter(r => r.group === g); if (!sub.length) continue;
+    const m = meanOf(sub); leg.push(`${g === "TH" ? "ไทย" : "ญี่ปุ่น"} ${sub.length} สี · ค่าเฉลี่ย L* ${m[0].toFixed(1)} a* ${m[1].toFixed(1)} b* ${m[2].toFixed(1)}`);
+    if ($("fEll").checked && fForm !== "all" && sub.length >= 3) {
+      const n = sub.length, xs = sub.map(r => r.lab[ax]), ys = sub.map(r => r.lab[ay]);
+      const xm = xs.reduce((s, v) => s + v, 0) / n, ym = ys.reduce((s, v) => s + v, 0) / n;
+      let sxx = 0, syy = 0, sxy = 0; for (let i = 0; i < n; i++) { sxx += (xs[i] - xm) ** 2; syy += (ys[i] - ym) ** 2; sxy += (xs[i] - xm) * (ys[i] - ym); }
+      sxx /= n - 1; syy /= n - 1; sxy /= n - 1;
+      const tr = sxx + syy, det = sxx * syy - sxy * sxy, l1 = tr / 2 + Math.sqrt(Math.max(0, tr * tr / 4 - det)), l2 = tr / 2 - Math.sqrt(Math.max(0, tr * tr / 4 - det));
+      const th = Math.atan2(l1 - sxx, sxy || 1e-9), k = Math.sqrt(5.991);
+      ctx.save(); ctx.translate(X(xm), Y(ym)); ctx.rotate(-th); ctx.beginPath();
+      ctx.ellipse(0, 0, Math.max(1, k * Math.sqrt(Math.max(l1, 0)) * sc), Math.max(1, k * Math.sqrt(Math.max(l2, 0)) * sc), 0, 0, Math.PI * 2);
+      ctx.setLineDash(g === "TH" ? [14, 10] : []); ctx.lineWidth = 3.5; ctx.strokeStyle = "#111"; ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
+    }
+    drawMarker(ctx, X(m[ax]), Y(m[ay]), 17, rgbToHexFromLab(m), g, true);
+  }
+  if (!rs.length) { ctx.fillStyle = "#777"; ctx.font = "26px -apple-system,Arial,sans-serif"; ctx.fillText("ยังไม่มีข้อมูลในตัวกรองนี้", W / 2, W / 2); }
+  $("v2legend").textContent = (leg.join(" | ") || "—") + ($("fEll").checked && fForm !== "all" ? " · วงรีเส้นประ = ไทย, เส้นทึบ = ญี่ปุ่น" : "");
+}
+function drawViz() { draw3d(); draw2d(); }
+function renderRecTable() {
+  const tb = $("recRows"); tb.textContent = ""; $("emptyRecs").hidden = state.records.length > 0;
+  const rs = state.records.slice().sort((a, b) => (a.pid === b.pid ? a.round - b.round : a.pid < b.pid ? -1 : 1));
+  let lastPid = null;
+  for (const r of rs) {
+    const tr = document.createElement("tr");
+    const td = (txt, cls) => { const c = document.createElement("td"); c.textContent = txt; if (cls) c.className = cls; tr.append(c); return c; };
+    td(r.pid, "num"); td(r.lang); td(String(r.order), "num"); td(String(r.round), "num"); td(FORMS[r.form].short);
+    const c = td(r.hex, "hex"); const sw = document.createElement("span"); sw.className = "sw"; sw.style.background = r.hex; c.prepend(sw);
+    td(r.lab[0].toFixed(2), "num"); td(r.lab[1].toFixed(2), "num"); td(r.lab[2].toFixed(2), "num"); td(r.startPoint ? `${r.startPoint} (${r.startHSL})` : "—");
+    td(r.synced ? "ส่งแล้ว" : "รอส่ง");
+    const del = td("");
+    if (r.pid !== lastPid) {
+      const pid = r.pid; const b = document.createElement("button"); b.type = "button"; b.className = "btn small danger"; b.textContent = "ลบ " + pid; let armed = null;
+      b.addEventListener("click", () => {
+        if (!armed) { b.classList.add("armed"); b.textContent = `แตะอีกครั้งเพื่อลบ ${pid}`; armed = setTimeout(() => { armed = null; b.classList.remove("armed"); b.textContent = "ลบ " + pid; }, 4000); return; }
+        clearTimeout(armed); state.records = state.records.filter(x => x.pid !== pid); state.screens = state.screens.filter(x => x.pid !== pid); persist(); renderRecTable();
+      });
+      del.append(b);
+    }
+    lastPid = r.pid; tb.append(tr);
+  }
+}
+function renderScrTable() {
+  const tb = $("scrRows"); tb.textContent = ""; $("emptyScr").hidden = state.screens.length > 0; const t = UI.th;
+  for (const s of state.screens.slice().reverse()) {
+    const tr = document.createElement("tr");
+    const td = txt => { const c = document.createElement("td"); c.textContent = txt; tr.append(c); };
+    td(s.pid); td(String(s.attempt)); td(SCR_LABEL[s.result] + (s.consistent ? "" : " · ไม่สอดคล้อง"));
+    td(s.type ? t.type[s.type] : "—"); td(s.severity ? t.sev[s.severity] : "—"); td(`${s.wrong} / ${s.total}`);
+    const lab = v => v === "none" ? "มองไม่เห็น" : v.startsWith("?") ? `“${v.slice(1)}”` : (t.shape[v] || v);
+    td(s.answers.filter(a => a.answer !== a.target).map(a => `${a.id}: ${lab(a.target)} → ${lab(a.answer)}`).join(" · ") || "—");
+    td(s.finishedAt.slice(0, 16).replace("T", " "));
+    tb.append(tr);
+  }
+}
+function renderSettings() {
+  const s = state.settings;
+  $("sGray").value = s.graySec; $("sHex").checked = s.showHex; $("sSkip").checked = s.skipScreen;
+  const g = $("startGrid"); g.textContent = "";
+  s.starts.forEach((p, i) => {
+    for (const [k, max] of [["h", 359], ["s", 100], ["l", 100]]) {
+      const lab = document.createElement("label"); lab.textContent = `จุด ${i + 1} · ${k.toUpperCase()}`;
+      const inp = document.createElement("input"); inp.type = "number"; inp.min = 0; inp.max = max; inp.step = 1; inp.value = p[k]; inp.dataset.i = i; inp.dataset.k = k;
+      inp.addEventListener("change", readSettings); lab.append(inp); g.append(lab);
+    }
+  });
+  const wr = $("wordRows"); wr.textContent = "";
+  for (const f of ["powder", "water", "milk"]) {
+    const tr = document.createElement("tr");
+    const n = FORMS[f].note;
+    for (const t of [FORMS[f].short, FORMS[f].th + (n ? " " + n.th : ""), FORMS[f].en + (n ? " " + n.en : "")]) { const c = document.createElement("td"); c.textContent = t; tr.append(c); }
+    wr.append(tr);
+  }
+}
+function readSettings() {
+  const clamp = (v, lo, hi, d) => { v = parseInt(v, 10); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
+  const s = state.settings;
+  s.graySec = clamp($("sGray").value, 0, 300, 60); s.showHex = $("sHex").checked; s.skipScreen = $("sSkip").checked;
+  document.querySelectorAll("#startGrid input").forEach(inp => { const i = +inp.dataset.i, k = inp.dataset.k; s.starts[i][k] = clamp(inp.value, 0, k === "h" ? 359 : 100, DEFAULT_STARTS[i][k]); });
+  persist(); renderSettings();
+}
+let pAxis = "L", pLevel = 2, pSeed = 1, pStyle = "digit";
+function renderPlatePreview() {
+  const box = $("platePrev"); box.textContent = "";
+  const plate = { style: pStyle, axis: pAxis, level: pLevel, pol: pSeed % 2 ? -1 : 1, seed: pSeed,
+    target: pStyle === "digit" ? String(20 + (pSeed % 7) * 11 + 3) : SHAPES[pSeed % 3] };
+  const base = document.createElement("canvas"); base.width = base.height = 480; drawPlate(base, plate);
+  const views = [["normal", "คนตาปกติ"], ["protan", "จำลอง: ตาบอดสีแดง"], ["deutan", "จำลอง: ตาบอดสีเขียว"], ["tritan", "จำลอง: ตาบอดสีน้ำเงิน–เหลือง"]];
+  const src = base.getContext("2d").getImageData(0, 0, 480, 480);
+  for (const [v, cap] of views) {
+    const fig = document.createElement("figure"); const cv = document.createElement("canvas"); cv.width = cv.height = 480;
+    const ctx = cv.getContext("2d");
+    if (v === "normal") ctx.drawImage(base, 0, 0);
+    else { const img = new ImageData(new Uint8ClampedArray(src.data), 480, 480); const d = img.data; const cache = new Map();
+      for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const key = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]; let o = cache.get(key); if (!o) { o = simulate([d[i], d[i + 1], d[i + 2]], v); cache.set(key, o); } d[i] = o[0]; d[i + 1] = o[1]; d[i + 2] = o[2]; }
+      ctx.putImageData(img, 0, 0); }
+    const fc = document.createElement("figcaption"); fc.textContent = cap; fig.append(cv, fc); box.append(fig);
+  }
+}
+
 /* ---- install & offline status ---- */
-const APP_VERSION = "1.1";
 let offlineReady = false;
 const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
 const appleTouch = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 function renderStatus() {
-  const where = location.protocol === "file:" ? "เปิดจากไฟล์ในเครื่อง (ไม่มีโหมดออฟไลน์)" :
-    offlineReady ? "พร้อมใช้งานแบบออฟไลน์" : "กำลังเตรียมโหมดออฟไลน์ ต่ออินเทอร์เน็ตไว้ก่อน";
+  const where = location.protocol === "file:" ? "เปิดจากไฟล์ในเครื่อง (ไม่มีโหมดออฟไลน์)" : offlineReady ? "พร้อมใช้งานแบบออฟไลน์" : "กำลังเตรียมโหมดออฟไลน์ ต่ออินเทอร์เน็ตไว้ก่อน";
   $("appStatus").textContent = `เวอร์ชัน ${APP_VERSION} · ${where}`;
   const note = $("installNote");
   note.hidden = standalone || !appleTouch || location.protocol === "file:";
   note.textContent = "ตอนนี้เปิดอยู่ใน Safari ข้อมูลใน Safari กับในแอปบนหน้าจอโฮมเก็บแยกกัน ให้กดปุ่มแชร์ › เพิ่มไปยังหน้าจอโฮม แล้วเก็บข้อมูลจากไอคอนบนหน้าจอโฮมเท่านั้น";
 }
 if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
-  navigator.serviceWorker.register("./sw.js")
-    .then(() => navigator.serviceWorker.ready)
-    .then(() => { offlineReady = true; renderStatus(); })
-    .catch(() => renderStatus());
+  navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready).then(() => { offlineReady = true; renderStatus(); }).catch(() => renderStatus());
 }
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
 
 /* ---- wiring ---- */
+for (const d of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0"]) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "key" + (d === "del" ? " del" : ""); b.dataset.v = d; b.textContent = d === "del" ? "⌫" : d;
+  if (d === "del") b.id = "keyDel";
+  b.addEventListener("click", () => typeDigit(d)); $("padDigits").append(b);
+}
+$("padNone").addEventListener("click", () => { plateNone = !plateNone; if (plateNone) { plateTyped = ""; $("shapeIn").value = ""; } updatePlateAnswer(); });
+$("shapeIn").addEventListener("input", () => { if ($("shapeIn").value) plateNone = false; updatePlateAnswer(); });
+$("shapeIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); nextPlate(); } });
+document.addEventListener("keydown", e => {
+  if ($("plate").hidden || plateStyle() !== "digit" || !$("resultBox").hidden) return;
+  if (/^[0-9]$/.test(e.key)) typeDigit(e.key); else if (e.key === "Backspace") typeDigit("del"); else if (e.key === "Enter") nextPlate();
+});
+$("plateNext").addEventListener("click", nextPlate);
 $("gTH").addEventListener("click", () => setGroup("TH"));
 $("gJP").addEventListener("click", () => setGroup("JP"));
+$("lTH").addEventListener("click", () => setLang("th"));
+$("lEN").addEventListener("click", () => setLang("en"));
 $("pid").addEventListener("input", () => { $("pid").value = $("pid").value.toUpperCase(); validate(); });
-$("pickOrder").addEventListener("click", () => {
-  const c = orderCounts(group); const min = Math.min(...Object.values(c));
-  const pool = Object.keys(c).filter(k => c[k] === min).map(Number);
-  order = pool[Math.floor(Math.random() * pool.length)]; renderOrders(); validate();
-});
+$("showOrder").addEventListener("click", () => askCode(() => { orderUnlocked = true; renderOrders(); }, "ใส่รหัสเพื่อดูลำดับรอบ"));
+$("hideOrder").addEventListener("click", () => { orderUnlocked = false; renderOrders(); });
+$("pickOrder").addEventListener("click", () => { assignOrder(); renderOrders(); });
 $("start").addEventListener("click", () => {
   const id = $("pid").value.trim().toUpperCase();
-  session = { pid: id, group, lang: group === "TH" ? "th" : "ja", order, seq: ORDERS[order], round: 0, t0: 0 };
-  enterStage(); rest(startRound);
+  orderUnlocked = false; renderOrders();
+  session = { pid: id, group, lang: plang, order: pendingOrder, seq: ORDERS[pendingOrder], round: 0, t0: 0,
+    startOrder: startPlan(Math.random), attempt: 0, screening: "" };
+  enterStage();
+  if (state.settings.skipScreen) { session.screening = "skipped"; rest(startRound); } else showIntro();
 });
+$("plTH").addEventListener("click", () => { session.lang = "th"; applyLang(); });
+$("plEN").addEventListener("click", () => { session.lang = "en"; applyLang(); });
+$("introGo").addEventListener("click", beginPlates);
+$("passGo").addEventListener("click", () => rest(startRound));
+$("rRetry").addEventListener("click", () => { $("resultBox").hidden = true; showIntro(); });
+$("rEnd").addEventListener("click", leaveStage);
 for (const k of ["H", "S", "L"]) $("r" + k).addEventListener("input", paint);
 document.querySelectorAll(".step").forEach(b => b.addEventListener("click", () => {
   const r = $("r" + b.dataset.k); const max = +r.max, min = +r.min;
@@ -776,23 +1572,197 @@ $("cBack").addEventListener("click", () => { $("confirmBox").hidden = true; });
 $("cYes").addEventListener("click", confirmColor);
 $("exit").addEventListener("click", () => {
   const n = state.records.filter(r => r.pid === session.pid).length;
-  $("aSub").textContent = n ? `${session.pid} ยืนยันสีไปแล้ว ${n} สี ข้อมูลนี้ยังอยู่ในตาราง ลบได้จากหน้าผู้วิจัย` : `${session.pid} ยังไม่ได้ยืนยันสี`;
+  $("aSub").textContent = n ? `${session.pid} ยืนยันสีไปแล้ว ${n} สี ข้อมูลนี้ยังอยู่ ลบได้จากหน้าข้อมูลสี` : `${session.pid} ยังไม่ได้ยืนยันสี`;
   $("abortBox").hidden = false;
 });
 $("aNo").addEventListener("click", () => { $("abortBox").hidden = true; });
 $("aYes").addEventListener("click", leaveStage);
-$("saveOne").addEventListener("click", () => {
-  if (!session) return; const recs = state.records.filter(r => r.pid === session.pid);
-  saveRecords(recs, `${session.pid}_${fileStamp(new Date())}.xlsx`, $("saveOneMsg"));
-});
 $("backHome").addEventListener("click", leaveStage);
-$("exportAll").addEventListener("click", () => saveRecords(state.records.slice(), `matcha_colors_${fileStamp(new Date())}.xlsx`, $("exportMsg")));
-for (const id of ["sGray", "sH", "sS", "sL", "sHex"]) $(id).addEventListener("change", readSettings);
+$("syncNow").addEventListener("click", () => trySync());
+$("syncNow2").addEventListener("click", () => trySync());
+$("openAdmin").addEventListener("click", () => askCode(openAdmin, "ใส่รหัสเพื่อเปิดหน้าข้อมูลสี"));
+$("closeAdmin").addEventListener("click", closeAdmin);
+document.querySelectorAll(".anav button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+segPick("fGroup", v => { fGroup = v; drawViz(); });
+segPick("fForm", v => { fForm = v; drawViz(); });
+segPick("fPlane", v => { fPlane = v; draw2d(); });
+$("fEll").addEventListener("change", draw2d);
+segPick("pAxis", v => { pAxis = v; renderPlatePreview(); });
+segPick("pLevel", v => { pLevel = +v; renderPlatePreview(); });
+segPick("pStyle", v => { pStyle = v; renderPlatePreview(); });
+$("pNew").addEventListener("click", () => { pSeed = (Math.random() * 1e9) >>> 0; renderPlatePreview(); });
+$("v3reset").addEventListener("click", () => { view = { yaw: -0.6, pitch: -0.35 }; draw3d(); });
+$("v3top").addEventListener("click", () => { view = { yaw: 0, pitch: -Math.PI / 2 }; draw3d(); });
+$("v3side").addEventListener("click", () => { view = { yaw: 0, pitch: 0 }; draw3d(); });
+(() => { const cv = $("cv3d"); let drag = null;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, ...view }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!drag) return; view.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; view.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, drag.pitch - (e.clientY - drag.y) * 0.01)); draw3d(); });
+  const end = () => { drag = null; }; cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end); })();
+$("saveUrl").addEventListener("click", () => {
+  const v = $("sheetUrl").value.trim();
+  if (v && !/^https:\/\/script\.google(usercontent)?\.com\//.test(v)) { $("sheetMsg").textContent = "ลิงก์ควรขึ้นต้นด้วย https://script.google.com/macros/s/…"; return; }
+  state.settings.sheetUrl = v; state.sync.error = ""; persist(); $("sheetMsg").textContent = v ? "บันทึกลิงก์แล้ว" : "ลบลิงก์แล้ว ข้อมูลจะเก็บในเครื่องอย่างเดียว"; renderSync(); trySync();
+});
+$("testUrl").addEventListener("click", async () => {
+  const v = $("sheetUrl").value.trim(); if (!v) { $("sheetMsg").textContent = "ใส่ลิงก์ก่อน"; return; }
+  $("sheetMsg").textContent = "กำลังทดสอบ…";
+  try { const j = await (await fetch(v)).json(); $("sheetMsg").textContent = j && j.ok && j.app === "matcha-mixer" ? `เชื่อมต่อได้ · ชีต "${j.sheet || ""}"` : "ลิงก์ตอบกลับ แต่ไม่ใช่สคริปต์ของแอปนี้"; }
+  catch (e) { $("sheetMsg").textContent = "เชื่อมต่อไม่ได้ ตรวจลิงก์ อินเทอร์เน็ต และการตั้งค่า Deploy (Who has access: Anyone)"; }
+});
+$("exportAll").addEventListener("click", () => saveBackup($("exportMsg")));
+for (const id of ["sGray", "sHex", "sSkip"]) $(id).addEventListener("change", readSettings);
 $("clearTxt").addEventListener("input", () => { $("clearBtn").disabled = $("clearTxt").value.trim() !== "ลบทั้งหมด"; });
-$("clearBtn").addEventListener("click", () => { state.records = []; persist(); $("clearTxt").value = ""; $("clearBtn").disabled = true; setGroup(group); refreshConsole(); });
-window.addEventListener("beforeunload", e => { if (state.records.some(r => !r.xl)) { e.preventDefault(); e.returnValue = ""; } });
+$("clearBtn").addEventListener("click", () => { state.records = []; state.screens = []; persist(); $("clearTxt").value = ""; $("clearBtn").disabled = true; setTab("settings"); });
+$("codeOk").addEventListener("click", submitCode);
+$("codeCancel").addEventListener("click", () => { $("codeBox").hidden = true; codeCb = null; });
+$("codeIn").addEventListener("keydown", e => { if (e.key === "Enter") submitCode(); });
 
-load(); $("storeWarn").hidden = storeOk; renderSettings(); setGroup("TH"); renderData(); renderStatus();
+load(); $("storeWarn").hidden = storeOk; setGroup("TH"); renderData(); renderStatus(); trySync();
+
+
+/* ---- tutor: tutorial dialogue (v2.2) ---- */
+const TUTOR_IMG = "data:image/webp;base64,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";
+/* ---- tutor (tutorial dialogue) ----
+   Tutor.open(lang, chapter, graySec)  lang: "th" | "en"   chapter: "all" | "mix"
+   Lines use *word* for emphasis and {s} for the gray-screen seconds. */
+const Tutor = (() => {
+  const LINES = {
+    th: [
+      { c: "all", t: "สวัสดี ฉันคือ tutor จะช่วยอธิบายขั้นตอนการทดสอบให้ฟังสั้น ๆ นะ\nแตะที่กล่องข้อความเพื่ออ่านต่อได้เลย" },
+      { t: "การทดสอบมี 3 ขั้น\n*ตรวจการมองเห็นสี* → *พักสายตาที่จอสีเทา* → *ผสมสีจากความจำ 3 รอบ*" },
+      { t: "ขั้นแรก จะมีวงกลมที่ทำจากจุดสีขึ้นมาทีละแผ่น\nบางแผ่นซ่อนตัวเลขไว้ บางแผ่นซ่อนรูปทรงไว้" },
+      { t: "ถ้าเป็นตัวเลข ให้แตะตัวเลขที่เห็นจากแป้นด้านล่าง\nถ้าเป็นรูปทรง ให้พิมพ์ชื่อรูปที่เห็น แล้วกด *ถัดไป*" },
+      { t: "ถ้ามองไม่เห็นอะไรเลย ให้กด *มองไม่เห็น*\nตอบตามที่เห็นจริงนะ ไม่ต้องเดา" },
+      { c: "mix", t: "ถัดมาเป็นจอสีเทาประมาณ {s} วินาที\nไม่ต้องกดอะไร แค่มองจอสบาย ๆ จนนับถอยหลังครบ" },
+      { t: "จากนั้นจะมีคำขึ้นมากลางจอ\nให้นึกถึงสีของสิ่งนั้นตามภาพที่คุณจำได้" },
+      { t: "ใช้แถบเลื่อน 3 แถบ คือ *เฉดสี* *ความสดของสี* และ *ความสว่าง*\nปรับจนกล่องสีตรงกับภาพในความจำ ปุ่ม − กับ + ใช้ปรับทีละนิด" },
+      { t: "ไม่มีคำตอบถูกหรือผิดนะ\nไม่ต้องเลือกสีที่สวยที่สุด ให้เลือกสีที่ตรงกับความจำของคุณมากที่สุด" },
+      { t: "ได้สีแล้วกด *ตกลง* แล้วกด *ยืนยัน*\nถ้ายังไม่ใช่ กด *แก้ไขต่อ* เพื่อปรับใหม่ได้" },
+      { t: "ทำแบบนี้ 3 รอบ และมีจอสีเทาคั่นทุกรอบ\nไม่ต้องรีบ ใช้เวลาได้ตามสบาย" },
+      { t: "ถ้ามีข้อสงสัย ถามผู้วิจัยได้ตลอดเลยนะ\nพร้อมแล้วก็เริ่มกันเลย!" }
+    ],
+    en: [
+      { c: "all", t: "Hello, I'm tutor. Let me walk you through the test.\nTap the text box to continue." },
+      { t: "The test has 3 steps:\n*a color vision check* → *a short rest on a gray screen* → *mixing 3 colors from memory*" },
+      { t: "First, circles made of colored dots will appear one at a time.\nSome hide a number, and some hide a shape." },
+      { t: "For a number, tap the digits you see on the keypad below.\nFor a shape, type the name of the shape you see. Then tap *Next*." },
+      { t: "If you can't see anything, tap *I can't see it*.\nAnswer what you actually see. Please don't guess." },
+      { c: "mix", t: "Next comes a gray screen for about {s} seconds.\nYou don't need to tap anything. Just look at the screen until the countdown ends." },
+      { t: "Then a word will appear in the middle of the screen.\nPicture the color of that thing as you remember it." },
+      { t: "Use the 3 sliders: *Hue*, *Saturation* and *Lightness*.\nAdjust them until the color box matches your memory. The − and + buttons make small steps." },
+      { t: "There are no right or wrong answers.\nDon't look for the prettiest color. Choose the one closest to your memory." },
+      { t: "When the color is ready, tap *OK*, then *Confirm*.\nIf it isn't right yet, tap *Keep adjusting*." },
+      { t: "You will do this 3 times, with a gray screen between rounds.\nTake your time. There's no rush." },
+      { t: "If you have any questions, you can ask the researcher at any time.\nWhen you're ready, let's begin!" }
+    ]
+  };
+  const UI = {
+    th: { role: "ผู้ช่วยอธิบาย", back: "◀ ย้อน", skip: "ข้าม", go: "เริ่มเลย", label: "คำอธิบายขั้นตอน" },
+    en: { role: "Guide", back: "◀ Back", skip: "Skip", go: "Let's start", label: "How the test works" }
+  };
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seg = (typeof Intl !== "undefined" && Intl.Segmenter) ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+  const graphemes = s => seg ? Array.from(seg.segment(s), x => x.segment) : (s.match(/.\p{M}*/gsu) || []);
+
+  let root, sprite, nameRole, textEl, backBtn, pageEl, nextEl, goBtn, skipBtn;
+  let lang = "th", lines = [], i = 0, chars = [], shown = 0, raf = 0, last = 0, done = true, onClose = null, prevFocus = null;
+
+  function build(spriteSrc) {
+    root = document.createElement("div");
+    root.className = "tut"; root.hidden = true;
+    root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true");
+    root.innerHTML =
+      '<button type="button" class="tut-skip"></button>' +
+      '<div class="tut-stage">' +
+        '<img class="tut-sprite" alt="" draggable="false">' +
+        '<div class="tut-box" tabindex="0">' +
+          '<div class="tut-name"><b>tutor</b><span></span></div>' +
+          '<p class="tut-text" aria-live="polite"></p>' +
+          '<div class="tut-foot"><button type="button" class="tut-back"></button><span class="tut-page"></span>' +
+          '<span class="tut-next" aria-hidden="true">▼</span><button type="button" class="tut-go" hidden></button></div>' +
+        '</div>' +
+      '</div>';
+    document.body.append(root);
+    sprite = root.querySelector(".tut-sprite"); sprite.src = spriteSrc;
+    nameRole = root.querySelector(".tut-name span"); textEl = root.querySelector(".tut-text");
+    backBtn = root.querySelector(".tut-back"); pageEl = root.querySelector(".tut-page");
+    nextEl = root.querySelector(".tut-next"); goBtn = root.querySelector(".tut-go"); skipBtn = root.querySelector(".tut-skip");
+    const box = root.querySelector(".tut-box");
+    box.addEventListener("click", e => { if (e.target.closest("button")) return; advance(); });
+    backBtn.addEventListener("click", () => { if (i > 0) go(i - 1); });
+    goBtn.addEventListener("click", close);
+    skipBtn.addEventListener("click", close);
+    sprite.addEventListener("animationend", () => sprite.classList.remove("hop"));
+    root.addEventListener("keydown", e => {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button")) { e.preventDefault(); advance(); }
+      else if (e.key === "ArrowLeft" && i > 0) go(i - 1);
+      else if (e.key === "ArrowRight") advance();
+    });
+  }
+
+  // "*bold*" → [{s, em}]
+  function parse(t) {
+    const out = []; t.split(/(\*[^*]+\*)/).forEach(p => { if (!p) return; const em = p[0] === "*"; out.push({ s: em ? p.slice(1, -1) : p, em }); });
+    return out;
+  }
+  function render(n) {
+    textEl.textContent = "";
+    let left = n;
+    for (const part of chars) {
+      if (left <= 0) break;
+      const take = part.g.slice(0, left); left -= take.length;
+      const txt = document.createTextNode(take.join(""));
+      if (part.em) { const em = document.createElement("em"); em.append(txt); textEl.append(em); } else textEl.append(txt);
+    }
+  }
+  function total() { return chars.reduce((a, p) => a + p.g.length, 0); }
+  function finishLine() {
+    cancelAnimationFrame(raf); shown = total(); render(shown); done = true;
+    const lastLine = i === lines.length - 1;
+    nextEl.classList.toggle("on", !lastLine); goBtn.hidden = !lastLine;
+  }
+  function type(ts) {
+    if (!last) last = ts;
+    const step = Math.floor((ts - last) / 26);       // about 38 characters per second
+    if (step > 0) { shown = Math.min(total(), shown + step); last += step * 26; render(shown); }
+    if (shown >= total()) finishLine(); else raf = requestAnimationFrame(type);
+  }
+  function go(n) {
+    i = n; cancelAnimationFrame(raf);
+    chars = parse(lines[i]).map(p => ({ em: p.em, g: graphemes(p.s) }));
+    backBtn.disabled = i === 0; pageEl.textContent = `${i + 1} / ${lines.length}`;
+    nextEl.classList.remove("on"); goBtn.hidden = true;
+    sprite.classList.remove("hop"); void sprite.offsetWidth; if (!reduce) sprite.classList.add("hop");
+    if (reduce) { finishLine(); return; }
+    done = false; shown = 0; last = 0; render(0); raf = requestAnimationFrame(type);
+  }
+  function advance() {
+    if (!done) { finishLine(); return; }        // first tap: show the whole line
+    if (i < lines.length - 1) go(i + 1);
+  }
+  function open(l, chapter, graySec, cb) {
+    lang = l === "en" ? "en" : "th"; onClose = cb || null;
+    const src = LINES[lang];
+    lines = src.map(x => x.t.replace("{s}", String(graySec)));
+    const start = chapter === "mix" ? src.findIndex(x => x.c === "mix") : 0;
+    const u = UI[lang];
+    root.lang = lang; root.setAttribute("aria-label", u.label);
+    nameRole.textContent = u.role; backBtn.textContent = u.back; skipBtn.textContent = u.skip; goBtn.textContent = u.go;
+    prevFocus = document.activeElement;
+    document.body.classList.add("tut-on"); root.hidden = false; go(Math.max(0, start));
+    root.querySelector(".tut-box").focus({ preventScroll: true });
+  }
+  function close() {
+    cancelAnimationFrame(raf); root.hidden = true; document.body.classList.remove("tut-on");
+    if (prevFocus && prevFocus.focus) prevFocus.focus({ preventScroll: true });
+    if (onClose) onClose();
+  }
+  return { build, open, close, isOpen: () => root && !root.hidden };
+})();
+Tutor.build(TUTOR_IMG);
+$("introTut").addEventListener("click", () => Tutor.open(session.lang, "all", state.settings.graySec));
+$("passTut").addEventListener("click", () => Tutor.open(session.lang, "mix", state.settings.graySec));
 </script>
 </body>
 </html>
