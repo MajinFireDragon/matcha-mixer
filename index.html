@@ -630,7 +630,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
 
 <script>
 // CORE-START — pure functions (tested outside the page)
-const APP_VERSION = "2.6";
+const APP_VERSION = "2.7";
 const ADMIN_CODE = "160830";
 const FORMS = {
   powder: { th: "ผงมัทฉะ", en: "Matcha powder", short: "ผง" },
@@ -1325,7 +1325,7 @@ function rest(next) {
 }
 
 /* ---- screening ---- */
-const PLATE_FONT = { one: 0.58, two: 0.46, dx: 0.17, weight: 700, stroke: 0.008 };
+const PLATE_FONT = { one: 0.58, two: 0.46, dx: 0.17, weight: 400, stroke: 0 };   // regular weight (v2.7); stroke 0 = no outline
 const PLATE_DOTS = [0.0145, 0.0105, 0.0072];
 function drawPlate(cv, plate) {
   const S = cv.width, ctx = cv.getContext("2d"); ctx.clearRect(0, 0, S, S);
@@ -1339,7 +1339,7 @@ function drawPlate(cv, plate) {
     const chars = plate.target.split(""), fs = S * (chars.length > 1 ? PLATE_FONT.two : PLATE_FONT.one);
     mc.font = `${PLATE_FONT.weight} ${Math.round(fs)}px -apple-system,"Helvetica Neue",Arial,sans-serif`;
     mc.textAlign = "center"; mc.textBaseline = "middle"; mc.lineWidth = S * PLATE_FONT.stroke;
-    chars.forEach((ch, i) => { const x = chars.length > 1 ? (i ? 1 : -1) * S * PLATE_FONT.dx : 0; mc.fillText(ch, x, S * 0.035); mc.strokeText(ch, x, S * 0.035); });
+    chars.forEach((ch, i) => { const x = chars.length > 1 ? (i ? 1 : -1) * S * PLATE_FONT.dx : 0; mc.fillText(ch, x, S * 0.035); if (PLATE_FONT.stroke > 0) mc.strokeText(ch, x, S * 0.035); });
   } else {
     mc.lineWidth = S * 0.09; mc.beginPath();
     if (plate.target === "circle") mc.arc(0, 0, S * 0.2, 0, Math.PI * 2);
