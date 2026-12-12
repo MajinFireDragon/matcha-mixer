@@ -141,7 +141,13 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .word{margin:0;font-size:clamp(26px,4.6vw,40px);font-weight:800;text-align:center;line-height:1.25;text-wrap:balance}
 .wordnote{margin:-6px 0 0;font-size:clamp(15px,2.2vw,19px);font-weight:600;text-align:center;color:var(--field-ink-dim)}
 .inst{margin:0;font-size:clamp(15px,2.2vw,19px);text-align:center;color:var(--field-ink-dim);max-width:34em;white-space:pre-line;line-break:strict}
-.swatch{width:min(100%,520px);height:clamp(150px,30vh,320px);border-radius:10px;box-shadow:0 0 0 2px #5E5E5E}
+.swatch{flex:none;width:var(--sw,468px);height:var(--sw,468px);border-radius:0;box-shadow:0 0 0 2px #5E5E5E}
+@media (orientation:landscape){
+  .task.sz-l{width:auto;max-width:100%;display:grid;grid-template-columns:var(--sw,468px) minmax(300px,520px);
+    column-gap:clamp(24px,4vw,56px);row-gap:clamp(8px,1.6vh,16px);align-items:center;justify-items:center}
+  .task.sz-l>.swatch{grid-column:1;grid-row:1/span 9}
+  .task.sz-l>:not(.swatch){grid-column:2}
+}
 .hexout{font-family:var(--mono);font-size:22px;letter-spacing:.08em;color:var(--field-ink)}
 .sl{width:100%;display:grid;grid-template-columns:auto 44px minmax(0,1fr) 44px;align-items:center;gap:8px}
 .sl label{font-size:16px;font-weight:600;min-width:6.5em}
@@ -175,7 +181,9 @@ input[type=range]::-moz-range-track{background:transparent}
 .overlay.paper{background:rgba(20,20,20,.55)}
 .overlay .box{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;max-width:560px}
 .overlay.paper .box{background:var(--panel);color:var(--ink);padding:24px;border:2px solid var(--ink);width:min(100%,520px);box-sizing:border-box}
-.overlay .chip{width:200px;height:140px;border-radius:10px;box-shadow:0 0 0 2px #5E5E5E}
+.overlay .chip{flex:none;width:var(--sw,200px);height:var(--sw,200px);border-radius:0;box-shadow:0 0 0 2px #5E5E5E}
+.calib{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.calib i{display:block;height:10px;background:var(--ink)}
 .overlay p{margin:0;font-size:22px;font-weight:700}
 .overlay .sub{font-size:15px;font-weight:400;color:var(--field-ink-dim)}
 .overlay.paper .sub{color:var(--muted)}
@@ -231,7 +239,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
 <div class="console" id="console">
   <header class="head">
     <h1>แถบผสมสีมัทฉะ</h1>
-    <p id="appStatus">เวอร์ชัน 2.3</p>
+    <p id="appStatus">เวอร์ชัน 2.4</p>
   </header>
   <div class="notice warn" id="storeWarn" hidden>เบราว์เซอร์นี้เก็บข้อมูลไว้ในเครื่องไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า</div>
   <div class="notice warn" id="installNote" hidden></div>
@@ -420,7 +428,15 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
       <span class="lab">จุดเริ่มต้นของแถบเลื่อน 3 จุด (สุ่มคนละจุดในแต่ละรอบ)</span>
       <div class="grid3" id="startGrid"></div>
     </div>
-    <label class="check"><input type="checkbox" id="sHex"> แสดงค่า HEX ให้ผู้เข้าร่วมเห็นระหว่างผสมสี</label>
+    <div>
+      <span class="lab">ขนาดชิ้นสีตอนผสมสี (สี่เหลี่ยมจัตุรัส)</span>
+      <div class="seg" role="group" aria-label="ขนาดชิ้นสี" id="sSize">
+        <button type="button" data-v="1.8" aria-pressed="false">1.8 × 1.8 ซม.</button>
+        <button type="button" data-v="9" aria-pressed="true">9 × 9 ซม.</button>
+      </div>
+      <div class="grid3"><label>จำนวนจุดต่อ 1 ซม. บนจอ (iPad รุ่นที่ 10 = 52)<input type="number" id="sPxcm" min="20" max="120" step="0.1"></label></div>
+      <div class="calib"><i id="calBar"></i><span class="hint">แถบดำนี้ควรยาว 5 ซม. พอดีเมื่อวัดด้วยไม้บรรทัดบน iPad ถ้าไม่ตรงให้ปรับค่าด้านบน ผู้เข้าร่วมไม่เห็นตัวเลขรหัสสีระหว่างผสมสี</span></div>
+    </div>
     <label class="check"><input type="checkbox" id="sSkip"> ข้ามการตรวจการมองเห็นสี (ใช้ตอนซ้อมเท่านั้น จะบันทึกว่า "ข้าม")</label>
     <p class="hint">ค่าเหล่านี้ถูกบันทึกในทุกแถวของข้อมูล ใช้ค่าเดิมตลอดการเก็บข้อมูลจริง ตอนซ้อมใช้พักจอเทา 3 วินาทีได้</p>
     <table class="words">
@@ -516,7 +532,6 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
     <p class="inst" id="inst1"></p>
     <p class="inst" id="inst2"></p>
     <div class="swatch" id="swatch"></div>
-    <div class="hexout" id="hexOut" aria-live="polite"></div>
     <div class="sl">
       <label for="rH" id="lH"></label>
       <button type="button" class="step" data-k="H" data-d="-1" aria-label="−">−</button>
@@ -600,7 +615,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
 
 <script>
 // CORE-START — pure functions (tested outside the page)
-const APP_VERSION = "2.3";
+const APP_VERSION = "2.4";
 const ADMIN_CODE = "160830";
 const FORMS = {
   powder: { th: "ผงมัทฉะ", en: "Matcha powder", short: "ผง" },
@@ -869,14 +884,14 @@ function scoreScreen(answers) {
 
 const DATA_COLS = ["record_id", "participant_id", "group", "language", "order_no", "sequence", "round", "form", "stimulus",
   "H", "S", "L", "HEX", "swatch", "R", "G", "B", "L_star", "a_star", "b_star", "time_sec", "start_point", "start_HSL",
-  "gray_sec", "screening", "saved_at", "app_version"];
+  "gray_sec", "swatch_cm", "screening", "saved_at", "app_version"];
 const SCREEN_COLS = ["screen_id", "participant_id", "group", "language", "attempt", "result", "type", "severity",
   "wrong", "total", "err_protan", "err_deutan", "err_tritan", "consistent", "answers", "seed", "started_at", "finished_at", "app_version"];
 function colorRow(r) {
   return { record_id: r.id, participant_id: r.pid, group: r.group, language: r.lang, order_no: r.order, sequence: ORDERS[r.order].join("-"),
     round: r.round, form: r.form, stimulus: r.stimulus, H: r.h, S: r.s, L: r.l, HEX: r.hex, R: r.rgb[0], G: r.rgb[1], B: r.rgb[2],
     L_star: r.lab[0], a_star: r.lab[1], b_star: r.lab[2], time_sec: r.timeSec, start_point: r.startPoint, start_HSL: r.startHSL,
-    gray_sec: r.graySec, screening: r.screening, saved_at: r.savedAt, app_version: r.version || APP_VERSION };
+    gray_sec: r.graySec, swatch_cm: r.swatchCm === undefined ? "" : r.swatchCm, screening: r.screening, saved_at: r.savedAt, app_version: r.version || APP_VERSION };
 }
 function screenRow(s) {
   return { screen_id: s.id, participant_id: s.pid, group: s.group, language: s.lang, attempt: s.attempt, result: s.result,
@@ -902,6 +917,7 @@ function workbookFor(records, screens, exportedAt) {
     ["order_no / sequence", "ลำดับรอบ 1–6 และลำดับรูปแบบที่ใช้จริง"],
     ["form", "powder = ผงมัทฉะ, water = มัทฉะชงน้ำ (ไม่ใส่นม), milk = มัทฉะใส่นม"],
     ["start_point / start_HSL", "จุดเริ่มต้นของแถบเลื่อนที่สุ่มได้ในรอบนั้น (1–3) และค่า H/S/L ของจุดนั้น"],
+    ["swatch_cm", "ขนาดชิ้นสีบนจอตอนผสมสี (ซม. ด้านละ) 1.8 หรือ 9 · ว่าง = ข้อมูลจากเวอร์ชันก่อน 2.4 (ชิ้นสีกว้างราว 10 ซม.)"],
     ["screening", "ผลตรวจการมองเห็นสีของผู้เข้าร่วมก่อนผสมสี (pass หรือ skipped ตอนซ้อม)"],
     ["แผ่นตรวจการมองเห็นสี", "แผ่นจุดสีที่สร้างขึ้นในแอปตามหลักการ pseudo-isochromatic ของ Ishihara และ HRR ไม่ใช่แผ่นฉบับจริง: แผ่นตัวอย่าง 1 แผ่น แล้วแผ่นตัวเลขสองหลักกับแผ่นรูปทรงสลับกัน 12 แผ่น ครอบคลุมแกนแดง (P) เขียว (D) และน้ำเงิน–เหลือง (T) แกนละ 4 แผ่น (จาง 2 กลาง 1 เข้ม 1) สีของตัวเลข/รูปกับพื้นสลับกันในแต่ละแผ่น ผู้เข้าร่วมพิมพ์คำตอบเอง"],
     ["answers (sheet screening)", "รหัสแผ่น:คำตอบที่ถูก>คำตอบของผู้เข้าร่วม เช่น D1-shape:circle>none, P2-num:47>74 ถ้าพิมพ์ชื่อรูปที่แอปไม่รู้จักจะบันทึกเป็น ?ข้อความที่พิมพ์"],
@@ -971,7 +987,7 @@ const UI = {
 };
 const MAX_ATTEMPTS = 2;
 
-let state = { settings: { graySec: 60, starts: DEFAULT_STARTS.map(p => ({ ...p })), showHex: true, skipScreen: false, sheetUrl: "" },
+let state = { settings: { graySec: 60, starts: DEFAULT_STARTS.map(p => ({ ...p })), swatchCm: 9, pxPerCm: 52, skipScreen: false, sheetUrl: "" },
   records: [], screens: [], removals: [], sync: { last: "", error: "" } };
 let storeOk = true;
 function load() {
@@ -1122,9 +1138,15 @@ function applyLang() {
   document.querySelectorAll(".tut-btn .tl").forEach(e => { e.textContent = t.tutor; });
   if (!$("plate").hidden && session.plates) setPlateText();
 }
+// Swatch size in real centimetres: iPad (10th gen) shows about 52 CSS pixels per cm (264 ppi at 2× scale).
+function applySwatchSize() {
+  const s = state.settings, px = Math.round(s.swatchCm * s.pxPerCm);
+  document.documentElement.style.setProperty("--sw", px + "px");
+  $("task").classList.toggle("sz-l", s.swatchCm >= 5);
+}
 function enterStage() {
   document.body.classList.add("field"); $("console").hidden = true; $("stage").hidden = false;
-  applyLang(); requestWake();
+  applyLang(); applySwatchSize(); requestWake();
   const el = document.documentElement;
   try { const fs = el.requestFullscreen || el.webkitRequestFullscreen; if (fs) { const p = fs.call(el); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
 }
@@ -1263,7 +1285,6 @@ function startRound() {
   $("word").textContent = FORMS[form][session.lang];
   const note = FORMS[form].note; $("wordNote").hidden = !note; if (note) $("wordNote").textContent = note[session.lang];
   $("roundNo").textContent = UI[session.lang].round(session.round + 1);
-  $("hexOut").hidden = !s.showHex;
   paint(); show("task"); session.t0 = performance.now(); $("rH").focus({ preventScroll: true });
 }
 function current() {
@@ -1272,7 +1293,7 @@ function current() {
 }
 function paint() {
   const c = current();
-  $("swatch").style.background = c.hex; $("hexOut").textContent = c.hex;
+  $("swatch").style.background = c.hex;
   const stops = []; for (let h = 0; h <= 360; h += 30) stops.push(`hsl(${h},100%,50%)`);
   $("rH").style.background = `linear-gradient(to right,${stops.join(",")})`;
   $("rS").style.background = `linear-gradient(to right,hsl(${c.h},0%,${c.l}%),hsl(${c.h},100%,${c.l}%))`;
@@ -1288,7 +1309,7 @@ function confirmColor() {
     id: `${session.pid}-R${session.round + 1}-${Date.now()}`, pid: session.pid, group: session.group, lang: session.lang, order: session.order,
     round: session.round + 1, form, stimulus: FORMS[form][session.lang], h: c.h, s: c.s, l: c.l, hex: c.hex, rgb: c.rgb, lab: rgbToLab(c.rgb),
     timeSec: Math.round((performance.now() - session.t0) / 100) / 10, startPoint: session.sp.idx, startHSL: `H${session.sp.h} S${session.sp.s} L${session.sp.l}`,
-    graySec: s.graySec, screening: session.screening, savedAt: localStamp(new Date()), version: APP_VERSION, synced: false
+    graySec: s.graySec, swatchCm: s.swatchCm, screening: session.screening, savedAt: localStamp(new Date()), version: APP_VERSION, synced: false
   });
   persist(); trySync();
   $("confirmBox").hidden = true;
@@ -1534,7 +1555,9 @@ function renderScrTable() {
 }
 function renderSettings() {
   const s = state.settings;
-  $("sGray").value = s.graySec; $("sHex").checked = s.showHex; $("sSkip").checked = s.skipScreen;
+  $("sGray").value = s.graySec; $("sSkip").checked = s.skipScreen; $("sPxcm").value = s.pxPerCm;
+  $("sSize").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === s.swatchCm)));
+  applySwatchSize(); $("calBar").style.width = (5 * s.pxPerCm) + "px";
   const g = $("startGrid"); g.textContent = "";
   s.starts.forEach((p, i) => {
     for (const [k, max] of [["h", 359], ["s", 100], ["l", 100]]) {
@@ -1555,7 +1578,8 @@ function renderSettings() {
 function readSettings() {
   const clamp = (v, lo, hi, d) => { v = parseInt(v, 10); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
   const s = state.settings;
-  s.graySec = clamp($("sGray").value, 0, 300, 60); s.showHex = $("sHex").checked; s.skipScreen = $("sSkip").checked;
+  s.graySec = clamp($("sGray").value, 0, 300, 60); s.skipScreen = $("sSkip").checked;
+  { const v = parseFloat($("sPxcm").value); s.pxPerCm = isNaN(v) ? 52 : Math.min(120, Math.max(20, Math.round(v * 10) / 10)); }
   document.querySelectorAll("#startGrid input").forEach(inp => { const i = +inp.dataset.i, k = inp.dataset.k; s.starts[i][k] = clamp(inp.value, 0, k === "h" ? 359 : 100, DEFAULT_STARTS[i][k]); });
   persist(); renderSettings();
 }
@@ -1685,7 +1709,8 @@ $("testUrl").addEventListener("click", async () => {
   catch (e) { $("sheetMsg").textContent = "เชื่อมต่อไม่ได้ ตรวจลิงก์ อินเทอร์เน็ต และการตั้งค่า Deploy (Who has access: Anyone)"; }
 });
 $("exportAll").addEventListener("click", () => saveBackup($("exportMsg")));
-for (const id of ["sGray", "sHex", "sSkip"]) $(id).addEventListener("change", readSettings);
+for (const id of ["sGray", "sSkip", "sPxcm"]) $(id).addEventListener("change", readSettings);
+segPick("sSize", v => { state.settings.swatchCm = +v; persist(); renderSettings(); });
 $("clearTxt").addEventListener("input", () => { $("clearBtn").disabled = $("clearTxt").value.trim() !== "ลบทั้งหมด"; });
 $("clearBtn").addEventListener("click", () => askCode(() => { state.records = []; state.screens = []; persist(); $("clearTxt").value = ""; $("clearBtn").disabled = true; setTab("settings"); },
   "ลบข้อมูลทั้งหมดในเครื่อง?", `สีที่ยืนยัน ${state.records.length} แถว · ผลคัดกรอง ${state.screens.length} ครั้ง · ข้อมูลใน Google Sheets ไม่ถูกลบ\nใส่รหัสผู้วิจัยเพื่อยืนยันการลบ`));
