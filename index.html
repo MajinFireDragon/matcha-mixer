@@ -92,6 +92,7 @@ td .sw{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-ri
 .tag.todo{border-color:var(--danger);color:var(--danger)}
 .tag.okk{border-color:var(--ok);color:var(--ok)}
 #codeSub{white-space:pre-line;line-height:1.5}
+td.acts{display:flex;gap:6px;flex-wrap:wrap}
 .delwrap{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit;box-sizing:border-box}
 .empty{padding:18px 0;color:var(--muted)}
@@ -196,7 +197,7 @@ input[type=range]::-moz-range-track{background:transparent}
 .result .detail{font-size:15px;font-weight:400}
 .result .note{font-size:13px;font-weight:400;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 .thanks{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
-.thanks h2{margin:0;font-size:clamp(26px,4.4vw,38px);font-weight:800}
+.thanks h2{margin:0;font-size:clamp(26px,4.4vw,38px);font-weight:800;white-space:pre-line}
 .staff{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:36px;padding-top:18px;border-top:1px solid #6A6A6A}
 .staff .note{font-size:13px;color:var(--field-ink-dim)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -239,7 +240,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
 <div class="console" id="console">
   <header class="head">
     <h1>แถบผสมสีมัทฉะ</h1>
-    <p id="appStatus">เวอร์ชัน 2.4</p>
+    <p id="appStatus">เวอร์ชัน 2.5</p>
   </header>
   <div class="notice warn" id="storeWarn" hidden>เบราว์เซอร์นี้เก็บข้อมูลไว้ในเครื่องไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า</div>
   <div class="notice warn" id="installNote" hidden></div>
@@ -288,7 +289,8 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
           <button type="button" class="btn primary" id="start" disabled>เริ่มทดสอบ</button>
           <span class="hint" id="startHint"></span>
         </div>
-        <p class="hint">กดเริ่มทดสอบแล้วส่ง iPad ให้ผู้เข้าร่วม ขั้นแรกคือตรวจการมองเห็นสี ถ้าผ่านจึงพักจอเทาแล้วผสมสี 3 รอบ</p>
+        <button type="button" class="btn small danger" id="redoBlock" hidden></button>
+        <p class="hint">ผู้เข้าร่วม 1 คนผสมสี 2 ชุด ชุดที่ 1 ชิ้นสี 1.8 ซม. ชุดที่ 2 ชิ้นสี 9 ซม. ชุดละ 3 รอบ รหัสจะไม่เปลี่ยนจนกว่าจะครบทั้ง 2 ชุด ตรวจการมองเห็นสีครั้งเดียวก่อนชุดที่ 1</p>
       </div>
     </section>
 
@@ -296,7 +298,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
       <h2 id="h-data">สถานะการเก็บข้อมูล</h2>
       <div class="block">
         <div class="stats">
-          <div class="stat"><b id="nPeople">0</b><span>ผสมสีครบ</span></div>
+          <div class="stat"><b id="nPeople">0</b><span>ครบทั้ง 2 ขนาด</span></div>
           <div class="stat"><b id="nTH">0</b><span>กลุ่มไทย</span></div>
           <div class="stat"><b id="nJP">0</b><span>กลุ่มญี่ปุ่น</span></div>
           <div class="stat"><b id="nFail">0</b><span>ไม่ผ่านคัดกรอง</span></div>
@@ -313,7 +315,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
         </div>
         <div class="tablewrap">
           <table>
-            <thead><tr><th>รหัส</th><th>คัดกรองสายตา</th><th>สีที่ยืนยัน</th><th>Google Sheets</th></tr></thead>
+            <thead><tr><th>รหัส</th><th>คัดกรองสายตา</th><th>ชุด 1 · 1.8 ซม.</th><th>ชุด 2 · 9 ซม.</th><th>Google Sheets</th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
           <div class="empty" id="emptyRows">ยังไม่มีข้อมูล</div>
@@ -345,6 +347,10 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
         <button type="button" data-v="all" aria-pressed="true">ทั้งสองกลุ่ม</button>
         <button type="button" data-v="TH" aria-pressed="false">ไทย</button>
         <button type="button" data-v="JP" aria-pressed="false">ญี่ปุ่น</button>
+      </div>
+      <div class="seg" role="group" aria-label="ขนาดชิ้นสี" id="fSize">
+        <button type="button" data-v="1.8" aria-pressed="true">ชิ้นสี 1.8 ซม.</button>
+        <button type="button" data-v="9" aria-pressed="false">ชิ้นสี 9 ซม.</button>
       </div>
       <div class="seg" role="group" aria-label="รูปแบบ" id="fForm">
         <button type="button" data-v="all" aria-pressed="true">ทุกรูปแบบ</button>
@@ -384,9 +390,14 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
       <button type="button" class="btn" id="exportAll">ดาวน์โหลด Excel สำรอง (ทุกคน)</button>
       <span class="hint" id="exportMsg" role="status"></span>
     </div>
+    <div class="seg" role="group" aria-label="ขนาดชิ้นสี" id="tSize" style="margin-top:12px">
+      <button type="button" data-v="all" aria-pressed="true">ทุกขนาด</button>
+      <button type="button" data-v="1.8" aria-pressed="false">1.8 ซม.</button>
+      <button type="button" data-v="9" aria-pressed="false">9 ซม.</button>
+    </div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>รหัส</th><th>ภาษา</th><th>ลำดับ</th><th>รอบ</th><th>รูปแบบ</th><th>สี</th><th>L*</th><th>a*</th><th>b*</th><th>จุดเริ่ม</th><th>Sheets</th><th></th></tr></thead>
+        <thead><tr><th>รหัส</th><th>ขนาด</th><th>ภาษา</th><th>ลำดับ</th><th>รอบ</th><th>รูปแบบ</th><th>สี</th><th>L*</th><th>a*</th><th>b*</th><th>จุดเริ่ม</th><th>Sheets</th><th></th></tr></thead>
         <tbody id="recRows"></tbody>
       </table>
       <div class="empty" id="emptyRecs">ยังไม่มีสีที่ยืนยัน</div>
@@ -430,10 +441,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
     </div>
     <div>
       <span class="lab">ขนาดชิ้นสีตอนผสมสี (สี่เหลี่ยมจัตุรัส)</span>
-      <div class="seg" role="group" aria-label="ขนาดชิ้นสี" id="sSize">
-        <button type="button" data-v="1.8" aria-pressed="false">1.8 × 1.8 ซม.</button>
-        <button type="button" data-v="9" aria-pressed="true">9 × 9 ซม.</button>
-      </div>
+      <p class="hint" style="margin:0">ชุดที่ 1 = 1.8 × 1.8 ซม. · ชุดที่ 2 = 9 × 9 ซม. แอปเลือกให้ตามชุดของผู้เข้าร่วมเอง</p>
       <div class="grid3"><label>จำนวนจุดต่อ 1 ซม. บนจอ (iPad รุ่นที่ 10 = 52)<input type="number" id="sPxcm" min="20" max="120" step="0.1"></label></div>
       <div class="calib"><i id="calBar"></i><span class="hint">แถบดำนี้ควรยาว 5 ซม. พอดีเมื่อวัดด้วยไม้บรรทัดบน iPad ถ้าไม่ตรงให้ปรับค่าด้านบน ผู้เข้าร่วมไม่เห็นตัวเลขรหัสสีระหว่างผสมสี</span></div>
     </div>
@@ -445,10 +453,10 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
     </table>
     <div class="delwrap">
       <span class="lab">ลบข้อมูลรายบุคคล</span>
-      <p class="hint">ลบทั้งสีที่ยืนยันและผลคัดกรองของคนนั้น ทั้งในเครื่องและใน Google Sheets ต้องใส่รหัสผู้วิจัยก่อนลบทุกครั้ง</p>
+      <p class="hint">ลบเฉพาะชุดขนาดใดขนาดหนึ่ง หรือลบทั้งหมดของคนนั้น (สีทั้ง 2 ขนาดและผลคัดกรอง) ทั้งในเครื่องและใน Google Sheets ต้องใส่รหัสผู้วิจัยก่อนลบทุกครั้ง</p>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>รหัส</th><th>สีที่ยืนยัน</th><th>คัดกรองสายตา</th><th>Google Sheets</th><th></th></tr></thead>
+          <thead><tr><th>รหัส</th><th>1.8 ซม.</th><th>9 ซม.</th><th>คัดกรองสายตา</th><th>Google Sheets</th><th></th></tr></thead>
           <tbody id="delRows"></tbody>
         </table>
         <div class="empty" id="emptyDel">ยังไม่มีข้อมูล</div>
@@ -615,7 +623,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
 
 <script>
 // CORE-START — pure functions (tested outside the page)
-const APP_VERSION = "2.4";
+const APP_VERSION = "2.5";
 const ADMIN_CODE = "160830";
 const FORMS = {
   powder: { th: "ผงมัทฉะ", en: "Matcha powder", short: "ผง" },
@@ -882,16 +890,16 @@ function scoreScreen(answers) {
   return { ...base, result: "fail", type, severity, consistent };
 }
 
-const DATA_COLS = ["record_id", "participant_id", "group", "language", "order_no", "sequence", "round", "form", "stimulus",
+const DATA_COLS = ["record_id", "participant_id", "group", "language", "order_no", "sequence", "block", "swatch_cm", "round", "form", "stimulus",
   "H", "S", "L", "HEX", "swatch", "R", "G", "B", "L_star", "a_star", "b_star", "time_sec", "start_point", "start_HSL",
-  "gray_sec", "swatch_cm", "screening", "saved_at", "app_version"];
+  "gray_sec", "screening", "saved_at", "app_version"];
 const SCREEN_COLS = ["screen_id", "participant_id", "group", "language", "attempt", "result", "type", "severity",
   "wrong", "total", "err_protan", "err_deutan", "err_tritan", "consistent", "answers", "seed", "started_at", "finished_at", "app_version"];
 function colorRow(r) {
   return { record_id: r.id, participant_id: r.pid, group: r.group, language: r.lang, order_no: r.order, sequence: ORDERS[r.order].join("-"),
-    round: r.round, form: r.form, stimulus: r.stimulus, H: r.h, S: r.s, L: r.l, HEX: r.hex, R: r.rgb[0], G: r.rgb[1], B: r.rgb[2],
+    block: r.block || "", swatch_cm: r.swatchCm === undefined ? "" : r.swatchCm, round: r.round, form: r.form, stimulus: r.stimulus, H: r.h, S: r.s, L: r.l, HEX: r.hex, R: r.rgb[0], G: r.rgb[1], B: r.rgb[2],
     L_star: r.lab[0], a_star: r.lab[1], b_star: r.lab[2], time_sec: r.timeSec, start_point: r.startPoint, start_HSL: r.startHSL,
-    gray_sec: r.graySec, swatch_cm: r.swatchCm === undefined ? "" : r.swatchCm, screening: r.screening, saved_at: r.savedAt, app_version: r.version || APP_VERSION };
+    gray_sec: r.graySec, screening: r.screening, saved_at: r.savedAt, app_version: r.version || APP_VERSION };
 }
 function screenRow(s) {
   return { screen_id: s.id, participant_id: s.pid, group: s.group, language: s.lang, attempt: s.attempt, result: s.result,
@@ -900,8 +908,12 @@ function screenRow(s) {
     seed: s.seed, started_at: s.startedAt, finished_at: s.finishedAt, app_version: s.version || APP_VERSION };
 }
 function workbookFor(records, screens, exportedAt) {
-  const rows = [DATA_COLS];
-  for (const r of records) { const o = colorRow(r); rows.push(DATA_COLS.map(c => c === "swatch" ? { fill: r.hex.slice(1) } : o[c])); }
+  const W = { record_id: 30, participant_id: 14, sequence: 18, stimulus: 30, start_HSL: 14, saved_at: 26, swatch_cm: 10, start_point: 11 };
+  const widths = DATA_COLS.map(c => W[c] || 9);
+  const sheetOf = list => { const rows = [DATA_COLS]; for (const r of list) { const o = colorRow(r); rows.push(DATA_COLS.map(c => c === "swatch" ? { fill: r.hex.slice(1) } : o[c])); } return rows; };
+  const colorSheets = SIZES.map(cm => ({ name: `colors_${cm}cm`, rows: sheetOf(records.filter(r => r.swatchCm === cm)), widths }));
+  const old = records.filter(r => !SIZES.includes(r.swatchCm));
+  if (old.length) colorSheets.push({ name: "colors_old", rows: sheetOf(old), widths });
   const srows = [SCREEN_COLS];
   for (const s of screens) { const o = screenRow(s); srows.push(SCREEN_COLS.map(c => o[c])); }
   const people = new Set(records.map(r => r.pid)).size;
@@ -917,14 +929,15 @@ function workbookFor(records, screens, exportedAt) {
     ["order_no / sequence", "ลำดับรอบ 1–6 และลำดับรูปแบบที่ใช้จริง"],
     ["form", "powder = ผงมัทฉะ, water = มัทฉะชงน้ำ (ไม่ใส่นม), milk = มัทฉะใส่นม"],
     ["start_point / start_HSL", "จุดเริ่มต้นของแถบเลื่อนที่สุ่มได้ในรอบนั้น (1–3) และค่า H/S/L ของจุดนั้น"],
-    ["swatch_cm", "ขนาดชิ้นสีบนจอตอนผสมสี (ซม. ด้านละ) 1.8 หรือ 9 · ว่าง = ข้อมูลจากเวอร์ชันก่อน 2.4 (ชิ้นสีกว้างราว 10 ซม.)"],
+    ["block / swatch_cm", "ผู้เข้าร่วม 1 คนผสมสี 2 ชุด ชุดที่ 1 ชิ้นสี 1.8 × 1.8 ซม. ชุดที่ 2 ชิ้นสี 9 × 9 ซม. (สี่เหลี่ยมจัตุรัส) ใช้ลำดับรอบเดียวกันทั้ง 2 ชุด แต่ละขนาดอยู่คนละชีต: colors_1.8cm และ colors_9cm"],
+    ["colors_old", "สีจากเวอร์ชันก่อนแยกขนาด (ชิ้นสีกว้างราว 10 ซม.) มีชีตนี้เฉพาะเมื่อมีข้อมูลเก่า"],
     ["screening", "ผลตรวจการมองเห็นสีของผู้เข้าร่วมก่อนผสมสี (pass หรือ skipped ตอนซ้อม)"],
     ["แผ่นตรวจการมองเห็นสี", "แผ่นจุดสีที่สร้างขึ้นในแอปตามหลักการ pseudo-isochromatic ของ Ishihara และ HRR ไม่ใช่แผ่นฉบับจริง: แผ่นตัวอย่าง 1 แผ่น แล้วแผ่นตัวเลขสองหลักกับแผ่นรูปทรงสลับกัน 12 แผ่น ครอบคลุมแกนแดง (P) เขียว (D) และน้ำเงิน–เหลือง (T) แกนละ 4 แผ่น (จาง 2 กลาง 1 เข้ม 1) สีของตัวเลข/รูปกับพื้นสลับกันในแต่ละแผ่น ผู้เข้าร่วมพิมพ์คำตอบเอง"],
     ["answers (sheet screening)", "รหัสแผ่น:คำตอบที่ถูก>คำตอบของผู้เข้าร่วม เช่น D1-shape:circle>none, P2-num:47>74 ถ้าพิมพ์ชื่อรูปที่แอปไม่รู้จักจะบันทึกเป็น ?ข้อความที่พิมพ์"],
     ["saved_at", "วันเวลาที่ยืนยันสี (เวลาท้องถิ่นของเครื่อง พร้อมเขตเวลา)"]
   ];
   return makeXlsx([
-    { name: "colors", rows, widths: [26, 14, 7, 9, 9, 18, 7, 9, 30, 6, 6, 6, 10, 9, 6, 6, 6, 9, 9, 9, 9, 11, 14, 9, 10, 26, 10] },
+    ...colorSheets,
     { name: "screening", rows: srows, widths: [16, 14, 7, 9, 8, 9, 10, 9, 7, 7, 10, 10, 10, 11, 60, 12, 26, 26, 10] },
     { name: "notes", rows: notes, widths: [28, 110] }
   ]);
@@ -938,15 +951,16 @@ const KEY = "matcha-mixer-v2";
 const UI = {
   th: { H: "เฉดสี", S: "ความสดของสี", L: "ความสว่าง", ok: "ตกลง", inst1: "ปรับแถบเลื่อนให้ได้สีตามที่คุณนึกถึง",
         inst2: "ไม่ต้องคิดว่าสีไหนสวยหรือดีที่สุด\nเลือกสีที่ตรงกับภาพในความจำของคุณมากที่สุด",
-        q: "ใช้สีนี้ใช่ไหม", back: "แก้ไขต่อ", yes: "ยืนยัน", rest: "พักสายตาสักครู่", round: i => `รอบที่ ${i} / 3`,
-        thanks: "ขอบคุณที่เข้าร่วมการวิจัย",
+        q: "ใช้สีนี้ใช่ไหม", back: "แก้ไขต่อ", yes: "ยืนยัน", rest: "พักสายตาสักครู่", round: i => `รอบที่ ${i} / 3`, part: b => `ชุดที่ ${b} / 2`,
+        thanks: "ขอบคุณที่เข้าร่วมการวิจัย", thanks1: "จบชุดที่ 1 แล้ว\nกรุณารอผู้วิจัยสักครู่",
+        passTitle2: "พร้อมเริ่มชุดที่ 2", passBody2: s => `ชุดนี้ทำเหมือนชุดแรก\nพักสายตาที่จอสีเทา ${s} วินาที แล้วผสมสีตามภาพในความจำ 3 รอบ`,
         introTitle: "ตรวจการมองเห็นสี",
         introBody: "จะมีวงกลมที่ทำจากจุดสีขึ้นมาทีละแผ่น แต่ละแผ่นมีตัวเลขซ่อนอยู่\nให้แตะตัวเลขที่เห็นในวงกลม\nถ้ามองไม่เห็น ให้กด “มองไม่เห็น” ตอบตามที่เห็นจริง ไม่ต้องเดา",
         start: "เริ่ม", qDigit: "แตะตัวเลขที่เห็น", qShape: "พิมพ์ชื่อรูปที่เห็น", none: "มองไม่เห็น", next: "ถัดไป",
         digitPh: "แตะตัวเลขด้านล่าง", shapePh: "พิมพ์ชื่อรูปที่นี่", del: "ลบ",
         plateNo: (i, n) => `แผ่นที่ ${i} / ${n}`, shape: { circle: "วงกลม", triangle: "สามเหลี่ยม", cross: "กากบาท" },
         passTitle: "ตรวจการมองเห็นสีเสร็จแล้ว",
-        passBody: s => `ขั้นต่อไป พักสายตาที่จอสีเทา ${s} วินาที\nแล้วผสมสีตามภาพในความจำ 3 รอบ`, passGo: "ไปต่อ",
+        passBody: s => `ขั้นต่อไป พักสายตาที่จอสีเทา ${s} วินาที\nแล้วผสมสีตามภาพในความจำ ชุดละ 3 รอบ ทั้งหมด 2 ชุด`, passGo: "ไปต่อ",
         failTitle: "ผลคัดกรอง: ไม่ผ่าน", invalidTitle: "ผลคัดกรอง: ใช้ไม่ได้",
         invalidBody: "ตอบแผ่นแรกซึ่งเป็นแผ่นตัวอย่างไม่ถูก ผู้เข้าร่วมอาจยังไม่เข้าใจวิธีตอบ ให้อธิบายวิธีตอบแล้วทดสอบซ้ำ",
         type: { protan: "ตาบอดสีแดง (Protan)", deutan: "ตาบอดสีเขียว (Deutan)", tritan: "ตาบอดสีน้ำเงิน–เหลือง (Tritan)",
@@ -962,15 +976,16 @@ const UI = {
         retry: "ทดสอบซ้ำ", end: "จบ กลับหน้าผู้วิจัย", tutor: "วิธีทำแบบทดสอบ" },
   en: { H: "Hue", S: "Saturation", L: "Lightness", ok: "OK", inst1: "Move the sliders until the color matches what you picture.",
         inst2: "Don't look for the prettiest or the “best” color.\nChoose the color closest to the image in your memory.",
-        q: "Use this color?", back: "Keep adjusting", yes: "Confirm", rest: "Please rest your eyes", round: i => `Round ${i} of 3`,
-        thanks: "Thank you for taking part",
+        q: "Use this color?", back: "Keep adjusting", yes: "Confirm", rest: "Please rest your eyes", round: i => `Round ${i} of 3`, part: b => `Part ${b} of 2`,
+        thanks: "Thank you for taking part", thanks1: "Part 1 is complete.\nPlease wait for the researcher.",
+        passTitle2: "Ready for part 2", passBody2: s => `This part works the same way as part 1.\nRest your eyes on a gray screen for ${s} seconds, then mix 3 colors from memory.`,
         introTitle: "Color vision check",
         introBody: "Circles made of colored dots will appear one at a time. Each one hides a number.\nTap the number you see in each circle.\nIf you can't see one, tap “I can't see it”. Answer what you actually see; please don't guess.",
         start: "Start", qDigit: "Tap the number you see", qShape: "Type the name of the shape you see", none: "I can't see it", next: "Next",
         digitPh: "Tap the numbers below", shapePh: "Type the shape name here", del: "Delete",
         plateNo: (i, n) => `Plate ${i} of ${n}`, shape: { circle: "Circle", triangle: "Triangle", cross: "Cross" },
         passTitle: "Color vision check complete",
-        passBody: s => `Next, rest your eyes on a gray screen for ${s} seconds,\nthen mix 3 colors from memory.`, passGo: "Continue",
+        passBody: s => `Next, rest your eyes on a gray screen for ${s} seconds,\nthen mix colors from memory: 2 parts, 3 colors in each part.`, passGo: "Continue",
         failTitle: "Screening result: not passed", invalidTitle: "Screening result: invalid",
         invalidBody: "The first plate is a practice plate and it was answered incorrectly. The participant may not have understood how to answer. Explain again and repeat the test.",
         type: { protan: "a protan (red) color vision deficiency", deutan: "a deutan (green) color vision deficiency", tritan: "a tritan (blue–yellow) color vision deficiency",
@@ -1026,10 +1041,27 @@ function screenStatus(p) {
   const last = p.screens[p.screens.length - 1];
   return last.result;
 }
+function sizeRecs(p, cm) { return p.recs.filter(r => r.swatchCm === cm); }
+// new · continue (next block) · partial (block started but not finished) · done · fail · legacy
+function personState(p) {
+  if (!p) return { kind: "new", cm: SIZES[0], block: 1, n: 0, needScreen: true };
+  const st = screenStatus(p);
+  if (st === "fail") return { kind: "fail" };
+  if (p.recs.some(r => !SIZES.includes(r.swatchCm))) return { kind: "legacy" };
+  for (let i = 0; i < SIZES.length; i++) {
+    const n = sizeRecs(p, SIZES[i]).length;
+    if (n < 3) return { kind: n ? "partial" : "continue", cm: SIZES[i], block: i + 1, n, needScreen: !(st === "pass" || st === "skipped") };
+  }
+  return { kind: "done" };
+}
 function nextId(g) {
-  let max = 0; for (const p of participants()) if (p.group === g) max = Math.max(max, parseInt(p.pid.slice(2), 10) || 0);
+  const ps = participants().filter(p => p.group === g).sort((a, b) => (a.pid < b.pid ? -1 : 1));
+  const open = ps.find(p => ["continue", "partial"].includes(personState(p).kind));
+  if (open) return open.pid;
+  let max = 0; for (const p of ps) max = Math.max(max, parseInt(p.pid.slice(2), 10) || 0);
   return g + String(max + 1).padStart(3, "0");
 }
+function removing(id) { return state.removals.some(t => t.split("@")[0] === id); }
 function orderCounts(g) {
   const c = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
   for (const p of participants()) if (p.group === g && p.order) c[p.order]++;
@@ -1042,7 +1074,8 @@ function assignOrder() {
 }
 
 /* ---- console ---- */
-function renderOrders() {
+function renderOrders() { renderOrders0(); validate(); }
+function renderOrders0() {
   $("orderPanel").hidden = !orderUnlocked;
   $("showOrder").hidden = orderUnlocked;
   $("orderMask").textContent = orderUnlocked ? `ลำดับ ${pendingOrder}: ${ORDERS[pendingOrder].map(f => FORMS[f].short).join(" → ")}` : "สุ่มไว้แล้ว · ซ่อนอยู่";
@@ -1066,22 +1099,39 @@ function setGroup(g) {
   group = g; $("gTH").setAttribute("aria-pressed", String(g === "TH")); $("gJP").setAttribute("aria-pressed", String(g === "JP"));
   $("pid").value = nextId(g); orderUnlocked = false; assignOrder(); setLang(g === "TH" ? "th" : "en"); renderOrders(); validate();
 }
+let lockedOrder = null;
 function validate() {
   const id = $("pid").value.trim().toUpperCase();
   const okFmt = new RegExp("^" + group + "\\d{3}$").test(id);
-  const exists = participants().some(p => p.pid === id) || state.removals.includes(id);
-  const hint = $("pidHint");
-  if (!okFmt) { hint.textContent = `ต้องขึ้นต้นด้วย ${group} ตามด้วยเลข 3 หลัก เช่น ${group}001`; hint.className = "hint bad"; }
-  else if (exists) { hint.textContent = "รหัสนี้มีข้อมูลแล้ว ใช้รหัสใหม่ หรือลบข้อมูลเดิมในหน้าข้อมูลสีก่อน"; hint.className = "hint bad"; }
-  else { hint.textContent = "รูปแบบ TH001–TH150 หรือ JP001–JP150"; hint.className = "hint"; }
-  const ready = okFmt && !exists && pendingOrder !== null;
+  const p = okFmt ? participants().find(x => x.pid === id) : null;
+  const ps = okFmt ? personState(p) : null;
+  lockedOrder = p && p.order ? p.order : null;
+  const hint = $("pidHint"); let bad = "", info = "";
+  if (!okFmt) bad = `ต้องขึ้นต้นด้วย ${group} ตามด้วยเลข 3 หลัก เช่น ${group}001`;
+  // Code.gs v2.5 always deletes before adding in one request, so a pending delete is safe to follow with new rows
+  else if (removing(id) && state.sync.v !== "2.5") bad = "รหัสนี้รอลบใน Google Sheets ต่ออินเทอร์เน็ตแล้วกดส่งตอนนี้ หรือใช้รหัสอื่น";
+  else if (ps.kind === "fail") bad = "รหัสนี้ไม่ผ่านการตรวจการมองเห็นสี ใช้รหัสใหม่";
+  else if (ps.kind === "done") bad = "รหัสนี้เก็บครบทั้ง 2 ขนาดแล้ว ใช้รหัสใหม่";
+  else if (ps.kind === "legacy") bad = "รหัสนี้มีข้อมูลจากเวอร์ชันก่อนแยกขนาดชิ้นสี ใช้รหัสใหม่";
+  else if (ps.kind === "partial") bad = `ชุดที่ ${ps.block} (${ps.cm} ซม.) ของรหัสนี้ไม่ครบ (${ps.n}/3) ต้องลบข้อมูลชุดนี้ก่อนจึงจะเริ่มชุดนี้ใหม่ได้`;
+  else if (ps.kind === "continue" && p) info = `ใช้รหัสเดิมต่อ · ชุดที่ ${ps.block} (${ps.cm} ซม.)`;
+  else info = `ผู้เข้าร่วมใหม่ · เริ่มชุดที่ 1 (${SIZES[0]} ซม.)`;
+  hint.textContent = bad || info; hint.className = bad ? "hint bad" : "hint";
+  $("redoBlock").hidden = !(ps && ps.kind === "partial" && !removing(id));
+  if (ps && ps.kind === "partial") $("redoBlock").textContent = `ลบข้อมูลชุดที่ ${ps.block} ของ ${id} แล้วเริ่มชุดนี้ใหม่ (ใส่รหัส)`;
+  $("orderPanel").hidden = !orderUnlocked || !!lockedOrder;
+  $("orderMask").textContent = lockedOrder
+    ? (orderUnlocked ? `ใช้ลำดับเดิมของรหัสนี้ · ลำดับ ${lockedOrder}: ${ORDERS[lockedOrder].map(f => FORMS[f].short).join(" → ")}` : "ใช้ลำดับเดิมของรหัสนี้ · ซ่อนอยู่")
+    : (orderUnlocked && pendingOrder ? `ลำดับ ${pendingOrder}: ${ORDERS[pendingOrder].map(f => FORMS[f].short).join(" → ")}` : "สุ่มไว้แล้ว · ซ่อนอยู่");
+  const ready = !bad && (lockedOrder || pendingOrder !== null);
   $("start").disabled = !ready;
-  $("startHint").textContent = ready ? `${id} · ภาษา${plang === "th" ? "ไทย" : " English"}${state.settings.skipScreen ? " · ข้ามการตรวจสายตา (โหมดซ้อม)" : ""}` : "";
+  $("startHint").textContent = ready ? `${id} · ชุดที่ ${ps.block} / 2 · ชิ้นสี ${ps.cm} ซม. · ภาษา${plang === "th" ? "ไทย" : " English"}` +
+    (state.settings.skipScreen ? " · ข้ามการตรวจสายตา (โหมดซ้อม)" : !ps.needScreen ? " · ตรวจสายตาผ่านแล้ว ไม่ต้องตรวจซ้ำ" : "") : "";
 }
 const SCR_LABEL = { pass: "ผ่าน", fail: "ไม่ผ่าน", invalid: "ใช้ไม่ได้ (ต้องทดสอบใหม่)", skipped: "ข้าม (ซ้อม)", old: "ไม่มีข้อมูลคัดกรอง (v1.1)", none: "—" };
 function renderData() {
   const ps = participants();
-  const complete = ps.filter(p => p.recs.length === 3);
+  const complete = ps.filter(p => personState(p).kind === "done");
   $("nPeople").textContent = complete.length;
   $("nTH").textContent = complete.filter(p => p.group === "TH").length;
   $("nJP").textContent = complete.filter(p => p.group === "JP").length;
@@ -1094,7 +1144,7 @@ function renderData() {
     const td = (txt, cls) => { const c = document.createElement("td"); c.textContent = txt; if (cls) c.className = cls; tr.append(c); return c; };
     td(p.pid, "num");
     const st = screenStatus(p); td(SCR_LABEL[st] + (p.screens.length > 1 ? ` · ${p.screens.length} ครั้ง` : ""));
-    td(p.recs.length ? `${p.recs.length} / 3` : "—", "num");
+    for (const cm of SIZES) { const n = sizeRecs(p, cm).length; td(n ? `${n} / 3` : "—", "num"); }
     const items = [...p.recs, ...p.screens]; const pend = items.filter(x => !x.synced).length;
     const c = td(""); const tag = document.createElement("span");
     tag.className = "tag " + (pend ? "todo" : "okk"); tag.textContent = !state.settings.sheetUrl ? "ยังไม่ได้ตั้งค่า" : pend ? `รอส่ง ${pend}` : "ส่งแล้ว";
@@ -1130,23 +1180,26 @@ function applyLang() {
   $("lH").textContent = t.H; $("lS").textContent = t.S; $("lL").textContent = t.L;
   $("ok").textContent = t.ok; $("inst1").textContent = t.inst1; $("inst2").textContent = t.inst2;
   $("cQ").textContent = t.q; $("cBack").textContent = t.back; $("cYes").textContent = t.yes;
-  $("restTxt").textContent = t.rest; $("thanksTxt").textContent = t.thanks;
+  const b2 = session.block === 2;
+  $("restTxt").textContent = t.rest; $("thanksTxt").textContent = session.block === 1 ? t.thanks1 : t.thanks;
   $("introTitle").textContent = t.introTitle; $("introBody").textContent = t.introBody; $("introGo").textContent = t.start;
-  $("passTitle").textContent = t.passTitle; $("passBody").textContent = t.passBody(state.settings.graySec); $("passGo").textContent = t.passGo;
+  $("passTitle").textContent = b2 ? t.passTitle2 : t.passTitle; $("passBody").textContent = (b2 ? t.passBody2 : t.passBody)(state.settings.graySec); $("passGo").textContent = t.passGo;
   $("padNone").textContent = t.none; $("plateNext").textContent = t.next;
   $("digitOut").dataset.ph = t.digitPh; $("shapeIn").placeholder = t.shapePh; $("keyDel").setAttribute("aria-label", t.del);
   document.querySelectorAll(".tut-btn .tl").forEach(e => { e.textContent = t.tutor; });
   if (!$("plate").hidden && session.plates) setPlateText();
 }
 // Swatch size in real centimetres: iPad (10th gen) shows about 52 CSS pixels per cm (264 ppi at 2× scale).
-function applySwatchSize() {
-  const s = state.settings, px = Math.round(s.swatchCm * s.pxPerCm);
+// Each participant mixes 2 blocks: block 1 with a 1.8 cm swatch, block 2 with a 9 cm swatch (same order of forms).
+const SIZES = [1.8, 9];
+function applySwatchSize(cm) {
+  const px = Math.round(cm * state.settings.pxPerCm);
   document.documentElement.style.setProperty("--sw", px + "px");
-  $("task").classList.toggle("sz-l", s.swatchCm >= 5);
+  $("task").classList.toggle("sz-l", cm >= 5);
 }
 function enterStage() {
   document.body.classList.add("field"); $("console").hidden = true; $("stage").hidden = false;
-  applyLang(); applySwatchSize(); requestWake();
+  applyLang(); applySwatchSize(session.cm); requestWake();
   const el = document.documentElement;
   try { const fs = el.requestFullscreen || el.webkitRequestFullscreen; if (fs) { const p = fs.call(el); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
 }
@@ -1284,7 +1337,7 @@ function startRound() {
   session.sp = { idx: session.startOrder[session.round] + 1, ...sp };
   $("word").textContent = FORMS[form][session.lang];
   const note = FORMS[form].note; $("wordNote").hidden = !note; if (note) $("wordNote").textContent = note[session.lang];
-  $("roundNo").textContent = UI[session.lang].round(session.round + 1);
+  $("roundNo").textContent = `${UI[session.lang].part(session.block)} · ${UI[session.lang].round(session.round + 1)}`;
   paint(); show("task"); session.t0 = performance.now(); $("rH").focus({ preventScroll: true });
 }
 function current() {
@@ -1306,16 +1359,21 @@ function localStamp(d) {
 function confirmColor() {
   const c = current(); const s = state.settings; const form = session.seq[session.round];
   state.records.push({
-    id: `${session.pid}-R${session.round + 1}-${Date.now()}`, pid: session.pid, group: session.group, lang: session.lang, order: session.order,
+    id: `${session.pid}-B${session.block}-R${session.round + 1}-${Date.now()}`, pid: session.pid, group: session.group, lang: session.lang, order: session.order,
     round: session.round + 1, form, stimulus: FORMS[form][session.lang], h: c.h, s: c.s, l: c.l, hex: c.hex, rgb: c.rgb, lab: rgbToLab(c.rgb),
     timeSec: Math.round((performance.now() - session.t0) / 100) / 10, startPoint: session.sp.idx, startHSL: `H${session.sp.h} S${session.sp.s} L${session.sp.l}`,
-    graySec: s.graySec, swatchCm: s.swatchCm, screening: session.screening, savedAt: localStamp(new Date()), version: APP_VERSION, synced: false
+    graySec: s.graySec, swatchCm: session.cm, block: session.block, screening: session.screening, savedAt: localStamp(new Date()), version: APP_VERSION, synced: false
   });
   persist(); trySync();
   $("confirmBox").hidden = true;
   session.round++;
   if (session.round < 3) rest(startRound);
-  else { show("thanks"); releaseWake(); }
+  else {
+    $("staffNote").textContent = session.block === 1
+      ? `สำหรับผู้วิจัย: กลับหน้าผู้วิจัยแล้วกดเริ่มทดสอบ เพื่อทำชุดที่ 2 (ชิ้นสี ${SIZES[1]} ซม.) ด้วยรหัส ${session.pid} เดิม`
+      : "สำหรับผู้วิจัย";
+    show("thanks"); releaseWake();
+  }
 }
 
 /* ---- wake lock ---- */
@@ -1359,12 +1417,13 @@ async function trySync() {
     for (const s of state.screens) if (saved.has(s.id)) s.synced = true;
     let err = "";
     if (rm.length) {
-      if (Array.isArray(j.removed)) { const done = new Set(j.removed.map(String)); state.removals = state.removals.filter(x => !done.has(x)); }
-      else err = "ลบแถวในชีตไม่ได้ เพราะ Code.gs ยังเป็นรุ่นเก่า ให้อัปเดต Code.gs เป็น v2.3";
+      const sizeOk = rm.every(t => !t.includes("@")) || j.v === "2.5";
+      if (Array.isArray(j.removed) && sizeOk) { const done = new Set(j.removed.map(String)); state.removals = state.removals.filter(x => !done.has(x)); }
+      else err = "ลบแถวในชีตไม่ได้ เพราะ Code.gs ยังเป็นรุ่นเก่า ให้อัปเดต Code.gs เป็น v2.5";
     }
-    state.sync = { last: localStamp(new Date()), error: err };
+    state.sync = { last: localStamp(new Date()), error: err, v: j.v || "" };
   } catch (e) { state.sync.error = "ส่งไม่สำเร็จ (" + (e && e.message ? e.message : e) + ") จะลองใหม่เอง"; more = false; }
-  syncing = false; persist(); renderSync(); if (!$("console").hidden) renderData();
+  syncing = false; persist(); renderSync(); if (!$("console").hidden) { renderData(); validate(); }
   if (more) trySync();
 }
 window.addEventListener("online", () => trySync());
@@ -1393,7 +1452,7 @@ function saveBackup(msgEl) {
 }
 
 /* ---- admin ---- */
-let tab = "viz", fGroup = "all", fForm = "all", fPlane = "ab", view = { yaw: -0.6, pitch: -0.35 };
+let tab = "viz", fGroup = "all", fForm = "all", fSize = 1.8, tSize = "all", fPlane = "ab", view = { yaw: -0.6, pitch: -0.35 };
 function openAdmin() { $("console").hidden = true; $("admin").hidden = false; setTab(tab); window.scrollTo(0, 0); }
 function closeAdmin() { $("admin").hidden = true; $("console").hidden = false; refreshConsole(); }
 function setTab(t) {
@@ -1408,7 +1467,7 @@ function segPick(boxId, cb) {
     $(boxId).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); cb(b.dataset.v);
   }));
 }
-function vizData() { return state.records.filter(r => (fGroup === "all" || r.group === fGroup) && (fForm === "all" || r.form === fForm)); }
+function vizData() { return state.records.filter(r => r.swatchCm === fSize && (fGroup === "all" || r.group === fGroup) && (fForm === "all" || r.form === fForm)); }
 function meanOf(rs) { const n = rs.length; return [0, 1, 2].map(i => rs.reduce((s, r) => s + r.lab[i], 0) / n); }
 function drawMarker(ctx, x, y, r, fill, grp, mean) {
   ctx.beginPath();
@@ -1496,13 +1555,15 @@ function draw2d() {
 }
 function drawViz() { draw3d(); draw2d(); }
 function renderRecTable() {
-  const tb = $("recRows"); tb.textContent = ""; $("emptyRecs").hidden = state.records.length > 0;
-  const rs = state.records.slice().sort((a, b) => (a.pid === b.pid ? a.round - b.round : a.pid < b.pid ? -1 : 1));
+  const tb = $("recRows"); tb.textContent = "";
+  const rs = state.records.filter(r => tSize === "all" || r.swatchCm === +tSize)
+    .sort((a, b) => (a.pid !== b.pid ? (a.pid < b.pid ? -1 : 1) : (a.swatchCm || 0) !== (b.swatchCm || 0) ? (a.swatchCm || 0) - (b.swatchCm || 0) : a.round - b.round));
+  $("emptyRecs").hidden = rs.length > 0;
   let lastPid = null;
   for (const r of rs) {
     const tr = document.createElement("tr");
     const td = (txt, cls) => { const c = document.createElement("td"); c.textContent = txt; if (cls) c.className = cls; tr.append(c); return c; };
-    td(r.pid, "num"); td(r.lang); td(String(r.order), "num"); td(String(r.round), "num"); td(FORMS[r.form].short);
+    td(r.pid, "num"); td(SIZES.includes(r.swatchCm) ? `${r.swatchCm} ซม.` : "เดิม"); td(r.lang); td(String(r.order), "num"); td(String(r.round), "num"); td(FORMS[r.form].short);
     const c = td(r.hex, "hex"); const sw = document.createElement("span"); sw.className = "sw"; sw.style.background = r.hex; c.prepend(sw);
     td(r.lab[0].toFixed(2), "num"); td(r.lab[1].toFixed(2), "num"); td(r.lab[2].toFixed(2), "num"); td(r.startPoint ? `${r.startPoint} (${r.startHSL})` : "—");
     td(r.synced ? "ส่งแล้ว" : "รอส่ง");
@@ -1515,16 +1576,23 @@ function renderRecTable() {
     lastPid = r.pid; tb.append(tr);
   }
 }
-function deletePerson(pid) {
-  const nR = state.records.filter(r => r.pid === pid).length, nS = state.screens.filter(x => x.pid === pid).length;
-  const sub = `สีที่ยืนยัน ${nR} แถว · ผลคัดกรอง ${nS} ครั้ง` + (state.settings.sheetUrl ? " · ลบใน Google Sheets ด้วย" : " · ยังไม่ได้ตั้งค่า Google Sheets จึงลบเฉพาะในเครื่อง") + "\nใส่รหัสผู้วิจัยเพื่อยืนยันการลบ";
+// cm given: delete only that size's colours (screening is kept). No cm: delete everything of this person.
+function deletePerson(pid, cm) {
+  const hit = r => r.pid === pid && (cm === undefined || r.swatchCm === cm);
+  const nR = state.records.filter(hit).length, nS = cm === undefined ? state.screens.filter(x => x.pid === pid).length : 0;
+  const what = cm === undefined ? `ข้อมูลทั้งหมดของ ${pid}` : `ชุดขนาด ${cm} ซม. ของ ${pid}`;
+  const sub = `สีที่ยืนยัน ${nR} แถว` + (cm === undefined ? ` · ผลคัดกรอง ${nS} ครั้ง` : " · ผลคัดกรองยังอยู่") +
+    (state.settings.sheetUrl ? " · ลบใน Google Sheets ด้วย" : " · ยังไม่ได้ตั้งค่า Google Sheets จึงลบเฉพาะในเครื่อง") + "\nใส่รหัสผู้วิจัยเพื่อยืนยันการลบ";
   askCode(() => {
-    state.records = state.records.filter(r => r.pid !== pid); state.screens = state.screens.filter(x => x.pid !== pid);
-    if (state.settings.sheetUrl && !state.removals.includes(pid)) state.removals.push(pid);
-    persist(); setTab(tab);
-    if ($("delMsg")) $("delMsg").textContent = `ลบข้อมูลของ ${pid} แล้ว` + (state.settings.sheetUrl ? " · กำลังลบใน Google Sheets" : "");
+    state.records = state.records.filter(r => !hit(r));
+    if (cm === undefined) state.screens = state.screens.filter(x => x.pid !== pid);
+    const token = cm === undefined ? pid : `${pid}@${cm}`;
+    if (state.settings.sheetUrl && !state.removals.includes(token)) state.removals.push(token);
+    $("pid").value = nextId(group);
+    persist(); if (!$("admin").hidden) setTab(tab); else refreshConsole();
+    if ($("delMsg")) $("delMsg").textContent = `ลบ${what} แล้ว` + (state.settings.sheetUrl ? " · กำลังลบใน Google Sheets" : "");
     trySync();
-  }, `ลบข้อมูลของ ${pid}?`, sub);
+  }, `ลบ${what}?`, sub);
 }
 function renderDelTable() {
   const tb = $("delRows"); tb.textContent = ""; const ps = participants().sort((a, b) => (a.pid < b.pid ? -1 : 1));
@@ -1532,12 +1600,14 @@ function renderDelTable() {
   for (const p of ps) {
     const tr = document.createElement("tr");
     const td = (txt, cls) => { const c = document.createElement("td"); c.textContent = txt; if (cls) c.className = cls; tr.append(c); return c; };
-    td(p.pid, "num"); td(p.recs.length ? `${p.recs.length} / 3` : "—", "num");
+    td(p.pid, "num"); for (const cm of SIZES) { const n = sizeRecs(p, cm).length; td(n ? `${n} / 3` : "—", "num"); }
     td(SCR_LABEL[screenStatus(p)] + (p.screens.length > 1 ? ` · ${p.screens.length} ครั้ง` : ""));
     const pend = [...p.recs, ...p.screens].filter(x => !x.synced).length;
     td(!state.settings.sheetUrl ? "ยังไม่ได้ตั้งค่า" : pend ? `รอส่ง ${pend}` : "ส่งแล้ว");
-    const c = td(""); const b = document.createElement("button"); b.type = "button"; b.className = "btn small danger"; b.textContent = "ลบ " + p.pid;
-    b.addEventListener("click", () => deletePerson(p.pid)); c.append(b); tb.append(tr);
+    const c = td(""); c.className = "acts";
+    const mk = (label, cm) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn small danger"; b.textContent = label; b.addEventListener("click", () => deletePerson(p.pid, cm)); c.append(b); };
+    for (const cm of SIZES) if (sizeRecs(p, cm).length) mk(`ลบ ${cm} ซม.`, cm);
+    mk(`ลบทั้งหมด ${p.pid}`); tb.append(tr);
   }
 }
 function renderScrTable() {
@@ -1556,8 +1626,7 @@ function renderScrTable() {
 function renderSettings() {
   const s = state.settings;
   $("sGray").value = s.graySec; $("sSkip").checked = s.skipScreen; $("sPxcm").value = s.pxPerCm;
-  $("sSize").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === s.swatchCm)));
-  applySwatchSize(); $("calBar").style.width = (5 * s.pxPerCm) + "px";
+  $("calBar").style.width = (5 * s.pxPerCm) + "px";
   const g = $("startGrid"); g.textContent = "";
   s.starts.forEach((p, i) => {
     for (const [k, max] of [["h", 359], ["s", 100], ["l", 100]]) {
@@ -1642,11 +1711,19 @@ $("hideOrder").addEventListener("click", () => { orderUnlocked = false; renderOr
 $("pickOrder").addEventListener("click", () => { assignOrder(); renderOrders(); });
 $("start").addEventListener("click", () => {
   const id = $("pid").value.trim().toUpperCase();
+  const p = participants().find(x => x.pid === id); const ps = personState(p);
+  const order = (p && p.order) || pendingOrder;
   orderUnlocked = false; renderOrders();
-  session = { pid: id, group, lang: plang, order: pendingOrder, seq: ORDERS[pendingOrder], round: 0, t0: 0,
-    startOrder: startPlan(Math.random), attempt: 0, screening: "" };
+  session = { pid: id, group, lang: plang, order, seq: ORDERS[order], round: 0, t0: 0,
+    startOrder: startPlan(Math.random), attempt: 0, screening: "", cm: ps.cm, block: ps.block };
   enterStage();
-  if (state.settings.skipScreen) { session.screening = "skipped"; rest(startRound); } else showIntro();
+  if (state.settings.skipScreen) { session.screening = "skipped"; rest(startRound); }
+  else if (!ps.needScreen) { session.screening = screenStatus(p) === "skipped" ? "skipped" : "pass"; show("passed"); }
+  else showIntro();
+});
+$("redoBlock").addEventListener("click", () => {
+  const id = $("pid").value.trim().toUpperCase(); const ps = personState(participants().find(x => x.pid === id));
+  if (ps.kind === "partial") deletePerson(id, ps.cm);
 });
 $("plTH").addEventListener("click", () => { session.lang = "th"; applyLang(); });
 $("plEN").addEventListener("click", () => { session.lang = "en"; applyLang(); });
@@ -1678,6 +1755,8 @@ $("openAdmin").addEventListener("click", () => askCode(openAdmin, "ใส่ร�
 $("closeAdmin").addEventListener("click", closeAdmin);
 document.querySelectorAll(".anav button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
 segPick("fGroup", v => { fGroup = v; drawViz(); });
+segPick("fSize", v => { fSize = +v; drawViz(); });
+segPick("tSize", v => { tSize = v; renderRecTable(); });
 segPick("fForm", v => { fForm = v; drawViz(); });
 segPick("fPlane", v => { fPlane = v; draw2d(); });
 $("fEll").addEventListener("change", draw2d);
@@ -1702,15 +1781,15 @@ $("testUrl").addEventListener("click", async () => {
   $("sheetMsg").textContent = "กำลังทดสอบ…";
   try {
     const j = await (await fetch(v)).json(); const ok = j && j.ok && j.app === "matcha-mixer";
-    if (ok && j.url) { state.settings.sheetLink = j.url; persist(); renderSync(); }
+    if (ok) { state.sync.v = j.v || ""; if (j.url) state.settings.sheetLink = j.url; persist(); renderSync(); }
     $("sheetMsg").textContent = !ok ? "ลิงก์ตอบกลับ แต่ไม่ใช่สคริปต์ของแอปนี้" :
-      `เชื่อมต่อได้ · ชีต "${j.sheet || ""}"` + (j.v ? "" : " · Code.gs ยังเป็นรุ่นเก่า ให้อัปเดตเป็น v2.3 เพื่อให้ลบรายบุคคลในชีตได้");
+      `เชื่อมต่อได้ · ชีต "${j.sheet || ""}"` + (j.v === "2.5" ? "" : " · Code.gs ยังเป็นรุ่นเก่า ให้อัปเดตเป็น v2.5 เพื่อแยกชีตตามขนาดและลบข้อมูลในชีตได้");
   }
   catch (e) { $("sheetMsg").textContent = "เชื่อมต่อไม่ได้ ตรวจลิงก์ อินเทอร์เน็ต และการตั้งค่า Deploy (Who has access: Anyone)"; }
 });
 $("exportAll").addEventListener("click", () => saveBackup($("exportMsg")));
 for (const id of ["sGray", "sSkip", "sPxcm"]) $(id).addEventListener("change", readSettings);
-segPick("sSize", v => { state.settings.swatchCm = +v; persist(); renderSettings(); });
+
 $("clearTxt").addEventListener("input", () => { $("clearBtn").disabled = $("clearTxt").value.trim() !== "ลบทั้งหมด"; });
 $("clearBtn").addEventListener("click", () => askCode(() => { state.records = []; state.screens = []; persist(); $("clearTxt").value = ""; $("clearBtn").disabled = true; setTab("settings"); },
   "ลบข้อมูลทั้งหมดในเครื่อง?", `สีที่ยืนยัน ${state.records.length} แถว · ผลคัดกรอง ${state.screens.length} ครั้ง · ข้อมูลใน Google Sheets ไม่ถูกลบ\nใส่รหัสผู้วิจัยเพื่อยืนยันการลบ`));
@@ -1730,7 +1809,7 @@ const Tutor = (() => {
   const LINES = {
     th: [
       { c: "all", t: "สวัสดี ฉันคือ tutor จะช่วยอธิบายขั้นตอนการทดสอบให้ฟังสั้น ๆ นะ\nแตะที่กล่องข้อความเพื่ออ่านต่อได้เลย" },
-      { t: "การทดสอบมี 3 ขั้น\n*ตรวจการมองเห็นสี* → *พักสายตาที่จอสีเทา* → *ผสมสีจากความจำ 3 รอบ*" },
+      { t: "การทดสอบมี 3 ขั้น\n*ตรวจการมองเห็นสี* → *พักสายตาที่จอสีเทา* → *ผสมสีจากความจำ 2 ชุด ชุดละ 3 รอบ*" },
       { t: "ขั้นแรก จะมีวงกลมที่ทำจากจุดสีขึ้นมาทีละแผ่น\nแต่ละแผ่นมีตัวเลขซ่อนอยู่" },
       { t: "แตะตัวเลขที่เห็นจากแป้นด้านล่าง แล้วกด *ถัดไป*\nถ้ากดผิด แตะปุ่ม ⌫ เพื่อลบแล้วแตะใหม่ได้" },
       { t: "ถ้ามองไม่เห็นอะไรเลย ให้กด *มองไม่เห็น*\nตอบตามที่เห็นจริงนะ ไม่ต้องเดา" },
@@ -1739,12 +1818,12 @@ const Tutor = (() => {
       { t: "ใช้แถบเลื่อน 3 แถบ คือ *เฉดสี* *ความสดของสี* และ *ความสว่าง*\nปรับจนกล่องสีตรงกับภาพในความจำ ปุ่ม − กับ + ใช้ปรับทีละนิด" },
       { t: "ไม่มีคำตอบถูกหรือผิดนะ\nไม่ต้องเลือกสีที่สวยที่สุด ให้เลือกสีที่ตรงกับความจำของคุณมากที่สุด" },
       { t: "ได้สีแล้วกด *ตกลง* แล้วกด *ยืนยัน*\nถ้ายังไม่ใช่ กด *แก้ไขต่อ* เพื่อปรับใหม่ได้" },
-      { t: "ทำแบบนี้ 3 รอบ และมีจอสีเทาคั่นทุกรอบ\nไม่ต้องรีบ ใช้เวลาได้ตามสบาย" },
+      { t: "ผสมสีชุดละ 3 รอบ ทั้งหมด 2 ชุด และมีจอสีเทาคั่นทุกรอบ\nไม่ต้องรีบ ใช้เวลาได้ตามสบาย" },
       { t: "ถ้ามีข้อสงสัย ถามผู้วิจัยได้ตลอดเลยนะ\nพร้อมแล้วก็เริ่มกันเลย!" }
     ],
     en: [
       { c: "all", t: "Hello, I'm tutor. Let me walk you through the test.\nTap the text box to continue." },
-      { t: "The test has 3 steps:\n*a color vision check* → *a short rest on a gray screen* → *mixing 3 colors from memory*" },
+      { t: "The test has 3 steps:\n*a color vision check* → *a short rest on a gray screen* → *mixing colors from memory, 2 parts of 3 colors*" },
       { t: "First, circles made of colored dots will appear one at a time.\nEach one hides a number." },
       { t: "Tap the number you see on the keypad below, then tap *Next*.\nIf you tap a wrong digit, tap ⌫ to delete it and try again." },
       { t: "If you can't see anything, tap *I can't see it*.\nAnswer what you actually see. Please don't guess." },
@@ -1753,7 +1832,7 @@ const Tutor = (() => {
       { t: "Use the 3 sliders: *Hue*, *Saturation* and *Lightness*.\nAdjust them until the color box matches your memory. The − and + buttons make small steps." },
       { t: "There are no right or wrong answers.\nDon't look for the prettiest color. Choose the one closest to your memory." },
       { t: "When the color is ready, tap *OK*, then *Confirm*.\nIf it isn't right yet, tap *Keep adjusting*." },
-      { t: "You will do this 3 times, with a gray screen between rounds.\nTake your time. There's no rush." },
+      { t: "You will mix 3 colors in each of 2 parts, with a gray screen between rounds.\nTake your time. There's no rush." },
       { t: "If you have any questions, you can ask the researcher at any time.\nWhen you're ready, let's begin!" }
     ]
   };
