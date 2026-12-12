@@ -239,88 +239,93 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
 <body>
 <div class="console" id="console">
   <header class="head">
-    <h1>แถบผสมสีมัทฉะ</h1>
-    <p id="appStatus">เวอร์ชัน 2.5</p>
+    <h1 data-c="title">แถบผสมสีมัทฉะ</h1>
+    <p id="appStatus">เวอร์ชัน 2.6</p>
   </header>
-  <div class="notice warn" id="storeWarn" hidden>เบราว์เซอร์นี้เก็บข้อมูลไว้ในเครื่องไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า</div>
+  <div class="notice warn" id="storeWarn" data-c="storeWarn" hidden>เบราว์เซอร์นี้เก็บข้อมูลไว้ในเครื่องไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า</div>
   <div class="notice warn" id="installNote" hidden></div>
 
   <div class="cols">
     <section aria-labelledby="h-next">
-      <h2 id="h-next">ผู้เข้าร่วมคนถัดไป</h2>
+      <h2 id="h-next" data-c="next">ผู้เข้าร่วมคนถัดไป</h2>
       <div class="block">
         <div class="field-row">
-          <span class="lab">กลุ่ม</span>
-          <div class="seg" role="group" aria-label="กลุ่มผู้เข้าร่วม">
-            <button type="button" id="gTH" aria-pressed="true">ไทย · TH</button>
-            <button type="button" id="gJP" aria-pressed="false">ญี่ปุ่น · JP</button>
+          <span class="lab" data-c="group">กลุ่ม</span>
+          <div class="seg" role="group" aria-label="group">
+            <button type="button" id="gTH" aria-pressed="true" data-c="gTH">ไทย · TH</button>
+            <button type="button" id="gJP" aria-pressed="false" data-c="gJP">ญี่ปุ่น · JP</button>
           </div>
         </div>
         <div class="field-row">
-          <label for="pid">รหัสผู้เข้าร่วม</label>
+          <label for="pid" data-c="pidLab">รหัสผู้เข้าร่วม</label>
           <div class="idbox">
             <input id="pid" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" inputmode="text">
-            <span class="hint" id="pidHint">รูปแบบ TH001–TH150 หรือ JP001–JP150</span>
+            <span class="hint" id="pidHint"></span>
           </div>
         </div>
         <div class="field-row">
-          <span class="lab">ภาษาที่ผู้เข้าร่วมเห็น</span>
-          <div class="seg" role="group" aria-label="ภาษาที่ผู้เข้าร่วมเห็น">
-            <button type="button" id="lTH" aria-pressed="true">ไทย</button>
-            <button type="button" id="lEN" aria-pressed="false">English</button>
+          <span class="lab" data-c="langLab">ภาษา</span>
+          <div class="seg" role="group" aria-label="language">
+            <button type="button" id="lTH" aria-pressed="true" lang="th">ไทย</button>
+            <button type="button" id="lEN" aria-pressed="false" lang="en">English</button>
           </div>
-          <span class="hint">ตั้งตามกลุ่มให้อัตโนมัติ (ไทย → ไทย, ญี่ปุ่น → English) ผู้เข้าร่วมเปลี่ยนเองได้ที่หน้าแรกก่อนเริ่ม</span>
         </div>
         <div class="field-row">
-          <span class="lab">ลำดับรอบ</span>
+          <span class="lab" data-c="orderLab">ลำดับรอบ</span>
           <div class="lockline">
-            <b id="orderMask">สุ่มไว้แล้ว · ซ่อนอยู่</b>
-            <button type="button" class="btn small" id="showOrder">ดูลำดับ (ใส่รหัส)</button>
+            <b id="orderMask"></b>
+            <button type="button" class="btn small" id="showOrder" data-c="showOrder">ดูลำดับ (ใส่รหัส)</button>
           </div>
           <div id="orderPanel" hidden>
-            <div class="orders" id="orders" role="radiogroup" aria-label="ลำดับรอบ"></div>
+            <div class="orders" id="orders" role="radiogroup" aria-label="order"></div>
             <div class="rowbtns" style="margin-top:8px">
-              <button type="button" class="btn small" id="pickOrder">สุ่มใหม่จากลำดับที่ใช้น้อยที่สุด</button>
-              <button type="button" class="btn small" id="hideOrder">ซ่อนลำดับ</button>
+              <button type="button" class="btn small" id="pickOrder" data-c="pickOrder">สุ่มใหม่จากลำดับที่ใช้น้อยที่สุด</button>
+              <button type="button" class="btn small" id="hideOrder" data-c="hideOrder">ซ่อนลำดับ</button>
             </div>
           </div>
         </div>
         <div class="rowbtns">
-          <button type="button" class="btn primary" id="start" disabled>เริ่มทดสอบ</button>
+          <button type="button" class="btn primary" id="start" disabled data-c="start">เริ่มทดสอบ</button>
           <span class="hint" id="startHint"></span>
         </div>
         <button type="button" class="btn small danger" id="redoBlock" hidden></button>
-        <p class="hint">ผู้เข้าร่วม 1 คนผสมสี 2 ชุด ชุดที่ 1 ชิ้นสี 1.8 ซม. ชุดที่ 2 ชิ้นสี 9 ซม. ชุดละ 3 รอบ รหัสจะไม่เปลี่ยนจนกว่าจะครบทั้ง 2 ชุด ตรวจการมองเห็นสีครั้งเดียวก่อนชุดที่ 1</p>
+        <p class="hint" data-c="flowHint"></p>
       </div>
     </section>
 
     <section aria-labelledby="h-data">
-      <h2 id="h-data">สถานะการเก็บข้อมูล</h2>
+      <h2 id="h-data" data-c="dataH">สถานะการเก็บข้อมูล</h2>
       <div class="block">
-        <div class="stats">
-          <div class="stat"><b id="nPeople">0</b><span>ครบทั้ง 2 ขนาด</span></div>
-          <div class="stat"><b id="nTH">0</b><span>กลุ่มไทย</span></div>
-          <div class="stat"><b id="nJP">0</b><span>กลุ่มญี่ปุ่น</span></div>
-          <div class="stat"><b id="nFail">0</b><span>ไม่ผ่านคัดกรอง</span></div>
+        <div class="lockline" id="statusLock">
+          <b data-c="statusHidden">ซ่อนอยู่</b>
+          <button type="button" class="btn small" id="showStatus" data-c="showStatus">ดูสถานะ (ใส่รหัส)</button>
         </div>
-        <div class="sync" aria-live="polite">
-          <span class="line" id="syncLine">Google Sheets: ยังไม่ได้ตั้งค่า</span>
-          <div class="rowbtns">
-            <button type="button" class="btn small" id="syncNow">ส่งตอนนี้</button>
-            <a class="btn small" id="sheetOpen2" target="_blank" rel="noopener" hidden>เปิด Google Sheet</a>
+        <div class="block" id="statusBody" hidden>
+          <div class="stats">
+            <div class="stat"><b id="nPeople">0</b><span data-c="stDone">ครบทั้ง 2 ขนาด</span></div>
+            <div class="stat"><b id="nTH">0</b><span data-c="stTH">กลุ่มไทย</span></div>
+            <div class="stat"><b id="nJP">0</b><span data-c="stJP">กลุ่มญี่ปุ่น</span></div>
+            <div class="stat"><b id="nFail">0</b><span data-c="stFail">ไม่ผ่านคัดกรอง</span></div>
           </div>
+          <div class="sync" aria-live="polite">
+            <span class="line" id="syncLine"></span>
+            <div class="rowbtns">
+              <button type="button" class="btn small" id="syncNow" data-c="syncNow">ส่งตอนนี้</button>
+              <a class="btn small" id="sheetOpen2" target="_blank" rel="noopener" hidden data-c="sheetOpen">เปิด Google Sheet</a>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th data-c="thPid">รหัส</th><th data-c="thScr">คัดกรองสายตา</th><th data-c="thB1">ชุด 1 · 1.8 ซม.</th><th data-c="thB2">ชุด 2 · 9 ซม.</th><th>Google Sheets</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="empty" id="emptyRows" data-c="empty">ยังไม่มีข้อมูล</div>
+          </div>
+          <div class="rowbtns"><button type="button" class="btn small" id="hideStatus" data-c="hideStatus">ซ่อนสถานะ</button></div>
         </div>
         <div class="rowbtns">
-          <button type="button" class="btn" id="openAdmin">หน้าข้อมูลสีและตั้งค่า (ใส่รหัส)</button>
+          <button type="button" class="btn" id="openAdmin" data-c="openAdmin">หน้าข้อมูลสีและตั้งค่า (ใส่รหัส)</button>
         </div>
-        <div class="tablewrap">
-          <table>
-            <thead><tr><th>รหัส</th><th>คัดกรองสายตา</th><th>ชุด 1 · 1.8 ซม.</th><th>ชุด 2 · 9 ซม.</th><th>Google Sheets</th></tr></thead>
-            <tbody id="rows"></tbody>
-          </table>
-          <div class="empty" id="emptyRows">ยังไม่มีข้อมูล</div>
-        </div>
-        <p class="hint">หน้านี้ไม่แสดงสีและลำดับรอบ เพื่อไม่ให้ผู้เข้าร่วมคนถัดไปเห็น ดูข้อมูลทั้งหมดได้ในหน้าข้อมูลสี</p>
       </div>
     </section>
   </div>
@@ -438,6 +443,8 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
     <div>
       <span class="lab">จุดเริ่มต้นของแถบเลื่อน 3 จุด (สุ่มคนละจุดในแต่ละรอบ)</span>
       <div class="grid3" id="startGrid"></div>
+      <p class="hint">ค่าเริ่มต้น: H 0 (แดง) · H 220 (น้ำเงิน) · H 300 (ม่วงชมพู) ที่ S 40 L 45 ห่างจากช่วงสีเหลือง–เขียว</p>
+      <p class="hint bad" id="startWarn" hidden></p>
     </div>
     <div>
       <span class="lab">ขนาดชิ้นสีตอนผสมสี (สี่เหลี่ยมจัตุรัส)</span>
@@ -581,7 +588,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
   </div>
 </div>
 
-<div class="overlay" id="abortBox" hidden role="dialog" aria-modal="true" aria-labelledby="aQ" lang="th">
+<div class="overlay" id="abortBox" hidden role="dialog" aria-modal="true" aria-labelledby="aQ">
   <div class="box">
     <p id="aQ">หยุดการทดสอบผู้เข้าร่วมคนนี้?</p>
     <p class="sub" id="aSub"></p>
@@ -623,7 +630,7 @@ body.tut-on .plang,body.tut-on .exit,body.tut-on .roundno{visibility:hidden}
 
 <script>
 // CORE-START — pure functions (tested outside the page)
-const APP_VERSION = "2.5";
+const APP_VERSION = "2.6";
 const ADMIN_CODE = "160830";
 const FORMS = {
   powder: { th: "ผงมัทฉะ", en: "Matcha powder", short: "ผง" },
@@ -637,7 +644,10 @@ const ORDERS = {
   5: ["milk", "powder", "water"], 6: ["milk", "water", "powder"]
 };
 // Default slider start points: three hues around the green region at the same S and L.
-const DEFAULT_STARTS = [{ h: 60, s: 40, l: 45 }, { h: 100, s: 40, l: 45 }, { h: 140, s: 40, l: 45 }];
+// Slider start points are kept away from yellow–green so the first colour a participant sees never looks like matcha.
+const DEFAULT_STARTS = [{ h: 0, s: 40, l: 45 }, { h: 220, s: 40, l: 45 }, { h: 300, s: 40, l: 45 }];
+const OLD_STARTS = [{ h: 60, s: 40, l: 45 }, { h: 100, s: 40, l: 45 }, { h: 140, s: 40, l: 45 }];
+const GREENISH = h => h >= 45 && h <= 190;
 
 // Small seeded RNG (mulberry32) so each plate set can be regenerated from its seed.
 function rng(seed) {
@@ -952,7 +962,10 @@ const UI = {
   th: { H: "เฉดสี", S: "ความสดของสี", L: "ความสว่าง", ok: "ตกลง", inst1: "ปรับแถบเลื่อนให้ได้สีตามที่คุณนึกถึง",
         inst2: "ไม่ต้องคิดว่าสีไหนสวยหรือดีที่สุด\nเลือกสีที่ตรงกับภาพในความจำของคุณมากที่สุด",
         q: "ใช้สีนี้ใช่ไหม", back: "แก้ไขต่อ", yes: "ยืนยัน", rest: "พักสายตาสักครู่", round: i => `รอบที่ ${i} / 3`, part: b => `ชุดที่ ${b} / 2`,
-        thanks: "ขอบคุณที่เข้าร่วมการวิจัย", thanks1: "จบชุดที่ 1 แล้ว\nกรุณารอผู้วิจัยสักครู่",
+        thanks: "ขอบคุณที่เข้าร่วมการวิจัย",
+        aQ: "หยุดการทดสอบผู้เข้าร่วมคนนี้?", aNo: "ทำต่อ", aYes: "หยุดและกลับหน้าผู้วิจัย", back: "กลับหน้าผู้วิจัย", exitL: "ผู้วิจัย: หยุดการทดสอบ",
+        aSub: (id, n) => n ? `${id} ยืนยันสีไปแล้ว ${n} สี ข้อมูลนี้ยังอยู่ ลบได้จากหน้าข้อมูลสี` : `${id} ยังไม่ได้ยืนยันสี`,
+        staff: "สำหรับผู้วิจัย", staff1: (cm, id) => `สำหรับผู้วิจัย: กลับหน้าผู้วิจัยแล้วกดเริ่มทดสอบ เพื่อทำชุดที่ 2 (ชิ้นสี ${cm} ซม.) ด้วยรหัส ${id} เดิม`, thanks1: "จบชุดที่ 1 แล้ว\nกรุณารอผู้วิจัยสักครู่",
         passTitle2: "พร้อมเริ่มชุดที่ 2", passBody2: s => `ชุดนี้ทำเหมือนชุดแรก\nพักสายตาที่จอสีเทา ${s} วินาที แล้วผสมสีตามภาพในความจำ 3 รอบ`,
         introTitle: "ตรวจการมองเห็นสี",
         introBody: "จะมีวงกลมที่ทำจากจุดสีขึ้นมาทีละแผ่น แต่ละแผ่นมีตัวเลขซ่อนอยู่\nให้แตะตัวเลขที่เห็นในวงกลม\nถ้ามองไม่เห็น ให้กด “มองไม่เห็น” ตอบตามที่เห็นจริง ไม่ต้องเดา",
@@ -977,7 +990,10 @@ const UI = {
   en: { H: "Hue", S: "Saturation", L: "Lightness", ok: "OK", inst1: "Move the sliders until the color matches what you picture.",
         inst2: "Don't look for the prettiest or the “best” color.\nChoose the color closest to the image in your memory.",
         q: "Use this color?", back: "Keep adjusting", yes: "Confirm", rest: "Please rest your eyes", round: i => `Round ${i} of 3`, part: b => `Part ${b} of 2`,
-        thanks: "Thank you for taking part", thanks1: "Part 1 is complete.\nPlease wait for the researcher.",
+        thanks: "Thank you for taking part",
+        aQ: "Stop the test for this participant?", aNo: "Continue", aYes: "Stop and go back", back: "Back to researcher page", exitL: "Researcher: stop the test",
+        aSub: (id, n) => n ? `${id} has confirmed ${n} colors. They stay saved and can be deleted on the color data page.` : `${id} has not confirmed any color yet.`,
+        staff: "For the researcher", staff1: (cm, id) => `For the researcher: go back and tap Start test for part 2 (${cm} cm patch) with the same ID ${id}.`, thanks1: "Part 1 is complete.\nPlease wait for the researcher.",
         passTitle2: "Ready for part 2", passBody2: s => `This part works the same way as part 1.\nRest your eyes on a gray screen for ${s} seconds, then mix 3 colors from memory.`,
         introTitle: "Color vision check",
         introBody: "Circles made of colored dots will appear one at a time. Each one hides a number.\nTap the number you see in each circle.\nIf you can't see one, tap “I can't see it”. Answer what you actually see; please don't guess.",
@@ -1011,6 +1027,8 @@ function load() {
     if (raw) {
       const s = JSON.parse(raw);
       if (s && Array.isArray(s.records)) state = { settings: { ...state.settings, ...(s.settings || {}) }, records: s.records, screens: s.screens || [], removals: s.removals || [], sync: s.sync || { last: "", error: "" } };
+      // devices that still hold the old yellow–green start points get the new ones
+      if (JSON.stringify(state.settings.starts) === JSON.stringify(OLD_STARTS)) state.settings.starts = DEFAULT_STARTS.map(q => ({ ...q }));
     } else {
       // carry over data collected with version 1.1
       const old = localStorage.getItem("matcha-mixer-v1");
@@ -1026,6 +1044,80 @@ function load() {
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); storeOk = true; } catch (e) { storeOk = false; } $("storeWarn").hidden = storeOk; }
 
 let group = "TH", plang = "th", pendingOrder = null, orderUnlocked = false, session = null, restTimer = null, wakeLock = null;
+
+/* ---- researcher console text (follows the language chosen for the participant; the admin page stays Thai) ---- */
+const SHORT_EN = { powder: "powder", water: "water", milk: "milk" };
+const CON = {
+  th: {
+    title: "แถบผสมสีมัทฉะ", storeWarn: "เบราว์เซอร์นี้เก็บข้อมูลไว้ในเครื่องไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า",
+    next: "ผู้เข้าร่วมคนถัดไป", group: "กลุ่ม", gTH: "ไทย · TH", gJP: "ญี่ปุ่น · JP", pidLab: "รหัสผู้เข้าร่วม", langLab: "ภาษา",
+    orderLab: "ลำดับรอบ", showOrder: "ดูลำดับ (ใส่รหัส)", pickOrder: "สุ่มใหม่จากลำดับที่ใช้น้อยที่สุด", hideOrder: "ซ่อนลำดับ", start: "เริ่มทดสอบ",
+    flowHint: "ผู้เข้าร่วม 1 คนผสมสี 2 ชุด ชุดที่ 1 ชิ้นสี 1.8 ซม. ชุดที่ 2 ชิ้นสี 9 ซม. ชุดละ 3 รอบ รหัสจะไม่เปลี่ยนจนกว่าจะครบทั้ง 2 ชุด ตรวจการมองเห็นสีครั้งเดียวก่อนชุดที่ 1",
+    dataH: "สถานะการเก็บข้อมูล", statusHidden: "ซ่อนอยู่ เพื่อไม่ให้ผู้เข้าร่วมเห็น", showStatus: "ดูสถานะ (ใส่รหัส)", hideStatus: "ซ่อนสถานะ",
+    stDone: "ครบทั้ง 2 ขนาด", stTH: "กลุ่มไทย", stJP: "กลุ่มญี่ปุ่น", stFail: "ไม่ผ่านคัดกรอง", syncNow: "ส่งตอนนี้", sheetOpen: "เปิด Google Sheet",
+    openAdmin: "หน้าข้อมูลสีและตั้งค่า (ใส่รหัส)", thPid: "รหัส", thScr: "คัดกรองสายตา", thB1: "ชุด 1 · 1.8 ซม.", thB2: "ชุด 2 · 9 ซม.", empty: "ยังไม่มีข้อมูล",
+    seq: o => ORDERS[o].map(f => FORMS[f].short).join(" → "),
+    orderHidden: "สุ่มไว้แล้ว · ซ่อนอยู่", orderShown: o => `ลำดับ ${o}: ${CON.th.seq(o)}`,
+    lockedHidden: "ใช้ลำดับเดิมของรหัสนี้ · ซ่อนอยู่", lockedShown: o => `ใช้ลำดับเดิมของรหัสนี้ · ลำดับ ${o}: ${CON.th.seq(o)}`,
+    ordN: n => `ลำดับ ${n}`, used: c => `ใช้แล้ว ${c} / 25`,
+    badFmt: g => `ต้องขึ้นต้นด้วย ${g} ตามด้วยเลข 3 หลัก เช่น ${g}001`,
+    removing: "รหัสนี้รอลบใน Google Sheets ต่ออินเทอร์เน็ตแล้วกดส่งตอนนี้ หรือใช้รหัสอื่น",
+    fail: "รหัสนี้ไม่ผ่านการตรวจการมองเห็นสี ใช้รหัสใหม่", done: "รหัสนี้เก็บครบทั้ง 2 ขนาดแล้ว ใช้รหัสใหม่",
+    legacy: "รหัสนี้มีข้อมูลจากเวอร์ชันก่อนแยกขนาดชิ้นสี ใช้รหัสใหม่",
+    partial: (b, cm, n) => `ชุดที่ ${b} (${cm} ซม.) ของรหัสนี้ไม่ครบ (${n}/3) ต้องลบข้อมูลชุดนี้ก่อนจึงจะเริ่มชุดนี้ใหม่ได้`,
+    cont: (b, cm) => `ใช้รหัสเดิมต่อ · ชุดที่ ${b} (${cm} ซม.)`, fresh: cm => `ผู้เข้าร่วมใหม่ · เริ่มชุดที่ 1 (${cm} ซม.)`,
+    redo: (b, id) => `ลบข้อมูลชุดที่ ${b} ของ ${id} แล้วเริ่มชุดนี้ใหม่ (ใส่รหัส)`,
+    startHint: (id, b, cm, l) => `${id} · ชุดที่ ${b} / 2 · ชิ้นสี ${cm} ซม. · ภาษา${l === "th" ? "ไทย" : " English"}`,
+    skip: " · ข้ามการตรวจสายตา (โหมดซ้อม)", screened: " · ตรวจสายตาผ่านแล้ว ไม่ต้องตรวจซ้ำ",
+    scr: { pass: "ผ่าน", fail: "ไม่ผ่าน", invalid: "ใช้ไม่ได้ (ต้องทดสอบใหม่)", skipped: "ข้าม (ซ้อม)", old: "ไม่มีข้อมูลคัดกรอง (v1.1)", none: "—" },
+    times: n => ` · ${n} ครั้ง`, tagNone: "ยังไม่ได้ตั้งค่า", tagPend: n => `รอส่ง ${n}`, tagOk: "ส่งแล้ว",
+    syncOff: n => `Google Sheets: ยังไม่ได้ตั้งค่า · ข้อมูลเก็บในเครื่องอย่างเดียว (${n} แถว)`,
+    syncOn: (a, b) => `Google Sheets: ส่งแล้ว ${a} แถว · รอส่ง ${b}`, syncRm: n => ` · รอลบในชีต ${n} คน`, syncing: " · กำลังส่ง…", syncLast: t => ` · ส่งล่าสุด ${t}`,
+    ver: (v, w) => `เวอร์ชัน ${v} · ${w}`, wFile: "เปิดจากไฟล์ในเครื่อง (ไม่มีโหมดออฟไลน์)", wReady: "พร้อมใช้งานแบบออฟไลน์", wPrep: "กำลังเตรียมโหมดออฟไลน์ ต่ออินเทอร์เน็ตไว้ก่อน",
+    install: "ตอนนี้เปิดอยู่ใน Safari ข้อมูลใน Safari กับในแอปบนหน้าจอโฮมเก็บแยกกัน ให้กดปุ่มแชร์ › เพิ่มไปยังหน้าจอโฮม แล้วเก็บข้อมูลจากไอคอนบนหน้าจอโฮมเท่านั้น",
+    code: { q: "ใส่รหัสผู้วิจัย", cancel: "ยกเลิก", ok: "ตกลง", wrong: "รหัสไม่ถูกต้อง" },
+    qOrder: "ใส่รหัสเพื่อดูลำดับรอบ", qAdmin: "ใส่รหัสเพื่อเปิดหน้าข้อมูลสี", qStatus: "ใส่รหัสเพื่อดูสถานะการเก็บข้อมูล"
+  },
+  en: {
+    title: "Matcha Color Mixer", storeWarn: "This browser cannot keep data on the device. Data will be lost when the page closes.",
+    next: "Next participant", group: "Group", gTH: "Thai · TH", gJP: "Japanese · JP", pidLab: "Participant ID", langLab: "Language",
+    orderLab: "Round order", showOrder: "Show order (code)", pickOrder: "Re-draw from the least-used order", hideOrder: "Hide order", start: "Start test",
+    flowHint: "Each participant mixes colors in 2 parts: part 1 with a 1.8 cm color patch, part 2 with a 9 cm patch, 3 rounds each. The ID stays the same until both parts are done. The color vision check is done once, before part 1.",
+    dataH: "Data collection status", statusHidden: "Hidden from participants", showStatus: "Show status (code)", hideStatus: "Hide status",
+    stDone: "Both sizes done", stTH: "Thai group", stJP: "Japanese group", stFail: "Did not pass screening", syncNow: "Send now", sheetOpen: "Open Google Sheet",
+    openAdmin: "Color data & settings (code)", thPid: "ID", thScr: "Color vision", thB1: "Part 1 · 1.8 cm", thB2: "Part 2 · 9 cm", empty: "No data yet",
+    seq: o => ORDERS[o].map(f => SHORT_EN[f]).join(" → "),
+    orderHidden: "Assigned · hidden", orderShown: o => `Order ${o}: ${CON.en.seq(o)}`,
+    lockedHidden: "Same order as this ID's part 1 · hidden", lockedShown: o => `Same order as this ID's part 1 · order ${o}: ${CON.en.seq(o)}`,
+    ordN: n => `Order ${n}`, used: c => `used ${c} / 25`,
+    badFmt: g => `Must start with ${g} followed by 3 digits, e.g. ${g}001`,
+    removing: "This ID is waiting to be deleted in Google Sheets. Connect to the internet and tap Send now, or use another ID.",
+    fail: "This ID did not pass the color vision check. Use a new ID.", done: "This ID has both sizes already. Use a new ID.",
+    legacy: "This ID has data from a version before the two sizes. Use a new ID.",
+    partial: (b, cm, n) => `Part ${b} (${cm} cm) of this ID is incomplete (${n}/3). Delete that part before starting it again.`,
+    cont: (b, cm) => `Same ID · part ${b} (${cm} cm)`, fresh: cm => `New participant · part 1 (${cm} cm)`,
+    redo: (b, id) => `Delete part ${b} of ${id} and start it again (code)`,
+    startHint: (id, b, cm, l) => `${id} · part ${b} of 2 · ${cm} cm patch · ${l === "th" ? "Thai" : "English"}`,
+    skip: " · color vision check skipped (practice mode)", screened: " · color vision already checked",
+    scr: { pass: "Passed", fail: "Did not pass", invalid: "Not usable (test again)", skipped: "Skipped (practice)", old: "No screening data (v1.1)", none: "—" },
+    times: n => ` · ${n} times`, tagNone: "Not set up", tagPend: n => `${n} waiting`, tagOk: "Sent",
+    syncOff: n => `Google Sheets: not set up · data kept on this device only (${n} rows)`,
+    syncOn: (a, b) => `Google Sheets: ${a} rows sent · ${b} waiting`, syncRm: n => ` · ${n} waiting to be deleted`, syncing: " · sending…", syncLast: t => ` · last sent ${t}`,
+    ver: (v, w) => `Version ${v} · ${w}`, wFile: "opened from a local file (no offline mode)", wReady: "ready to work offline", wPrep: "preparing offline mode, stay online",
+    install: "This page is open in Safari. Safari and the Home Screen app keep separate data. Tap Share › Add to Home Screen, and collect data only from the Home Screen icon.",
+    code: { q: "Enter the researcher code", cancel: "Cancel", ok: "OK", wrong: "Wrong code" },
+    qOrder: "Enter the code to see the round order", qAdmin: "Enter the code to open color data (Thai only)", qStatus: "Enter the code to see the status"
+  }
+};
+const ct = () => CON[plang] || CON.th;
+let statusUnlocked = false;
+function applyConsoleLang() {
+  const c = ct();
+  document.documentElement.lang = plang; $("console").lang = plang;
+  document.querySelectorAll("#console [data-c]").forEach(e => { e.textContent = c[e.dataset.c]; });
+  renderStatus();
+}
+function renderStatusLock() { $("statusBody").hidden = !statusUnlocked; $("statusLock").hidden = statusUnlocked; }
 
 /* ---- participants ---- */
 function participants() {
@@ -1078,23 +1170,23 @@ function renderOrders() { renderOrders0(); validate(); }
 function renderOrders0() {
   $("orderPanel").hidden = !orderUnlocked;
   $("showOrder").hidden = orderUnlocked;
-  $("orderMask").textContent = orderUnlocked ? `ลำดับ ${pendingOrder}: ${ORDERS[pendingOrder].map(f => FORMS[f].short).join(" → ")}` : "สุ่มไว้แล้ว · ซ่อนอยู่";
+  $("orderMask").textContent = orderUnlocked ? ct().orderShown(pendingOrder) : ct().orderHidden;
   const box = $("orders"); box.textContent = "";
   if (!orderUnlocked) return;
   const c = orderCounts(group);
   for (let n = 1; n <= 6; n++) {
     const b = document.createElement("button"); b.type = "button"; b.className = "ord"; b.setAttribute("role", "radio");
     b.setAttribute("aria-checked", String(pendingOrder === n));
-    const t = document.createElement("b"); t.textContent = "ลำดับ " + n;
-    const s = document.createElement("span"); s.textContent = ORDERS[n].map(f => FORMS[f].short).join(" → ");
-    const u = document.createElement("span"); u.className = "use num"; u.textContent = `ใช้แล้ว ${c[n]} / 25`;
+    const t = document.createElement("b"); t.textContent = ct().ordN(n);
+    const s = document.createElement("span"); s.textContent = ct().seq(n);
+    const u = document.createElement("span"); u.className = "use num"; u.textContent = ct().used(c[n]);
     const bar = document.createElement("span"); bar.className = "bar"; const i = document.createElement("i"); i.style.width = Math.min(100, c[n] / 25 * 100) + "%"; bar.append(i);
     b.append(t, s, u, bar);
     b.addEventListener("click", () => { pendingOrder = n; renderOrders(); });
     box.append(b);
   }
 }
-function setLang(l) { plang = l; $("lTH").setAttribute("aria-pressed", String(l === "th")); $("lEN").setAttribute("aria-pressed", String(l === "en")); validate(); }
+function setLang(l) { plang = l; $("lTH").setAttribute("aria-pressed", String(l === "th")); $("lEN").setAttribute("aria-pressed", String(l === "en")); applyConsoleLang(); renderOrders0(); renderData(); validate(); }
 function setGroup(g) {
   group = g; $("gTH").setAttribute("aria-pressed", String(g === "TH")); $("gJP").setAttribute("aria-pressed", String(g === "JP"));
   $("pid").value = nextId(g); orderUnlocked = false; assignOrder(); setLang(g === "TH" ? "th" : "en"); renderOrders(); validate();
@@ -1106,27 +1198,26 @@ function validate() {
   const p = okFmt ? participants().find(x => x.pid === id) : null;
   const ps = okFmt ? personState(p) : null;
   lockedOrder = p && p.order ? p.order : null;
-  const hint = $("pidHint"); let bad = "", info = "";
-  if (!okFmt) bad = `ต้องขึ้นต้นด้วย ${group} ตามด้วยเลข 3 หลัก เช่น ${group}001`;
+  const hint = $("pidHint"); let bad = "", info = ""; const c = ct();
+  if (!okFmt) bad = c.badFmt(group);
   // Code.gs v2.5 always deletes before adding in one request, so a pending delete is safe to follow with new rows
-  else if (removing(id) && state.sync.v !== "2.5") bad = "รหัสนี้รอลบใน Google Sheets ต่ออินเทอร์เน็ตแล้วกดส่งตอนนี้ หรือใช้รหัสอื่น";
-  else if (ps.kind === "fail") bad = "รหัสนี้ไม่ผ่านการตรวจการมองเห็นสี ใช้รหัสใหม่";
-  else if (ps.kind === "done") bad = "รหัสนี้เก็บครบทั้ง 2 ขนาดแล้ว ใช้รหัสใหม่";
-  else if (ps.kind === "legacy") bad = "รหัสนี้มีข้อมูลจากเวอร์ชันก่อนแยกขนาดชิ้นสี ใช้รหัสใหม่";
-  else if (ps.kind === "partial") bad = `ชุดที่ ${ps.block} (${ps.cm} ซม.) ของรหัสนี้ไม่ครบ (${ps.n}/3) ต้องลบข้อมูลชุดนี้ก่อนจึงจะเริ่มชุดนี้ใหม่ได้`;
-  else if (ps.kind === "continue" && p) info = `ใช้รหัสเดิมต่อ · ชุดที่ ${ps.block} (${ps.cm} ซม.)`;
-  else info = `ผู้เข้าร่วมใหม่ · เริ่มชุดที่ 1 (${SIZES[0]} ซม.)`;
+  else if (removing(id) && state.sync.v !== "2.5") bad = c.removing;
+  else if (ps.kind === "fail") bad = c.fail;
+  else if (ps.kind === "done") bad = c.done;
+  else if (ps.kind === "legacy") bad = c.legacy;
+  else if (ps.kind === "partial") bad = c.partial(ps.block, ps.cm, ps.n);
+  else if (ps.kind === "continue" && p) info = c.cont(ps.block, ps.cm);
+  else info = c.fresh(SIZES[0]);
   hint.textContent = bad || info; hint.className = bad ? "hint bad" : "hint";
   $("redoBlock").hidden = !(ps && ps.kind === "partial" && !removing(id));
-  if (ps && ps.kind === "partial") $("redoBlock").textContent = `ลบข้อมูลชุดที่ ${ps.block} ของ ${id} แล้วเริ่มชุดนี้ใหม่ (ใส่รหัส)`;
+  if (ps && ps.kind === "partial") $("redoBlock").textContent = c.redo(ps.block, id);
   $("orderPanel").hidden = !orderUnlocked || !!lockedOrder;
   $("orderMask").textContent = lockedOrder
-    ? (orderUnlocked ? `ใช้ลำดับเดิมของรหัสนี้ · ลำดับ ${lockedOrder}: ${ORDERS[lockedOrder].map(f => FORMS[f].short).join(" → ")}` : "ใช้ลำดับเดิมของรหัสนี้ · ซ่อนอยู่")
-    : (orderUnlocked && pendingOrder ? `ลำดับ ${pendingOrder}: ${ORDERS[pendingOrder].map(f => FORMS[f].short).join(" → ")}` : "สุ่มไว้แล้ว · ซ่อนอยู่");
+    ? (orderUnlocked ? c.lockedShown(lockedOrder) : c.lockedHidden)
+    : (orderUnlocked && pendingOrder ? c.orderShown(pendingOrder) : c.orderHidden);
   const ready = !bad && (lockedOrder || pendingOrder !== null);
   $("start").disabled = !ready;
-  $("startHint").textContent = ready ? `${id} · ชุดที่ ${ps.block} / 2 · ชิ้นสี ${ps.cm} ซม. · ภาษา${plang === "th" ? "ไทย" : " English"}` +
-    (state.settings.skipScreen ? " · ข้ามการตรวจสายตา (โหมดซ้อม)" : !ps.needScreen ? " · ตรวจสายตาผ่านแล้ว ไม่ต้องตรวจซ้ำ" : "") : "";
+  $("startHint").textContent = ready ? c.startHint(id, ps.block, ps.cm, plang) + (state.settings.skipScreen ? c.skip : !ps.needScreen ? c.screened : "") : "";
 }
 const SCR_LABEL = { pass: "ผ่าน", fail: "ไม่ผ่าน", invalid: "ใช้ไม่ได้ (ต้องทดสอบใหม่)", skipped: "ข้าม (ซ้อม)", old: "ไม่มีข้อมูลคัดกรอง (v1.1)", none: "—" };
 function renderData() {
@@ -1143,11 +1234,11 @@ function renderData() {
     const tr = document.createElement("tr");
     const td = (txt, cls) => { const c = document.createElement("td"); c.textContent = txt; if (cls) c.className = cls; tr.append(c); return c; };
     td(p.pid, "num");
-    const st = screenStatus(p); td(SCR_LABEL[st] + (p.screens.length > 1 ? ` · ${p.screens.length} ครั้ง` : ""));
+    const L = ct(); const st = screenStatus(p); td(L.scr[st] + (p.screens.length > 1 ? L.times(p.screens.length) : ""));
     for (const cm of SIZES) { const n = sizeRecs(p, cm).length; td(n ? `${n} / 3` : "—", "num"); }
     const items = [...p.recs, ...p.screens]; const pend = items.filter(x => !x.synced).length;
     const c = td(""); const tag = document.createElement("span");
-    tag.className = "tag " + (pend ? "todo" : "okk"); tag.textContent = !state.settings.sheetUrl ? "ยังไม่ได้ตั้งค่า" : pend ? `รอส่ง ${pend}` : "ส่งแล้ว";
+    tag.className = "tag " + (pend ? "todo" : "okk"); tag.textContent = !state.settings.sheetUrl ? L.tagNone : pend ? L.tagPend(pend) : L.tagOk;
     c.append(tag); tb.append(tr);
   }
   renderSync();
@@ -1156,13 +1247,16 @@ function refreshConsole() { renderOrders(); renderData(); validate(); }
 
 /* ---- code lock ---- */
 let codeCb = null;
-function askCode(cb, q, sub) {
-  codeCb = cb; $("codeQ").textContent = q || "ใส่รหัสผู้วิจัย"; $("codeSub").textContent = sub || ""; $("codeSub").hidden = !sub; $("codeIn").value = ""; $("codeMsg").textContent = "";
+let codeLang = "th";
+function askCode(cb, q, sub, lang) {
+  codeLang = lang || "th"; const k = CON[codeLang].code;
+  $("codeBox").lang = codeLang; $("codeCancel").textContent = k.cancel; $("codeOk").textContent = k.ok;
+  codeCb = cb; $("codeQ").textContent = q || k.q; $("codeSub").textContent = sub || ""; $("codeSub").hidden = !sub; $("codeIn").value = ""; $("codeMsg").textContent = "";
   $("codeBox").hidden = false; setTimeout(() => $("codeIn").focus(), 50);
 }
 function submitCode() {
   if ($("codeIn").value.trim() === ADMIN_CODE) { $("codeBox").hidden = true; const cb = codeCb; codeCb = null; if (cb) cb(); }
-  else { $("codeMsg").textContent = "รหัสไม่ถูกต้อง"; $("codeIn").value = ""; $("codeIn").focus(); }
+  else { $("codeMsg").textContent = CON[codeLang].code.wrong; $("codeIn").value = ""; $("codeIn").focus(); }
 }
 
 /* ---- participant flow ---- */
@@ -1181,6 +1275,8 @@ function applyLang() {
   $("ok").textContent = t.ok; $("inst1").textContent = t.inst1; $("inst2").textContent = t.inst2;
   $("cQ").textContent = t.q; $("cBack").textContent = t.back; $("cYes").textContent = t.yes;
   const b2 = session.block === 2;
+  $("abortBox").lang = session.lang; $("aQ").textContent = t.aQ; $("aNo").textContent = t.aNo; $("aYes").textContent = t.aYes;
+  $("backHome").textContent = t.back; $("exit").setAttribute("aria-label", t.exitL);
   $("restTxt").textContent = t.rest; $("thanksTxt").textContent = session.block === 1 ? t.thanks1 : t.thanks;
   $("introTitle").textContent = t.introTitle; $("introBody").textContent = t.introBody; $("introGo").textContent = t.start;
   $("passTitle").textContent = b2 ? t.passTitle2 : t.passTitle; $("passBody").textContent = (b2 ? t.passBody2 : t.passBody)(state.settings.graySec); $("passGo").textContent = t.passGo;
@@ -1198,18 +1294,22 @@ function applySwatchSize(cm) {
   $("task").classList.toggle("sz-l", cm >= 5);
 }
 function enterStage() {
+  statusUnlocked = false; renderStatusLock();
   document.body.classList.add("field"); $("console").hidden = true; $("stage").hidden = false;
   applyLang(); applySwatchSize(session.cm); requestWake();
   const el = document.documentElement;
   try { const fs = el.requestFullscreen || el.webkitRequestFullscreen; if (fs) { const p = fs.call(el); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
 }
 function leaveStage() {
+  const last = session ? { pid: session.pid, lang: session.lang } : null;
   clearInterval(restTimer); restTimer = null; session = null;
   for (const id of ["confirmBox", "abortBox", "resultBox"]) $(id).hidden = true;
   $("stage").hidden = true; $("console").hidden = false; document.body.classList.remove("field");
   releaseWake();
   try { const ex = document.exitFullscreen || document.webkitExitFullscreen; if ((document.fullscreenElement || document.webkitFullscreenElement) && ex) { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
-  setGroup(group); refreshConsole(); window.scrollTo(0, 0);
+  setGroup(group);
+  if (last && $("pid").value === last.pid) setLang(last.lang);   // same person continues: keep their language
+  refreshConsole(); window.scrollTo(0, 0);
 }
 function rest(next) {
   show("rest");
@@ -1369,9 +1469,7 @@ function confirmColor() {
   session.round++;
   if (session.round < 3) rest(startRound);
   else {
-    $("staffNote").textContent = session.block === 1
-      ? `สำหรับผู้วิจัย: กลับหน้าผู้วิจัยแล้วกดเริ่มทดสอบ เพื่อทำชุดที่ 2 (ชิ้นสี ${SIZES[1]} ซม.) ด้วยรหัส ${session.pid} เดิม`
-      : "สำหรับผู้วิจัย";
+    $("staffNote").textContent = session.block === 1 ? UI[session.lang].staff1(SIZES[1], session.pid) : UI[session.lang].staff;
     show("thanks"); releaseWake();
   }
 }
@@ -1387,12 +1485,10 @@ function pending() { return { colors: state.records.filter(r => !r.synced), scre
 function renderSync() {
   const url = state.settings.sheetUrl; const p = pending(); const nP = p.colors.length + p.screens.length;
   const nAll = state.records.length + state.screens.length;
-  let txt;
   const nRm = state.removals.length;
-  if (!url) txt = `Google Sheets: ยังไม่ได้ตั้งค่า · ข้อมูลเก็บในเครื่องอย่างเดียว (${nAll} แถว)`;
-  else txt = `Google Sheets: ส่งแล้ว ${nAll - nP} แถว · รอส่ง ${nP}` + (nRm ? ` · รอลบในชีต ${nRm} คน` : "") + (syncing ? " · กำลังส่ง…" : "") +
-    (state.sync.last ? ` · ส่งล่าสุด ${state.sync.last.slice(0, 16).replace("T", " ")}` : "") + (state.sync.error ? ` · ${state.sync.error}` : "");
-  $("syncLine").textContent = txt; $("syncLine2").textContent = txt;
+  const line = c => !url ? c.syncOff(nAll) : c.syncOn(nAll - nP, nP) + (nRm ? c.syncRm(nRm) : "") + (syncing ? c.syncing : "") +
+    (state.sync.last ? c.syncLast(state.sync.last.slice(0, 16).replace("T", " ")) : "") + (state.sync.error ? ` · ${state.sync.error}` : "");
+  $("syncLine").textContent = line(ct()); $("syncLine2").textContent = line(CON.th);
   $("syncNow").disabled = !url || !(nP || nRm) || syncing; $("syncNow2").disabled = !url || !(nP || nRm) || syncing;
   const link = url && state.settings.sheetLink;
   for (const id of ["sheetOpen", "sheetOpen2"]) { $(id).hidden = !link; if (link) $(id).href = link; }
@@ -1454,7 +1550,7 @@ function saveBackup(msgEl) {
 /* ---- admin ---- */
 let tab = "viz", fGroup = "all", fForm = "all", fSize = 1.8, tSize = "all", fPlane = "ab", view = { yaw: -0.6, pitch: -0.35 };
 function openAdmin() { $("console").hidden = true; $("admin").hidden = false; setTab(tab); window.scrollTo(0, 0); }
-function closeAdmin() { $("admin").hidden = true; $("console").hidden = false; refreshConsole(); }
+function closeAdmin() { $("admin").hidden = true; $("console").hidden = false; statusUnlocked = false; renderStatusLock(); refreshConsole(); }
 function setTab(t) {
   tab = t; document.querySelectorAll(".anav button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tab === t)));
   for (const id of ["viz", "table", "screen", "sheets", "settings", "plates"]) $("tab-" + id).hidden = id !== t;
@@ -1577,7 +1673,7 @@ function renderRecTable() {
   }
 }
 // cm given: delete only that size's colours (screening is kept). No cm: delete everything of this person.
-function deletePerson(pid, cm) {
+function deletePerson(pid, cm, lang) {
   const hit = r => r.pid === pid && (cm === undefined || r.swatchCm === cm);
   const nR = state.records.filter(hit).length, nS = cm === undefined ? state.screens.filter(x => x.pid === pid).length : 0;
   const what = cm === undefined ? `ข้อมูลทั้งหมดของ ${pid}` : `ชุดขนาด ${cm} ซม. ของ ${pid}`;
@@ -1592,7 +1688,8 @@ function deletePerson(pid, cm) {
     persist(); if (!$("admin").hidden) setTab(tab); else refreshConsole();
     if ($("delMsg")) $("delMsg").textContent = `ลบ${what} แล้ว` + (state.settings.sheetUrl ? " · กำลังลบใน Google Sheets" : "");
     trySync();
-  }, `ลบ${what}?`, sub);
+  }, lang === "en" ? (cm === undefined ? `Delete all data of ${pid}?` : `Delete the ${cm} cm part of ${pid}?`) : `ลบ${what}?`,
+     lang === "en" ? `${nR} color rows` + (cm === undefined ? ` · ${nS} screening results` : " · screening kept") + (state.settings.sheetUrl ? " · also deleted in Google Sheets" : "") + "\nEnter the researcher code to confirm" : sub, lang);
 }
 function renderDelTable() {
   const tb = $("delRows"); tb.textContent = ""; const ps = participants().sort((a, b) => (a.pid < b.pid ? -1 : 1));
@@ -1635,6 +1732,9 @@ function renderSettings() {
       inp.addEventListener("change", readSettings); lab.append(inp); g.append(lab);
     }
   });
+  const gs = s.starts.map((q, i) => GREENISH(q.h) ? i + 1 : 0).filter(Boolean);
+  $("startWarn").hidden = !gs.length;
+  $("startWarn").textContent = gs.length ? `จุดที่ ${gs.join(", ")} อยู่ในช่วงสีเหลือง–เขียว (H 45–190) ใกล้สีมัทฉะ อาจชี้นำผู้เข้าร่วม` : "";
   renderDelTable();
   const wr = $("wordRows"); wr.textContent = "";
   for (const f of ["powder", "water", "milk"]) {
@@ -1676,11 +1776,11 @@ let offlineReady = false;
 const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
 const appleTouch = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 function renderStatus() {
-  const where = location.protocol === "file:" ? "เปิดจากไฟล์ในเครื่อง (ไม่มีโหมดออฟไลน์)" : offlineReady ? "พร้อมใช้งานแบบออฟไลน์" : "กำลังเตรียมโหมดออฟไลน์ ต่ออินเทอร์เน็ตไว้ก่อน";
-  $("appStatus").textContent = `เวอร์ชัน ${APP_VERSION} · ${where}`;
+  const c = ct(); const where = location.protocol === "file:" ? c.wFile : offlineReady ? c.wReady : c.wPrep;
+  $("appStatus").textContent = c.ver(APP_VERSION, where);
   const note = $("installNote");
   note.hidden = standalone || !appleTouch || location.protocol === "file:";
-  note.textContent = "ตอนนี้เปิดอยู่ใน Safari ข้อมูลใน Safari กับในแอปบนหน้าจอโฮมเก็บแยกกัน ให้กดปุ่มแชร์ › เพิ่มไปยังหน้าจอโฮม แล้วเก็บข้อมูลจากไอคอนบนหน้าจอโฮมเท่านั้น";
+  note.textContent = c.install;
 }
 if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
   navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready).then(() => { offlineReady = true; renderStatus(); }).catch(() => renderStatus());
@@ -1706,7 +1806,9 @@ $("gJP").addEventListener("click", () => setGroup("JP"));
 $("lTH").addEventListener("click", () => setLang("th"));
 $("lEN").addEventListener("click", () => setLang("en"));
 $("pid").addEventListener("input", () => { $("pid").value = $("pid").value.toUpperCase(); validate(); });
-$("showOrder").addEventListener("click", () => askCode(() => { orderUnlocked = true; renderOrders(); }, "ใส่รหัสเพื่อดูลำดับรอบ"));
+$("showOrder").addEventListener("click", () => askCode(() => { orderUnlocked = true; renderOrders(); }, ct().qOrder, "", plang));
+$("showStatus").addEventListener("click", () => askCode(() => { statusUnlocked = true; renderStatusLock(); renderData(); }, ct().qStatus, "", plang));
+$("hideStatus").addEventListener("click", () => { statusUnlocked = false; renderStatusLock(); });
 $("hideOrder").addEventListener("click", () => { orderUnlocked = false; renderOrders(); });
 $("pickOrder").addEventListener("click", () => { assignOrder(); renderOrders(); });
 $("start").addEventListener("click", () => {
@@ -1723,7 +1825,7 @@ $("start").addEventListener("click", () => {
 });
 $("redoBlock").addEventListener("click", () => {
   const id = $("pid").value.trim().toUpperCase(); const ps = personState(participants().find(x => x.pid === id));
-  if (ps.kind === "partial") deletePerson(id, ps.cm);
+  if (ps.kind === "partial") deletePerson(id, ps.cm, plang);
 });
 $("plTH").addEventListener("click", () => { session.lang = "th"; applyLang(); });
 $("plEN").addEventListener("click", () => { session.lang = "en"; applyLang(); });
@@ -1743,7 +1845,7 @@ $("cBack").addEventListener("click", () => { $("confirmBox").hidden = true; });
 $("cYes").addEventListener("click", confirmColor);
 $("exit").addEventListener("click", () => {
   const n = state.records.filter(r => r.pid === session.pid).length;
-  $("aSub").textContent = n ? `${session.pid} ยืนยันสีไปแล้ว ${n} สี ข้อมูลนี้ยังอยู่ ลบได้จากหน้าข้อมูลสี` : `${session.pid} ยังไม่ได้ยืนยันสี`;
+  $("aSub").textContent = UI[session.lang].aSub(session.pid, n);
   $("abortBox").hidden = false;
 });
 $("aNo").addEventListener("click", () => { $("abortBox").hidden = true; });
@@ -1751,7 +1853,7 @@ $("aYes").addEventListener("click", leaveStage);
 $("backHome").addEventListener("click", leaveStage);
 $("syncNow").addEventListener("click", () => trySync());
 $("syncNow2").addEventListener("click", () => trySync());
-$("openAdmin").addEventListener("click", () => askCode(openAdmin, "ใส่รหัสเพื่อเปิดหน้าข้อมูลสี"));
+$("openAdmin").addEventListener("click", () => askCode(openAdmin, ct().qAdmin, "", plang));
 $("closeAdmin").addEventListener("click", closeAdmin);
 document.querySelectorAll(".anav button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
 segPick("fGroup", v => { fGroup = v; drawViz(); });
